@@ -4,7 +4,7 @@ services:
   - type: web
     name: en-vivo
     runtime: python
-    plan: free
+    plan: starter
     buildCommand: ./build.sh
     startCommand: python -m gunicorn en_vivo.wsgi:application
     envVars:
@@ -31,6 +31,6 @@ services:
 
 databases:
   - name: en-vivo-db
-    plan: free
+    plan: basic-256mb
     databaseName: en_vivo
     user: en_vivo
