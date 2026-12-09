@@ -6,6 +6,7 @@ services:
     runtime: python
     plan: starter
     buildCommand: ./build.sh
+    preDeployCommand: ./predeploy.sh
     startCommand: python -m gunicorn en_vivo.wsgi:application
     envVars:
       - key: PYTHON_VERSION
