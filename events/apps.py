@@ -6,4 +6,4 @@ class EventsConfig(AppConfig):
     name = "events"
 
     def ready(self):
-        from . import signals  # noqa: F401
+        from . import accents, signals  # noqa: F401

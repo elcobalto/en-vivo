@@ -412,6 +412,16 @@ class SearchAndBrowseTests(BaseTestCase):
         self.assertContains(page, "Teatro Caupolicán", count=2)  # event card only (text + hover title), not under Venues
         self.assertContains(self.client.get(reverse("events:search") + "?q=zzz"), "Nothing found")
 
+    def test_search_ignores_accents(self):
+        Artist.objects.create(name="María Becerra")
+        Artist.objects.create(name="Maria Jose Quintanilla")
+        for q in ("maria becerra", "MARÍA BECERRA", "maría"):
+            page = self.client.get(reverse("events:search") + "?q=" + q)
+            self.assertContains(page, "María Becerra")
+        self.assertContains(self.client.get(reverse("events:search") + "?q=maría"), "Maria Jose Quintanilla")
+        self.assertContains(self.client.get(reverse("events:search") + "?q=caupolican"), "Teatro Caupolicán")
+        self.assertEqual(self._titles("?q=caupolican"), ["Green Day in Chile"])
+
     def _titles(self, query):
         page = self.client.get(reverse("events:event_list") + query)
         return [e.title for e in page.context["page"].object_list]

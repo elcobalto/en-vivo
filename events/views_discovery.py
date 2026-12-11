@@ -6,13 +6,14 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
-from django.db.models import Count, Max, Prefetch, Q
+from django.db.models import Count, Max, Prefetch
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext
 from django.views.decorators.http import require_POST
 
+from .accents import any_contains, contains
 from .forms import EventListForm
 from .models import Event, EventList, EventListItem, Artist, Production, Venue, WantToGo
 from .views import _safe_next
@@ -195,13 +196,13 @@ def search(request: HttpRequest) -> HttpResponse:
         results = {
             "events": Event.objects.with_stats()
             .select_related("venue")
-            .filter(Q(title__icontains=q) | Q(artists__name__icontains=q))
+            .filter(any_contains(["title", "artists__name"], q))
             .distinct()[:12],
-            "artists": Artist.objects.filter(name__icontains=q).annotate(n=Count("events"))[:12],
-            "productions": Production.objects.filter(title__icontains=q).select_related("artist")
+            "artists": Artist.objects.filter(contains("name", q)).annotate(n=Count("events"))[:12],
+            "productions": Production.objects.filter(contains("title", q)).select_related("artist")
             .annotate(n=Count("events", distinct=True) + Count("lineup_entries__event", distinct=True))[:12],
-            "venues": Venue.objects.filter(Q(name__icontains=q) | Q(city__icontains=q)).annotate(n=Count("events"))[:12],
-            "lists": _lists_with_preview(EventList.objects.filter(title__icontains=q))[:12],
+            "venues": Venue.objects.filter(any_contains(["name", "city"], q)).annotate(n=Count("events"))[:12],
+            "lists": _lists_with_preview(EventList.objects.filter(contains("title", q)))[:12],
         }
     total = sum(len(v) for v in results.values())
     return render(request, "events/search.html", {"q": q, "results": results, "total": total})

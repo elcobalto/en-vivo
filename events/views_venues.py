@@ -7,7 +7,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
 from django.core.exceptions import PermissionDenied
-from django.db.models import Case, Q, When
+from django.db.models import Case, When
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -17,6 +17,7 @@ from django.utils.translation import gettext, ngettext
 from django.views.decorators.http import require_GET, require_POST
 
 from . import google_places, image_search, setlistfm_events, setlistfm_quota
+from .accents import any_contains, strip_accents
 from .models import Event, Log, Artist, Setlist, Venue, add_all_acts, follow_logged_artists
 from .roles import can_edit_event, home_place, is_admin
 from .setlistfm import (SetlistFmError, _as_list, clean_username, parse_event_date, search_setlists,
@@ -60,8 +61,8 @@ def venue_search(request: HttpRequest) -> JsonResponse:
     local_only = request.GET.get("local") == "1"  # picking one of our venues (e.g. what a venue was renamed to)
     exclude = [int(pk) for pk in (request.GET.get("exclude") or "").split(",") if pk.strip().isdigit()]
     local = list(
-        Venue.objects.filter(Q(name__icontains=q) | Q(city__icontains=q)).exclude(pk__in=exclude)
-        .annotate(starts=Case(When(name__istartswith=q, then=0), default=1))
+        Venue.objects.filter(any_contains(["name", "city"], q)).exclude(pk__in=exclude)
+        .annotate(starts=Case(When(name__unaccent__istartswith=strip_accents(q), then=0), default=1))
         .order_by("starts", "name")[:LOCAL_RESULTS_ONLY if local_only else LOCAL_RESULTS]
     )
     data = {"local": [_venue_json(v) for v in local], "google": [], "google_enabled": google_places.enabled()}

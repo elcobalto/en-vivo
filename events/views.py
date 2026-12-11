@@ -63,6 +63,7 @@ SORTS = {
 }
 WHEN = {"": gettext_lazy("Any time"), "upcoming": gettext_lazy("Upcoming"), "past": gettext_lazy("Past")}
 from . import runs
+from .accents import any_contains, contains
 from .roles import can_delete_event, can_edit_event, home_place, is_admin
 from .albums import (album_colors, album_groups, album_rows, band_chart, choose_album, mark_album_choices,
                      played_by_album, remember_album, split_medleys, split_plays, top_albums)
@@ -145,8 +146,8 @@ def _past_shows_matching(words: str, country: str, home_country: str) -> list:
         events = events.filter(venue__country=country)
     for word in words.split():
         events = events.filter(
-            Q(title__icontains=word) | Q(artists__name__icontains=word) | Q(venue__name__icontains=word)
-            | Q(venue__city__icontains=word) | Q(venue__district__icontains=word) | Q(venue__region__icontains=word))
+            any_contains(["title", "artists__name", "venue__name", "venue__city", "venue__district", "venue__region"],
+                         word))
     order = [F("date").desc(nulls_last=True)]
     if home_country and not country:
         order.insert(0, models.Case(models.When(venue__country=home_country, then=0), default=1,
@@ -339,11 +340,7 @@ def event_list(request: HttpRequest) -> HttpResponse:
         events = events.filter(pk__in=Event.objects.filter(artists__follows__user=request.user).values("pk"))
     if q:
         matching = Event.objects.filter(
-            Q(title__icontains=q)
-            | Q(artists__name__icontains=q)
-            | Q(venue__name__icontains=q)
-            | Q(venue__city__icontains=q)
-        ).values("pk")
+            any_contains(["title", "artists__name", "venue__name", "venue__city"], q)).values("pk")
         events = events.filter(pk__in=matching)
     events = events.with_stats().order_by(*SORTS[sort][1])
 
@@ -512,7 +509,7 @@ def artist_list(request: HttpRequest) -> HttpResponse:
         last_date=Max("events__date"),
     )
     if q:
-        artists = artists.filter(name__icontains=q)
+        artists = artists.filter(contains("name", q))
     if country == "NONE":  # artists nobody has set a country for
         artists = artists.filter(country="")
     elif country:
@@ -1263,8 +1260,7 @@ def play_list(request: HttpRequest) -> HttpResponse:
     q = request.GET.get("q", "").strip()
     plays = Play.objects.prefetch_related("authors", "music_by", "lyrics_by").annotate(n=Count("stagings", distinct=True))
     if q:
-        plays = plays.filter(Q(title__icontains=q) | Q(authors__name__icontains=q) | Q(music_by__name__icontains=q)
-                             | Q(lyrics_by__name__icontains=q)).distinct()
+        plays = plays.filter(any_contains(["title", "authors__name", "music_by__name", "lyrics_by__name"], q)).distinct()
     return render(request, "events/play_list.html", {"plays": plays.order_by("title"), "q": q})
 
 
