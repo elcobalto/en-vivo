@@ -462,11 +462,12 @@ class Event(TimestampedModel):
         help_text=_("How the photo fits the poster-shaped thumbnails on cards and lists."),
     )
 
-    # How the lineup is ordered when it's saved: acts with a set time in the order they played, and/or the
+    # How the lineup is ordered when it's saved: acts with a set time from the latest set to the earliest, and/or the
     # headliners above everyone else (whatever time they went on).
     lineup_by_time = models.BooleanField(
         _("Order acts by set time"), default=True,
-        help_text=_("Acts with a set time are listed in the order they played. Acts without one keep their place."))
+        help_text=_("Acts with a set time are listed from the latest set to the earliest. Acts without one keep their "
+                    "place."))
     headliners_first = models.BooleanField(
         _("Headliners first"), default=True, help_text=_("Headliners stay at the top, whatever time they played."))
 
@@ -651,8 +652,9 @@ def set_time_key(t: time) -> tuple[bool, time]:
 
 
 def sort_by_set_time(links: list) -> list:
-    """The acts with a set time in the order they played, in the slots they already filled; the rest stay put."""
-    timed = sorted((l for l in links if l.start_time), key=lambda l: set_time_key(l.start_time))
+    """The acts with a set time from the latest set to the earliest, in the slots they already filled; the rest stay
+    put."""
+    timed = sorted((l for l in links if l.start_time), key=lambda l: set_time_key(l.start_time), reverse=True)
     it = iter(timed)
     return [next(it) if l.start_time else l for l in links]
 

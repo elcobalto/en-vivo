@@ -3067,16 +3067,16 @@ class BillOrderTests(BaseTestCase):
         self.event.order_bill()
         return list(self.event.eventartist_set.order_by("billing_order").values_list("artist__name", flat=True))
 
-    def test_acts_with_set_times_go_in_the_order_they_played_headliners_first(self):
+    def test_acts_with_set_times_go_latest_first_headliners_first(self):
         order = self._bill(("Late", "support", "23:30"), ("Star", "headliner", "00:45"), ("Early", "support", "20:00"),
                            ("Untimed", "support", None), ("After midnight", "support", "01:30"))
         # Untimed acts keep their slot; 01:30 is later than 23:30.
-        self.assertEqual(order, ["Star", "Early", "Late", "Untimed", "After midnight"])
+        self.assertEqual(order, ["Star", "After midnight", "Late", "Untimed", "Early"])
         self.assertEqual(self.event.headliner.name, "Star")
 
     def test_time_order_without_headliners_first(self):
         self.event.headliners_first = False
-        order = self._bill(("Star", "headliner", "22:00"), ("Opener", "support", "20:00"))
+        order = self._bill(("Opener", "support", "20:00"), ("Star", "headliner", "19:00"))
         self.assertEqual(order, ["Opener", "Star"])
         self.assertEqual(self.event.headliner.name, "Star")  # still the headliner, though billed second
 
