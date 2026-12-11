@@ -1740,6 +1740,12 @@ class NewArtistInLineupTests(BaseTestCase):
         self.assertEqual(Artist.objects.filter(name__iexact="los bunkers").count(), 1)
         self.assertTrue(Event.objects.filter(artists=existing).exists())
 
+    def test_existing_artist_is_reused_ignoring_accents(self):
+        existing = Artist.objects.create(name="María Becerra")
+        self._post(**{"eventartist_set-0-new_artist": "maria  becerra"})
+        self.assertEqual(Artist.objects.count(), 1)
+        self.assertTrue(Event.objects.filter(artists=existing).exists())
+
     def test_picking_and_typing_is_rejected(self):
         p = Artist.objects.create(name="A")
         page = self._post(**{"eventartist_set-0-artist": str(p.pk), "eventartist_set-0-new_artist": "B"})

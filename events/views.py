@@ -63,7 +63,7 @@ SORTS = {
 }
 WHEN = {"": gettext_lazy("Any time"), "upcoming": gettext_lazy("Upcoming"), "past": gettext_lazy("Past")}
 from . import runs
-from .accents import any_contains, contains
+from .accents import any_contains, contains, same_name
 from .roles import can_delete_event, can_edit_event, home_place, is_admin
 from .albums import (album_colors, album_groups, album_rows, band_chart, choose_album, mark_album_choices,
                      played_by_album, remember_album, split_medleys, split_plays, top_albums)
@@ -1023,7 +1023,8 @@ def add_typed_artists(event: Event, text: str, role: str) -> tuple[int, int]:
                 skipped += 1
                 continue
             on_bill.add(key)
-            artist = Artist.objects.filter(name__iexact=name).order_by("pk").first() or Artist.objects.create(name=name)
+            known = same_name(Artist.objects.all(), name)
+            artist = known[0] if known else Artist.objects.create(name=name)
             added += 1
             EventArtist.objects.create(event=event, artist=artist, role=role, billing_order=last + added)
         event.order_bill()  # headliners (if any) go above everyone else

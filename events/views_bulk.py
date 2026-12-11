@@ -16,6 +16,7 @@ from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.translation import gettext, ngettext
 
+from .accents import same_name
 from .models import (Event, EventArtist, EventType, Artist, Venue, added_act_role, fit_role, normalize_name,
                      production_named)
 from .roles import can_edit_event, home_place
@@ -55,8 +56,7 @@ def parse_date(text: str) -> date | None:
 
 def venue_named(name: str, home_city: str = "") -> Venue | None:
     """The venue on en vivo with this name (ignoring capitals and accents); the one in ``home_city`` first."""
-    wanted = normalize_name(name)
-    matches = [v for v in Venue.objects.filter(name__icontains=name.strip()[:3]) if normalize_name(v.name) == wanted]
+    matches = same_name(Venue.objects.all(), name)
     matches.sort(key=lambda v: (normalize_name(v.city) != normalize_name(home_city), v.pk))
     return matches[0] if matches else None
 
@@ -144,9 +144,8 @@ def bulk_import(request: HttpRequest) -> HttpResponse:
 
 
 def _artist_named(name: str) -> Artist:
-    wanted = normalize_name(name)
-    existing = next((p for p in Artist.objects.filter(name__icontains=name[:3]) if normalize_name(p.name) == wanted), None)
-    return existing or Artist.objects.create(name=name[:200])
+    existing = same_name(Artist.objects.all(), name)
+    return existing[0] if existing else Artist.objects.create(name=name[:200])
 
 
 @login_required

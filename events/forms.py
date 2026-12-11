@@ -7,6 +7,7 @@ from django.utils import formats
 from django.utils.translation import gettext, gettext_lazy as _, ngettext
 from django_countries import countries
 
+from .accents import same_name
 from .models import (
     CREDIT_ROLES,
     PLAY_TYPES,
@@ -270,11 +271,8 @@ class EventArtistForm(BootstrapMixin, forms.ModelForm):
     def save(self, commit: bool = True):
         name = (self.cleaned_data.get("new_artist") or "").strip()
         if name and not self.cleaned_data.get("artist"):
-            existing = next(
-                (p for p in Artist.objects.filter(name__icontains=name[:3]) if p.name.casefold() == name.casefold()),
-                None,
-            )
-            self.instance.artist = existing or Artist.objects.create(name=name[:200])
+            existing = same_name(Artist.objects.all(), name)
+            self.instance.artist = existing[0] if existing else Artist.objects.create(name=name[:200])
         return super().save(commit=commit)
 
     def clean_role(self) -> str:
@@ -381,16 +379,11 @@ class ArtistsOrNewField(forms.ModelMultipleChoiceField):
 
 def artists_for(items) -> list:
     """Artists for a cleaned ArtistsOrNewField value: typed names become artists (a known name is reused)."""
-    from .models import normalize_name
-
     out = []
     for item in items:
         if isinstance(item, str):
-            wanted = normalize_name(item)
-            # Same name ignoring capitals and accents (narrowed by its longest word first).
-            word = max(item.split(), key=len)
-            known = next((a for a in Artist.objects.filter(name__icontains=word) if normalize_name(a.name) == wanted), None)
-            item = known or Artist.objects.create(name=item)
+            known = same_name(Artist.objects.all(), item)  # same name ignoring capitals and accents
+            item = known[0] if known else Artist.objects.create(name=item)
         if item not in out:
             out.append(item)
     return out

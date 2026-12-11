@@ -20,6 +20,7 @@ from django.utils.translation import gettext
 logger = logging.getLogger(__name__)
 
 from . import google_places
+from .accents import normalize, same_name
 from .models import Event, EventArtist, EventType, Production, Setlist, Venue, production_named
 from .setlistfm import SetlistFmError, SetlistFmQuotaError, get_setlist, import_setlist, parse_event_date
 
@@ -80,13 +81,13 @@ def match_venue(venue_payload: dict[str, Any], look_up: bool = True) -> Venue | 
             venue.save(update_fields=["setlistfm_id", "updated_at"])
         return venue
 
-    # Compared in Python: SQLite's case-insensitive matching ignores letters like Ñ/ñ. Cities by their standard
-    # names (a venue setlist.fm puts in Ñuñoa is our one in Santiago).
+    # Same name ignoring capitals and accents; cities by their standard names (a venue setlist.fm puts in Ñuñoa
+    # is our one in Santiago).
     from .places import standard_city
 
-    standard = standard_city(country, city).casefold()
-    for venue in Venue.objects.filter(name__icontains=name[:3]):
-        if venue.name.casefold() == name.casefold() and venue.city.casefold() == standard:
+    standard = normalize(standard_city(country, city))
+    for venue in same_name(Venue.objects.all(), name):
+        if normalize(venue.city) == standard:
             return remember(venue)
 
     venue = _google_venue(name, city, country_name) if look_up else None

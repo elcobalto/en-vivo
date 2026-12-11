@@ -21,6 +21,7 @@ from django.core.cache import cache
 from django.db import transaction
 from django.utils.translation import gettext
 
+from .accents import same_name
 from .models import Event, EventArtist, Artist, Setlist, SetlistSong, Song, added_act_role, fit_role
 
 FALSY = {"0", "false", "no", "off"}
@@ -259,7 +260,7 @@ def _find_or_create_artist(artist_payload: dict) -> Artist:
         if artist:
             return artist
 
-    artist = Artist.objects.filter(name__iexact=name).first()
+    artist = next(iter(same_name(Artist.objects.all(), name)), None)
     if artist:
         if mbid and not artist.mbid:
             artist.mbid = mbid

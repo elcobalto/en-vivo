@@ -42,3 +42,18 @@ def any_contains(fields, q: str) -> Q:
     for field in fields:
         found |= contains(field, q)
     return found
+
+
+def normalize(text: str) -> str:
+    """Comparable name: ignores capitals, accents and extra spaces."""
+    return " ".join(strip_accents(text).casefold().split())
+
+
+def same_name(queryset, name: str, field: str = "name") -> list:
+    """Rows of ``queryset`` whose ``field`` is ``name`` ignoring capitals, accents and extra spaces; oldest first.
+    Narrowed in the database by the name's longest word, then compared exactly here."""
+    wanted = normalize(name)
+    if not wanted:
+        return []
+    word = max(wanted.split(), key=len)
+    return [row for row in queryset.filter(contains(field, word)).order_by("pk") if normalize(getattr(row, field)) == wanted]

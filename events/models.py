@@ -216,10 +216,9 @@ class Artist(TimestampedModel):
 
 def normalize_name(text: str) -> str:
     """Comparable name: ignores capitals, accents and extra spaces."""
-    import unicodedata
+    from .accents import normalize
 
-    plain = "".join(c for c in unicodedata.normalize("NFKD", str(text or "")) if not unicodedata.combining(c))
-    return " ".join(plain.casefold().split())
+    return normalize(text)
 
 
 class Production(TimestampedModel):
