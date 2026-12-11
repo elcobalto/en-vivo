@@ -50,7 +50,7 @@
               <div class="card-body">
                 <h3 class="h6">{% translate "A concert or festival" %}</h3>
                 <p class="small text-body-secondary">{% translate "Import it from setlist.fm: the venue, lineup and songs come along." %}</p>
-                <a class="btn btn-sm btn-warning" href="{% url 'events:setlistfm_shows' %}?artist={{ q|urlencode }}">{% translate "Find it on setlist.fm" %}</a>
+                <a class="btn btn-sm btn-warning" href="{% url 'events:setlistfm_shows' %}?{{ setlistfm_query }}">{% translate "Find it on setlist.fm" %}</a>
                 <a class="btn btn-sm btn-link" href="{% url 'events:event_create' %}?type=music">{% translate "or add it by hand" %}</a>
               </div>
             </div>

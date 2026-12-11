@@ -5368,6 +5368,33 @@ class SignInFirstTests(BaseTestCase):
         self.client.post(reverse("events:first_show"), {"event": upcoming.pk})
         self.assertFalse(Log.objects.filter(user=self.user, event=upcoming).exists())
 
+    def test_last_show_search_understands_a_country(self):
+        from .places import split_country
+
+        self.assertEqual(split_country("Green Day Chile"), ("Green Day", "CL"))
+        self.assertEqual(split_country("foo fighters estados unidos"), ("foo fighters", "US"))
+        self.assertEqual(split_country("green day"), ("green day", ""))
+        self.client.force_login(self.user)
+        artist = Artist.objects.create(name="Green Day")
+        EventArtist.objects.create(event=self.event, artist=artist)
+        lima = Venue.objects.create(name="Estadio Nacional", city="Lima", country="PE")
+        peru = Event.objects.create(title="Green Day in Lima", venue=lima, date=date(2020, 1, 1))
+        EventArtist.objects.create(event=peru, artist=artist)
+        titles = lambda q: [e.title for e in self.client.get(  # noqa: E731
+            reverse("events:first_show"), {"q": q}).context["results"]]
+        self.assertEqual(titles("green day chile"), ["Green Day in Chile"])
+        self.assertEqual(titles("green day peru"), ["Green Day in Lima"])
+        self.assertEqual(titles("green day santiago"), ["Green Day in Chile"])  # a city works too
+        self.assertEqual(titles("green day"), ["Green Day in Lima", "Green Day in Chile"])  # latest first
+        self.user.profile.home_country = "CL"
+        self.user.profile.save()
+        self.assertEqual(titles("green day"), ["Green Day in Chile", "Green Day in Lima"])  # their country first
+        page = self.client.get(reverse("events:first_show"), {"q": "green day argentina"})
+        self.assertEqual(page.context["results"], [])
+        self.assertContains(page, "?artist=green+day&amp;country=AR")
+        Event.objects.create(title="Chile Fest", venue=lima, date=date(2021, 1, 1))
+        self.assertEqual(titles("chile fest"), ["Chile Fest"])  # "Chile" in a title, in another country
+
     def test_nothing_found_offers_to_add_it(self):
         self.client.force_login(self.user)
         page = self.client.get(reverse("events:first_show"), {"q": "zzz"})

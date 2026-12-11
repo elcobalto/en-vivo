@@ -137,6 +137,23 @@ def home(request: HttpRequest) -> HttpResponse:
     )
 
 
+def _past_shows_matching(words: str, country: str, home_country: str) -> list:
+    """Past shows with every word somewhere (the show, an artist, the venue or its city), in ``country`` when
+    given; otherwise those in ``home_country`` come first. Latest first."""
+    events = Event.objects.select_related("venue").filter(Q(date__lte=timezone.localdate()) | Q(date__isnull=True))
+    if country:
+        events = events.filter(venue__country=country)
+    for word in words.split():
+        events = events.filter(
+            Q(title__icontains=word) | Q(artists__name__icontains=word) | Q(venue__name__icontains=word)
+            | Q(venue__city__icontains=word) | Q(venue__district__icontains=word) | Q(venue__region__icontains=word))
+    order = [F("date").desc(nulls_last=True)]
+    if home_country and not country:
+        order.insert(0, models.Case(models.When(venue__country=home_country, then=0), default=1,
+                                    output_field=models.IntegerField()))
+    return list(events.distinct().order_by(*order)[:15])
+
+
 @login_required
 def first_show(request: HttpRequest) -> HttpResponse:
     """After signing up: find the last show you went to and add it to your diary, or add it if it isn't here
@@ -152,20 +169,23 @@ def first_show(request: HttpRequest) -> HttpResponse:
         return redirect(event)
     from .views_welcome import STEPS as welcome_steps
 
+    from .places import split_country
+
     q = (request.GET.get("q") or "").strip()
+    # "green day chile": Green Day's shows in Chile. Without a country, the person's own country comes first.
+    words, country = split_country(q)
+    home_country = getattr(getattr(request.user, "profile", None), "home_country", None)
+    home_country = home_country.code if home_country else ""
     results = []
     if q:
-        today = timezone.localdate()
-        results = list(
-            Event.objects.select_related("venue")
-            .filter(Q(date__lte=today) | Q(date__isnull=True))
-            .filter(Q(title__icontains=q) | Q(artists__name__icontains=q) | Q(venue__name__icontains=q))
-            .distinct().order_by(F("date").desc(nulls_last=True))[:15]
-        )
+        results = _past_shows_matching(words, country, home_country)
+        if not results and country:  # the country may be part of a name after all ("Chile" in a title)
+            results = _past_shows_matching(q, "", home_country)
     logged = set(Log.objects.filter(user=request.user, event__in=results).values_list("event_id", flat=True))
     music = {EventType.MUSIC, EventType.FESTIVAL}
     return render(request, "events/first_show.html", {
         "q": q, "results": results, "logged": logged,
+        "setlistfm_query": urlencode({"artist": words, "country": country or home_country}),
         "other_types": [(value, label) for value, label in EventType.choices if value not in music],
         "welcome_total": len(welcome_steps) + 1,  # the last step of signing up
         "welcome_back": reverse("events:welcome_step", args=[welcome_steps[-1][0]]),

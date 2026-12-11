@@ -85,3 +85,34 @@ def restandardize(country: str) -> int:
         if (city, region) != (profile.home_city, profile.home_region):
             Profile.objects.filter(pk=profile.pk).update(home_city=city, home_region=region)
     return changed
+
+
+# Short names people search with that aren't the countries' own names.
+COUNTRY_NICKNAMES = {"EEUU": "US", "EE UU": "US", "USA": "US", "United States": "US", "UK": "GB", "Inglaterra": "GB",
+                     "England": "GB"}
+
+
+def split_country(query: str) -> tuple[str, str]:
+    """A search split into what's left and the country it names, if it names one as whole words ("green day
+    chile": "green day", "CL"), in Spanish or English. ("query", "") when it names none."""
+    from django.utils import translation
+    from django_countries import countries
+
+    words = key(query).split()
+    if not words:
+        return query.strip(), ""
+    names = {}
+    for language in ("es", "en"):
+        with translation.override(language):
+            for code, name in countries:
+                names.setdefault(tuple(key(name).split()), code)
+    for name, code in COUNTRY_NICKNAMES.items():
+        names.setdefault(tuple(key(name).split()), code)
+    original = query.split()
+    # The longest name wins ("guinea ecuatorial" over "guinea"); a name can be anywhere in the search.
+    for size in range(min(len(words), max(map(len, names))), 0, -1):
+        for start in range(len(words) - size + 1):
+            code = names.get(tuple(words[start:start + size]))
+            if code and len(original) == len(words):
+                return " ".join(original[:start] + original[start + size:]), code
+    return query.strip(), ""
