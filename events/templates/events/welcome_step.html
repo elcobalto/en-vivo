@@ -32,6 +32,7 @@
           {% endif %}
         {% endfor %}
         {% if form.region_options and "home_region" in form.fields %}<datalist id="region-options">{% for region in form.region_options %}<option value="{{ region }}"></option>{% endfor %}</datalist>{% endif %}
+        {% include "events/_place_select.html" %}
         <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
           {% if back %}<a class="btn btn-outline-secondary" href="{{ back }}">{% translate "← Back" %}</a>{% endif %}
           <span class="flex-grow-1"></span>

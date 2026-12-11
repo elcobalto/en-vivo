@@ -179,6 +179,10 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
+# Chile heads every country list (most people here are Chilean), then the rest alphabetically.
+COUNTRIES_FIRST = ["CL"]
+COUNTRIES_FIRST_BREAK = "──────────"
+
 USE_TZ = True
 
 

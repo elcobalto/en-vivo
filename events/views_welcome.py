@@ -20,7 +20,7 @@ STEPS = [
      ["username", "display_name"], False),
     ("place", _("Where do you live?"),
      _("So we can show you the shows near you."),
-     ["home_country", "home_city", "home_region"], True),
+     ["home_country", "home_region", "home_city"], True),
     ("home", _("What should your home page show?"),
      _("Where to look for upcoming shows, depending on where the artists are from."),
      ["upcoming_local", "upcoming_international", "home_followed_only"], True),
@@ -42,6 +42,8 @@ class WelcomeStepForm(ProfileForm):
             if name not in fields:
                 del self.fields[name]
         self.order_fields(fields)
+        if "home_country" in self.fields and not self.instance.home_country:
+            self.initial["home_country"] = "CL"  # most people here are Chilean
 
 
 def _next_url(index: int) -> str:

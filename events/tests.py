@@ -5323,6 +5323,22 @@ class SignInFirstTests(BaseTestCase):
         self.assertEqual((self.user.username, profile.display_name, profile.home_country.code, profile.home_city,
                           profile.bio), ("ana_v", "Ana", "CL", "Valparaíso", "Hola"))
 
+    def test_where_you_live_starts_in_chile_with_its_regions_and_cities(self):
+        self.client.force_login(self.user)
+        page = self.client.get(reverse("events:welcome_step", args=["place"]))
+        form = page.context["form"]
+        self.assertEqual(list(form.fields), ["home_country", "home_region", "home_city"])
+        self.assertEqual(form["home_country"].value(), "CL")
+        self.assertEqual(list(form.fields["home_country"].choices)[0][0], "CL")  # first of all
+        self.assertIn("Viña del Mar", form.place_options["CL"]["Valparaíso"])
+        self.assertContains(page, 'id="place-options"')
+        self.assertContains(page, "place-select.js")
+        self.client.post(reverse("events:welcome_step", args=["place"]),
+                         {"home_country": "CL", "home_region": "Biobío", "home_city": "Concepción"})
+        profile = self.user.profile
+        profile.refresh_from_db()
+        self.assertEqual((profile.home_region, profile.home_city), ("Biobío", "Concepción"))
+
     def test_a_sign_up_step_only_changes_its_own_fields(self):
         self.client.force_login(self.user)
         profile = self.user.profile

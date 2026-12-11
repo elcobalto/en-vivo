@@ -5602,3 +5602,19 @@ msgstr ""
 "Al guardar, los artistas con horario quedan en el orden en que tocaron (un "
 "show antes de las 6:00 cuenta como de la noche anterior) y los cabezas de "
 "cartel quedan arriba. Desmarca cualquiera para mantener tu propio orden."
+
+#: events/forms.py
+msgid "Choose…"
+msgstr "Elige…"
+
+#: events/forms.py
+msgid "Other city…"
+msgstr "Otra ciudad…"
+
+#: events/forms.py
+msgid "Type your city"
+msgstr "Escribe tu ciudad"
+
+#: events/forms.py
+msgid "Choose your region first"
+msgstr "Primero elige tu región"

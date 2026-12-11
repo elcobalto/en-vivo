@@ -1,0 +1,1 @@
+{% load static %}{% if form.place_options and "home_country" in form.fields %}{{ form.place_options|json_script:"place-options" }}{{ form.place_labels|json_script:"place-labels" }}<script src="{% static 'events/place-select.js' %}" defer></script>{% endif %}

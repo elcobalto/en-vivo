@@ -509,7 +509,7 @@ class ProfileForm(BootstrapMixin, forms.ModelForm):
             "upcoming_international": _("Shows headlined by artists from other countries."),
         }
 
-    field_order = ["username", "display_name", "location", "home_city", "home_region", "home_country",
+    field_order = ["username", "display_name", "location", "home_country", "home_region", "home_city",
                    "upcoming_local", "upcoming_international", "home_followed_only", "follow_logged_artists",
                    "follow_logged_now", "language", "avatar_url", "bio"]
 
@@ -527,6 +527,16 @@ class ProfileForm(BootstrapMixin, forms.ModelForm):
         if self.instance.home_country:
             regions = regions.filter(country=self.instance.home_country)
         self.region_options = sorted(set(regions.values_list("region", flat=True)), key=str.casefold)[:300]
+        # Countries with a known list of regions and cities pick from it (place-select.js); others type them.
+        from .place_options import place_options
+
+        self.place_options = place_options()
+        self.fields["home_country"].widget.attrs["data-place-country"] = ""
+        self.fields["home_region"].widget.attrs["data-place-region"] = ""
+        self.fields["home_city"].widget.attrs["data-place-city"] = ""
+        self.place_labels = {"choose": gettext("Choose…"), "other": gettext("Other city…"),
+                             "otherPlaceholder": gettext("Type your city"),
+                             "regionFirst": gettext("Choose your region first")}
         # Follow, once, every artist already in the diary (on its own, or along with "Follow the artists I log").
         from .models import seen_artist_ids
 
