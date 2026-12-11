@@ -138,16 +138,41 @@ def home(request: HttpRequest) -> HttpResponse:
     )
 
 
+SHOW_FIELDS = ["title", "artists__name", "venue__name", "venue__city", "venue__district", "venue__region"]
+
+
+def _with_every_word(events, words: str):
+    """``events`` with every word somewhere: the show, an artist, the venue, its city/district/region, or, for a
+    year ("2019"), the date. Ignores capitals and accents."""
+    for word in words.split():
+        found = any_contains(SHOW_FIELDS, word)
+        if word.isdigit() and len(word) == 4:
+            found |= Q(date__year=int(word))
+        events = events.filter(found)
+    return events
+
+
+def events_matching(q: str):
+    """Ids of events matching a search like "father john misty chile 2019": every word in the show, an artist,
+    the venue or its place, or the year; a country named in it (Spanish or English) is the venue's country."""
+    from .places import split_country
+
+    words, country = split_country(q)
+    if country:
+        in_country = _with_every_word(Event.objects.filter(venue__country=country), words).values("pk")
+        if in_country.exists():
+            return in_country
+    # No country named, or it's part of a name after all ("Chile" in a title).
+    return _with_every_word(Event.objects.all(), q).values("pk")
+
+
 def _past_shows_matching(words: str, country: str, home_country: str) -> list:
-    """Past shows with every word somewhere (the show, an artist, the venue or its city), in ``country`` when
-    given; otherwise those in ``home_country`` come first. Latest first."""
+    """Past shows with every word somewhere (see ``_with_every_word``), in ``country`` when given; otherwise
+    those in ``home_country`` come first. Latest first."""
     events = Event.objects.select_related("venue").filter(Q(date__lte=timezone.localdate()) | Q(date__isnull=True))
     if country:
         events = events.filter(venue__country=country)
-    for word in words.split():
-        events = events.filter(
-            any_contains(["title", "artists__name", "venue__name", "venue__city", "venue__district", "venue__region"],
-                         word))
+    events = _with_every_word(events, words)
     order = [F("date").desc(nulls_last=True)]
     if home_country and not country:
         order.insert(0, models.Case(models.When(venue__country=home_country, then=0), default=1,
@@ -340,9 +365,7 @@ def event_list(request: HttpRequest) -> HttpResponse:
     if followed:
         events = events.filter(pk__in=Event.objects.filter(artists__follows__user=request.user).values("pk"))
     if q:
-        matching = Event.objects.filter(
-            any_contains(["title", "artists__name", "venue__name", "venue__city"], q)).values("pk")
-        events = events.filter(pk__in=matching)
+        events = events.filter(pk__in=events_matching(q))
     events = events.with_stats().order_by(*SORTS[sort][1])
 
     cities = (

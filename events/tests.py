@@ -422,6 +422,27 @@ class SearchAndBrowseTests(BaseTestCase):
         self.assertContains(self.client.get(reverse("events:search") + "?q=caupolican"), "Teatro Caupolicán")
         self.assertEqual(self._titles("?q=caupolican"), ["Green Day in Chile"])
 
+    def test_search_artist_with_place_or_year_finds_their_show(self):
+        fjm = Artist.objects.create(name="Father John Misty")
+        arena = Venue.objects.create(name="Movistar Arena", city="Santiago", country="CL")
+        shows = {}
+        for title, venue, year in [("Pure Comedy Tour", arena, 2019), ("Mahashmashana Tour", arena, 2025),
+                                   ("Lima FJM", Venue.objects.create(name="Arena Perú", city="Lima", country="PE"), 2019)]:
+            shows[title] = Event.objects.create(title=title, event_type=EventType.MUSIC, venue=venue, date=date(year, 3, 1))
+            EventArtist.objects.create(event=shows[title], artist=fjm)
+
+        def found(q):
+            page = self.client.get(reverse("events:search") + "?q=" + q)
+            return sorted(e.title for e in page.context["results"]["events"])
+
+        self.assertEqual(found("father john misty chile"), ["Mahashmashana Tour", "Pure Comedy Tour"])
+        self.assertEqual(found("father john misty santiago 2019"), ["Pure Comedy Tour"])
+        self.assertEqual(found("father john misty movistar"), ["Mahashmashana Tour", "Pure Comedy Tour"])
+        self.assertEqual(found("father john misty peru"), ["Lima FJM"])
+        self.assertEqual(found("father john misty 2019"), ["Lima FJM", "Pure Comedy Tour"])
+        self.assertEqual(found("green day chile"), ["Green Day in Chile"])
+        self.assertEqual(self._titles("?q=father+john+misty+chile+2025"), ["Mahashmashana Tour"])
+
     def _titles(self, query):
         page = self.client.get(reverse("events:event_list") + query)
         return [e.title for e in page.context["page"].object_list]

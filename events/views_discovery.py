@@ -6,7 +6,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
-from django.db.models import Count, Max, Prefetch
+from django.db.models import Count, F, Max, Prefetch
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -16,7 +16,7 @@ from django.views.decorators.http import require_POST
 from .accents import any_contains, contains
 from .forms import EventListForm
 from .models import Event, EventList, EventListItem, Artist, Production, Venue, WantToGo
-from .views import _safe_next
+from .views import _safe_next, events_matching
 
 
 def _profile_owner(username: str):
@@ -196,8 +196,8 @@ def search(request: HttpRequest) -> HttpResponse:
         results = {
             "events": Event.objects.with_stats()
             .select_related("venue")
-            .filter(any_contains(["title", "artists__name"], q))
-            .distinct()[:12],
+            .filter(pk__in=events_matching(q))
+            .order_by(F("date").desc(nulls_last=True))[:12],
             "artists": Artist.objects.filter(contains("name", q)).annotate(n=Count("events"))[:12],
             "productions": Production.objects.filter(contains("title", q)).select_related("artist")
             .annotate(n=Count("events", distinct=True) + Count("lineup_entries__event", distinct=True))[:12],
