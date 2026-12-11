@@ -7,6 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.db.models import Count, F, Max, Prefetch
+from django.core.paginator import Paginator
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -189,20 +190,26 @@ def list_item_move(request: HttpRequest, pk: int, item_pk: int) -> HttpResponse:
 # --------------------------------------------------------------------------- search
 
 
+SEARCH_SHOWS_PER_PAGE = 24
+
+
 def search(request: HttpRequest) -> HttpResponse:
+    """Shows first, newest first a page at a time (like setlist.fm: "father john misty chile 2019"); then the
+    artists, tours, venues and lists whose names match."""
     q = (request.GET.get("q") or "").strip()
-    results = {}
+    results, shows = {}, None
     if q:
+        shows = Paginator(
+            Event.objects.with_stats().select_related("venue").filter(pk__in=events_matching(q))
+            .order_by(F("date").desc(nulls_last=True), "-pk"),
+            SEARCH_SHOWS_PER_PAGE,
+        ).get_page(request.GET.get("page"))
         results = {
-            "events": Event.objects.with_stats()
-            .select_related("venue")
-            .filter(pk__in=events_matching(q))
-            .order_by(F("date").desc(nulls_last=True))[:12],
             "artists": Artist.objects.filter(contains("name", q)).annotate(n=Count("events"))[:12],
             "productions": Production.objects.filter(contains("title", q)).select_related("artist")
             .annotate(n=Count("events", distinct=True) + Count("lineup_entries__event", distinct=True))[:12],
             "venues": Venue.objects.filter(any_contains(["name", "city"], q)).annotate(n=Count("events"))[:12],
             "lists": _lists_with_preview(EventList.objects.filter(contains("title", q)))[:12],
         }
-    total = sum(len(v) for v in results.values())
-    return render(request, "events/search.html", {"q": q, "results": results, "total": total})
+    total = sum(len(v) for v in results.values()) + (shows.paginator.count if shows else 0)
+    return render(request, "events/search.html", {"q": q, "shows": shows, "results": results, "total": total})

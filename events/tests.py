@@ -433,7 +433,7 @@ class SearchAndBrowseTests(BaseTestCase):
 
         def found(q):
             page = self.client.get(reverse("events:search") + "?q=" + q)
-            return sorted(e.title for e in page.context["results"]["events"])
+            return sorted(e.title for e in page.context["shows"].object_list)
 
         self.assertEqual(found("father john misty chile"), ["Mahashmashana Tour", "Pure Comedy Tour"])
         self.assertEqual(found("father john misty santiago 2019"), ["Pure Comedy Tour"])
@@ -442,6 +442,20 @@ class SearchAndBrowseTests(BaseTestCase):
         self.assertEqual(found("father john misty 2019"), ["Lima FJM", "Pure Comedy Tour"])
         self.assertEqual(found("green day chile"), ["Green Day in Chile"])
         self.assertEqual(self._titles("?q=father+john+misty+chile+2025"), ["Mahashmashana Tour"])
+
+    def test_search_pages_show_cards_newest_first_then_other_results(self):
+        band = Artist.objects.create(name="Paging Band")
+        for day in range(1, 27):
+            event = Event.objects.create(title=f"Paging show {day}", event_type=EventType.MUSIC, venue=self.venue,
+                                         date=date(2024, 1, day))
+            EventArtist.objects.create(event=event, artist=band)
+        first = self.client.get(reverse("events:search") + "?q=paging+band")
+        self.assertEqual(first.context["shows"].paginator.count, 26)
+        self.assertEqual(first.context["shows"].object_list[0].title, "Paging show 26")
+        self.assertContains(first, "?q=paging%20band&page=2")
+        self.assertContains(first, "Paging Band")  # the artist, under the shows
+        second = self.client.get(reverse("events:search") + "?q=paging+band&page=2")
+        self.assertEqual([e.title for e in second.context["shows"].object_list], ["Paging show 2", "Paging show 1"])
 
     def _titles(self, query):
         page = self.client.get(reverse("events:event_list") + query)
