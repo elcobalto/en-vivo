@@ -190,6 +190,7 @@ def first_show(request: HttpRequest) -> HttpResponse:
         "other_types": [(value, label) for value, label in EventType.choices if value not in music],
         "welcome_total": len(welcome_steps) + 1,  # the last step of signing up
         "welcome_back": reverse("events:welcome_step", args=[welcome_steps[-1][0]]),
+        "setlistfm_username": getattr(getattr(request.user, "profile", None), "setlistfm_username", ""),
     })
 
 

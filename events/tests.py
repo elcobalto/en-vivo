@@ -5945,6 +5945,24 @@ class SetlistFmAttendedTests(BaseTestCase):
         self.client.logout()
         self.assertEqual(self.client.get(self.url).status_code, 302)
 
+    def test_offered_in_the_sign_ups_last_step_which_it_stays_in(self):
+        step = self.client.get(reverse("events:first_show"))
+        self.assertContains(step, "Do you use setlist.fm?")
+        self.assertContains(step, f'action="{self.url}"')
+        self.assertContains(step, 'name="welcome" value="1"')
+
+        page = self.client.get(self.url, {"user": "elcobalto", "welcome": "1"})
+        self.assertContains(page, "Welcome to")  # the sign-up's progress bar
+        self.assertContains(page, "Done, go to")
+        self.assertContains(page, "page=2&welcome=1")
+        response = self.client.post(self.url, {"user": "elcobalto", "page": 1, "setlist_id": ["3b8e1c4c"],
+                                               "welcome": "1"})
+        self.assertRedirects(response, self.url + "?user=elcobalto&welcome=1")
+        self.assertEqual(Log.objects.filter(user=self.user).count(), 1)
+
+        self.assertContains(self.client.get(reverse("events:first_show")), 'value="elcobalto"')  # remembered
+        self.assertNotContains(self.client.get(self.url, {"user": "elcobalto"}), "Done, go to")  # not signing up
+
     @override_settings(LANGUAGE_CODE="es")
     def test_in_spanish(self):
         from .models import Profile

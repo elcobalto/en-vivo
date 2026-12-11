@@ -5719,3 +5719,19 @@ msgstr "Agregando… (unos segundos por show)"
 msgid ""
 "Do you mark the shows you go to on setlist.fm? Bring them all to your diary →"
 msgstr "¿Marcas en setlist.fm los shows a los que vas? Tráelos todos a tu diario →"
+
+#: events/templates/events/first_show.html
+msgid "Do you use setlist.fm?"
+msgstr "¿Usas setlist.fm?"
+
+#: events/templates/events/first_show.html
+msgid "Bring all the concerts you marked as attended there to your diary at once."
+msgstr "Trae de una vez a tu diario todos los conciertos que marcaste ahí como asistidos."
+
+#: events/templates/events/first_show.html
+msgid "Import my shows"
+msgstr "Importar mis shows"
+
+#: events/templates/events/setlistfm_attended.html
+msgid "Done, go to En Vivo →"
+msgstr "Listo, ir a En Vivo →"

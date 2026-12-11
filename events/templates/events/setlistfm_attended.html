@@ -4,6 +4,7 @@
 {% block title %}{% translate "Your shows on setlist.fm" %} · en vivo{% endblock %}
 
 {% block content %}
+  {% if welcome_total %}{% include "events/_welcome_progress.html" with number=welcome_total total=welcome_total percent=100 %}{% endif %}
   <h1 class="h4 mb-2">{% translate "Your shows on setlist.fm" %}</h1>
   <p class="small text-body-secondary mb-3">
     {% blocktranslate trimmed %}
@@ -13,6 +14,7 @@
   </p>
 
   <form method="get" class="d-flex gap-2 mb-3" role="search">
+    {% if welcome_total %}<input type="hidden" name="welcome" value="1" />{% endif %}
     <input class="form-control" name="user" value="{% if typed %}{{ typed }}{% else %}{{ username }}{% endif %}" required
            placeholder="{% translate 'setlist.fm user name' %}" aria-label="{% translate 'setlist.fm user name' %}" autocomplete="off" />
     <button class="btn btn-primary" type="submit">{% translate "See my shows" %}</button>
@@ -26,6 +28,7 @@
       {% csrf_token %}
       <input type="hidden" name="user" value="{{ username }}" />
       <input type="hidden" name="page" value="{{ page }}" />
+      {% if welcome_total %}<input type="hidden" name="welcome" value="1" />{% endif %}
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
         <span class="small text-body-secondary">{% blocktranslate count counter=total %}{{ username }} went to {{ counter }} show.{% plural %}{{ username }} went to {{ counter }} shows.{% endblocktranslate %}
           {% if pages > 1 %}{% blocktranslate %}Page {{ page }} of {{ pages }}.{% endblocktranslate %}{% endif %}</span>
@@ -57,12 +60,19 @@
       </div>
     </form>
     {% if pages > 1 %}<nav class="d-flex justify-content-center gap-2">
-      {% if page > 1 %}<a class="btn btn-sm btn-outline-secondary" href="?user={{ username|urlencode }}&page={{ page|add:'-1' }}">{% translate "← Previous" %}</a>{% endif %}
+      {% if page > 1 %}<a class="btn btn-sm btn-outline-secondary" href="?user={{ username|urlencode }}&page={{ page|add:'-1' }}{% if welcome_total %}&welcome=1{% endif %}">{% translate "← Previous" %}</a>{% endif %}
       <span class="small text-body-secondary align-self-center">{% blocktranslate %}Page {{ page }} of {{ pages }}{% endblocktranslate %}</span>
-      {% if page < pages %}<a class="btn btn-sm btn-outline-secondary" href="?user={{ username|urlencode }}&page={{ page|add:'1' }}">{% translate "Next →" %}</a>{% endif %}
+      {% if page < pages %}<a class="btn btn-sm btn-outline-secondary" href="?user={{ username|urlencode }}&page={{ page|add:'1' }}{% if welcome_total %}&welcome=1{% endif %}">{% translate "Next →" %}</a>{% endif %}
     </nav>{% endif %}
   {% elif username and not error and not not_found %}
     <div class="alert alert-secondary">{% blocktranslate %}{{ username }} hasn't marked any shows as attended on setlist.fm yet.{% endblocktranslate %}</div>
+  {% endif %}
+
+  {% if welcome_total %}
+    <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+      <a class="btn btn-outline-secondary" href="{% url 'events:first_show' %}">{% translate "← Back" %}</a>
+      <a class="btn btn-success" href="{% url 'events:home' %}">{% translate "Done, go to En Vivo →" %}</a>
+    </div>
   {% endif %}
 {% endblock %}
 
