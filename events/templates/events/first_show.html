@@ -10,11 +10,12 @@
       <h1 class="h4 mb-2">{% translate "What's the last show you went to?" %}</h1>
       <p class="text-body-secondary">{% translate "Search for it by artist, show or venue and add it to your diary." %}</p>
 
-      <form method="get" class="d-flex gap-2 mb-4" role="search">
+      <form method="get" class="d-flex gap-2 mb-2" role="search">
         <input class="form-control" type="search" name="q" value="{{ q }}" autofocus
                placeholder="{% translate 'e.g. Green Day, Movistar Arena…' %}" aria-label="{% translate 'Search shows' %}" />
         <button class="btn btn-success" type="submit">{% translate "Search" %}</button>
       </form>
+      <p class="small mb-4"><a href="{% url 'events:setlistfm_attended' %}">{% translate "Do you mark the shows you go to on setlist.fm? Bring them all to your diary →" %}</a></p>
 
       {% if q %}
         {% if results %}

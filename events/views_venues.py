@@ -1,6 +1,8 @@
 """Venue search backed by our own venues + Google Places (the API key never reaches the browser)."""
 from __future__ import annotations
 
+from urllib.parse import urlencode
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
@@ -9,6 +11,7 @@ from django.db.models import Case, Q, When
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.translation import gettext, ngettext
 from django.views.decorators.http import require_GET, require_POST
@@ -16,7 +19,8 @@ from django.views.decorators.http import require_GET, require_POST
 from . import google_places, image_search, setlistfm_events, setlistfm_quota
 from .models import Event, Log, Artist, Setlist, Venue, add_all_acts, follow_logged_artists
 from .roles import can_edit_event, home_place, is_admin
-from .setlistfm import SetlistFmError, _as_list, parse_event_date, search_setlists
+from .setlistfm import (SetlistFmError, _as_list, clean_username, parse_event_date, search_setlists,
+                        user_attended_page)
 from .views_social import get_profile
 
 SEARCHES_PER_MINUTE = 60
@@ -207,6 +211,100 @@ def setlistfm_shows(request: HttpRequest) -> HttpResponse:
          # The profile setting picks whether "I attended these shows" starts ticked.
          "attended_default": get_profile(request.user).import_as_attended},
     )
+
+
+def _attended_url(username: str, page: int = 1) -> str:
+    query = urlencode({"user": username, **({"page": page} if page > 1 else {})})
+    return f"{reverse('events:setlistfm_attended')}?{query}"
+
+
+@login_required
+def setlistfm_attended(request: HttpRequest) -> HttpResponse:
+    """The shows someone marked as attended on setlist.fm, a page at a time, to add to their diary.
+
+    Each page is one setlist.fm request and brings whole setlists, so importing them costs no more requests."""
+    profile = get_profile(request.user)
+    if request.method == "POST":
+        username = clean_username(request.POST.get("user") or "")
+        try:
+            page = max(1, int(request.POST.get("page") or 1))
+        except ValueError:
+            page = 1
+        if not username:
+            return redirect("events:setlistfm_attended")
+        wanted = {i.strip() for i in request.POST.getlist("setlist_id") if i.strip()}
+        try:
+            answer = user_attended_page(username, page)
+        except SetlistFmError as e:
+            messages.error(request, str(e))
+            return redirect(_attended_url(username, page))
+        # Only past shows from this person's own attended list (the page is cached, so this is no new request).
+        today = timezone.localdate()
+        ids = [r["id"] for r in (answer or ([],))[0] if r.get("id") in wanted
+               and (parse_event_date(r.get("eventDate")) or today) < today]
+        if not ids:
+            messages.error(request, gettext("Select at least one show that already happened."))
+            return redirect(_attended_url(username, page))
+        added = already = 0
+        for setlist_id, result, error in setlistfm_events.import_many(ids, request.user):
+            if error:
+                messages.error(request, error)
+                continue
+            if not result.event.has_happened:
+                continue
+            log, created = Log.objects.get_or_create(user=request.user, event=result.event)
+            if created:
+                added += 1
+            else:
+                already += 1
+                add_all_acts(log)
+            follow_logged_artists(request.user, [log])
+        if added:
+            messages.success(request, ngettext("%(n)s show added to your diary.", "%(n)s shows added to your diary.",
+                                               added) % {"n": added})
+        if already:
+            messages.info(request, ngettext("%(n)s was already in your diary.", "%(n)s were already in your diary.",
+                                            already) % {"n": already})
+        return redirect(_attended_url(username, page))
+
+    raw = request.GET.get("user")
+    username = clean_username(raw if raw is not None else profile.setlistfm_username)
+    try:
+        page = max(1, min(int(request.GET.get("page") or 1), 100))
+    except ValueError:
+        page = 1
+    context = {"username": username, "typed": (raw or "").strip(), "page": page, "results": [], "error": None,
+               "total": 0, "pages": 0, "not_found": False, "importable": 0}
+    if raw is not None and raw.strip() and not username:
+        context["error"] = gettext("That doesn't look like a setlist.fm user name.")
+    elif username:
+        try:
+            answer = user_attended_page(username, page)
+        except SetlistFmError as e:
+            context["error"] = str(e)
+        else:
+            if answer is None:
+                context["not_found"] = True
+            else:
+                results, total, per_page = answer
+                if profile.setlistfm_username != username:  # remembered for next time
+                    profile.setlistfm_username = username
+                    profile.save(update_fields=["setlistfm_username"])
+                imported = {s.setlistfm_id: s.event for s in Setlist.objects.filter(
+                    setlistfm_id__in=[r.get("id") for r in results]).select_related("event")}
+                logged = set(Log.objects.filter(user=request.user, event__in=imported.values())
+                             .values_list("event_id", flat=True))
+                today = timezone.localdate()
+                for r in results:
+                    r["parsed_date"] = parse_event_date(r.get("eventDate"))
+                    r["upcoming"] = not r["parsed_date"] or r["parsed_date"] >= today
+                    r["event"] = imported.get(r.get("id"))
+                    r["in_diary"] = bool(r["event"]) and r["event"].pk in logged
+                    r["importable"] = not r["upcoming"] and not r["in_diary"]
+                context.update(results=results, total=total,
+                               pages=-(-total // per_page) if per_page else 1,
+                               importable=sum(r["importable"] for r in results))
+    return render(request, "events/setlistfm_attended.html", context)
 
 
 # --------------------------------------------------------------------------- "Find photo" for events

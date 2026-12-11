@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import ssl
 from datetime import date, datetime
 from typing import Any
@@ -151,6 +152,41 @@ def search_setlists_page(
     answer = (results, int(payload.get("total") or 0), int(payload.get("itemsPerPage") or 20))
     cache.set(key, answer, SEARCH_CACHE_SECONDS)
     # Search results are whole setlists: importing one of them needs no further request.
+    cache.set_many({_setlist_cache_key(r["id"]): r for r in results if r.get("id")}, SETLIST_CACHE_SECONDS)
+    return answer
+
+
+USERNAME_RE = re.compile(r"^[A-Za-z0-9_.\-]{1,64}$")
+
+
+def clean_username(raw: str) -> str:
+    """A setlist.fm user name from what someone typed: the name itself or their profile link
+    (https://www.setlist.fm/user/elcobalto). Empty when it can't be one."""
+    name = (raw or "").strip().rstrip("/")
+    match = re.search(r"setlist\.fm/user/([^/?#]+)", name)
+    if match:
+        name = match.group(1)
+    name = name.lstrip("@")
+    return name if USERNAME_RE.match(name) else ""
+
+
+def user_attended_page(username: str, page: int = 1) -> tuple[list[dict], int, int] | None:
+    """One page of the setlists a setlist.fm user marked as attended: (setlists, total, page size), or None when
+    there's no such user. Cached like searches, and each setlist too, so importing them needs no more requests."""
+    from . import setlistfm_quota
+
+    key = "setlistfm:attended:" + hashlib.sha1(f"{username.casefold()}:{page}".encode()).hexdigest()
+    cached = cache.get(key)
+    if cached is not None:
+        setlistfm_quota.count_cache_hit()
+        return cached
+    payload = _request_json(f"/rest/1.0/user/{quote(username, safe='')}/attended", {"p": str(page)},
+                            endpoint="attended")
+    if not payload:  # 404: no such user
+        return None
+    results = [r for r in _as_list(payload.get("setlist")) if isinstance(r, dict)]
+    answer = (results, int(payload.get("total") or 0), int(payload.get("itemsPerPage") or 20))
+    cache.set(key, answer, SEARCH_CACHE_SECONDS)
     cache.set_many({_setlist_cache_key(r["id"]): r for r in results if r.get("id")}, SETLIST_CACHE_SECONDS)
     return answer
 

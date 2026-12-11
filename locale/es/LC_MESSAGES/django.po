@@ -5618,3 +5618,104 @@ msgstr "Escribe tu ciudad"
 #: events/forms.py
 msgid "Choose your region first"
 msgstr "Primero elige tu región"
+
+#: events/models.py
+msgid "Shows a user attended"
+msgstr "Shows a los que fue un usuario"
+
+#: events/models.py events/templates/events/setlistfm_attended.html
+msgid "setlist.fm user name"
+msgstr "usuario de setlist.fm"
+
+#: events/views_venues.py
+msgid "Select at least one show that already happened."
+msgstr "Elige al menos un show que ya haya pasado."
+
+#: events/views_venues.py
+#, python-format
+msgid "%(n)s show added to your diary."
+msgid_plural "%(n)s shows added to your diary."
+msgstr[0] "%(n)s show agregado a tu diario."
+msgstr[1] "%(n)s shows agregados a tu diario."
+
+#: events/views_venues.py
+#, python-format
+msgid "%(n)s was already in your diary."
+msgid_plural "%(n)s were already in your diary."
+msgstr[0] "%(n)s ya estaba en tu diario."
+msgstr[1] "%(n)s ya estaban en tu diario."
+
+#: events/views_venues.py
+msgid "That doesn't look like a setlist.fm user name."
+msgstr "Eso no parece un usuario de setlist.fm."
+
+#: events/templates/events/setlistfm_attended.html
+msgid "Your shows on setlist.fm"
+msgstr "Tus shows en setlist.fm"
+
+#: events/templates/events/setlistfm_attended.html
+msgid ""
+"If you mark the concerts you went to on setlist.fm, bring them to your "
+"diary: write your setlist.fm user name (it's in your profile's link, "
+"setlist.fm/user/<strong>your-name</strong>)."
+msgstr ""
+"Si marcas en setlist.fm los conciertos a los que fuiste, tráelos a tu "
+"diario: escribe tu usuario de setlist.fm (está en el enlace de tu perfil, "
+"setlist.fm/user/<strong>tu-usuario</strong>)."
+
+#: events/templates/events/setlistfm_attended.html
+msgid "See my shows"
+msgstr "Ver mis shows"
+
+#: events/templates/events/setlistfm_attended.html
+#, python-format
+msgid "There's no user “%(username)s” on setlist.fm."
+msgstr "No hay ningún usuario “%(username)s” en setlist.fm."
+
+#: events/templates/events/setlistfm_attended.html
+#, python-format
+msgid "%(username)s went to %(counter)s show."
+msgid_plural "%(username)s went to %(counter)s shows."
+msgstr[0] "%(username)s fue a %(counter)s show."
+msgstr[1] "%(username)s fue a %(counter)s shows."
+
+#: events/templates/events/setlistfm_attended.html
+#, python-format
+msgid "Page %(page)s of %(pages)s."
+msgstr "Página %(page)s de %(pages)s."
+
+#: events/templates/events/setlistfm_attended.html
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "Página %(page)s de %(pages)s"
+
+#: events/templates/events/setlistfm_attended.html
+msgid "Add selected to my diary"
+msgstr "Agregar los elegidos a mi diario"
+
+#: events/templates/events/setlistfm_attended.html
+msgid "Add this show"
+msgstr "Agregar este show"
+
+#: events/templates/events/setlistfm_attended.html
+msgid "Hasn't happened yet"
+msgstr "Todavía no pasa"
+
+#: events/templates/events/setlistfm_attended.html
+msgid "Already on En Vivo:"
+msgstr "Ya está en En Vivo:"
+
+#: events/templates/events/setlistfm_attended.html
+#, python-format
+msgid "%(username)s hasn't marked any shows as attended on setlist.fm yet."
+msgstr "%(username)s todavía no marca shows como asistidos en setlist.fm."
+
+#: events/templates/events/setlistfm_attended.html
+msgid "Adding… (a few seconds per show)"
+msgstr "Agregando… (unos segundos por show)"
+
+#: events/templates/events/setlistfm_shows.html
+#: events/templates/events/first_show.html
+msgid ""
+"Do you mark the shows you go to on setlist.fm? Bring them all to your diary →"
+msgstr "¿Marcas en setlist.fm los shows a los que vas? Tráelos todos a tu diario →"

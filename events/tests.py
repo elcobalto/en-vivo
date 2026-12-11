@@ -5819,3 +5819,129 @@ class StatsYearFilterTests(BaseTestCase):
         self.assertEqual([r["name"] for r in ranking.context["rows"]], ["New Band"])
         self.assertEqual(ranking.context["title"], "Most seen artists · 2023")
         self.assertIsNone(self.client.get(url, {"year": "nope"}).context["year"])
+
+
+# --------------------------------------------------------------------------- shows a setlist.fm user attended
+
+from urllib.error import HTTPError  # noqa: E402
+
+
+@override_settings(SETLISTFM_API_KEY="test-key", SETLISTFM_MIN_INTERVAL=0, SETLISTFM_DAILY_BUDGET=1000,
+                   SETLISTFM_BULK_RESERVE=5, SETLISTFM_USER_DAILY_LIMIT=3, GOOGLE_PLACES_API_KEY="")
+class SetlistFmAttendedTests(BaseTestCase):
+    """setlist.fm's /user/{name}/attended, faked: elcobalto went to 22 shows (two pages), one of them still ahead."""
+
+    def setUp(self):
+        super().setUp()
+        from django.core.cache import cache
+
+        cache.clear()
+        self.opened = []
+        self.pages = {
+            1: [_setlist(), _setlist(id="f0000001", eventDate="20-03-2099"),
+                _setlist(id="43b8e1c8", eventDate="21-03-2019")],
+            2: [_setlist(id="5bd6a7d4", eventDate="01-10-2016", tour={"name": "One on One"})],
+        }
+
+        def fake_open(req, timeout=None):
+            self.opened.append(req.full_url)
+            if "/user/elcobalto/attended" in req.full_url:
+                page = int(req.full_url.rsplit("p=", 1)[1])
+                return _FakeResponse({"type": "setlists", "itemsPerPage": 20, "page": page, "total": 22,
+                                      "setlist": self.pages.get(page, [])})
+            raise HTTPError(req.full_url, 404, "Not Found", {}, None)
+
+        patcher = mock.patch("events.setlistfm.build_opener", return_value=mock.Mock(open=fake_open))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.client.force_login(self.user)
+        self.url = reverse("events:setlistfm_attended")
+
+    def _post(self, ids, page=1):
+        return self.client.post(self.url, {"user": "elcobalto", "page": page, "setlist_id": ids}, follow=True)
+
+    def test_user_names_and_profile_links(self):
+        self.assertEqual(_sfm.clean_username("elcobalto"), "elcobalto")
+        self.assertEqual(_sfm.clean_username(" https://www.setlist.fm/user/elcobalto/ "), "elcobalto")
+        self.assertEqual(_sfm.clean_username("@elcobalto"), "elcobalto")
+        self.assertEqual(_sfm.clean_username("el cobalto"), "")
+        self.assertContains(self.client.get(self.url, {"user": "el cobalto"}),
+                            "That doesn&#x27;t look like a setlist.fm user name.")
+        self.assertEqual(self.opened, [])
+
+    def test_lists_the_attended_shows_and_remembers_the_user_name(self):
+        page = self.client.get(self.url, {"user": "https://www.setlist.fm/user/elcobalto"})
+        self.assertContains(page, "elcobalto went to 22 shows.")
+        self.assertContains(page, "Page 1 of 2.")
+        self.assertContains(page, 'name="setlist_id" value="3b8e1c4c" checked')
+        self.assertNotContains(page, 'value="f0000001"')  # still ahead: can't be added
+        self.assertContains(page, "Hasn't happened yet")
+        self.assertEqual(len(self.opened), 1)
+        self.assertIn("/rest/1.0/user/elcobalto/attended?p=1", self.opened[0])
+        self.assertEqual(SetlistFmCall.objects.get().endpoint, "attended")
+        self.user.profile.refresh_from_db()
+        self.assertEqual(self.user.profile.setlistfm_username, "elcobalto")
+
+        again = self.client.get(self.url)  # the saved name, and the cached page: no new request
+        self.assertContains(again, "elcobalto went to 22 shows.")
+        self.assertEqual(len(self.opened), 1)
+
+    def test_imports_past_shows_to_the_diary_without_more_requests_or_duplicates(self):
+        self.client.get(self.url, {"user": "elcobalto"})
+        response = self._post(["3b8e1c4c", "43b8e1c8", "f0000001", "not-in-the-list"])
+        self.assertContains(response, "2 shows added to your diary.")
+        self.assertEqual(len(self.opened), 1)  # the page brought whole setlists
+        logged = Log.objects.filter(user=self.user).order_by("event__date")
+        self.assertEqual([log.event.date for log in logged], [date(2019, 3, 20), date(2019, 3, 21)])
+        self.assertFalse(Event.objects.filter(date=date(2099, 3, 20)).exists())
+        self.assertEqual(Setlist.objects.count(), 2)
+
+        again = self._post(["3b8e1c4c"])
+        self.assertContains(again, "1 was already in your diary.")
+        self.assertEqual(Log.objects.filter(user=self.user).count(), 2)
+        self.assertEqual(Event.objects.filter(date=date(2019, 3, 20)).count(), 1)
+        page = self.client.get(self.url)
+        self.assertContains(page, "In your diary ✓")
+        self.assertNotContains(page, 'name="setlist_id" value="3b8e1c4c"')
+
+    def test_a_show_already_on_en_vivo_is_reused(self):
+        first = setlistfm_events.create_event_from_setlist(_setlist(), None).event
+        page = self.client.get(self.url, {"user": "elcobalto"})
+        self.assertContains(page, "Already on <strong class=\"brand\">en vivo</strong>:")
+        self._post(["3b8e1c4c"])
+        self.assertEqual(Log.objects.get(user=self.user).event, first)
+
+    def test_more_pages_and_the_daily_limit(self):
+        self.client.get(self.url, {"user": "elcobalto"})
+        second = self.client.get(self.url, {"user": "elcobalto", "page": 2})
+        self.assertContains(second, "One on One")
+        self.assertContains(second, "← Previous")
+        self.assertContains(self._post(["5bd6a7d4"], page=2), "1 show added to your diary.")
+        self.assertEqual(len(self.opened), 2)
+        self.client.get(self.url, {"user": "elcobalto", "page": 3})  # the third request: the user's limit
+        refused = self.client.get(self.url, {"user": "elcobalto", "page": 4})
+        self.assertContains(refused, "You&#x27;ve made a lot of setlist.fm searches today.")
+        self.assertEqual(len(self.opened), 3)
+
+    def test_unknown_user(self):
+        page = self.client.get(self.url, {"user": "nobody-here"})
+        self.assertContains(page, "There's no user “nobody-here” on setlist.fm.")
+        self.user.profile.refresh_from_db()
+        self.assertEqual(self.user.profile.setlistfm_username, "")
+
+    def test_needs_sign_in_and_is_linked_from_setlistfm_and_the_last_show_step(self):
+        self.assertContains(self.client.get(reverse("events:setlistfm_shows")), self.url)
+        self.assertContains(self.client.get(reverse("events:first_show")), self.url)
+        self.client.logout()
+        self.assertEqual(self.client.get(self.url).status_code, 302)
+
+    @override_settings(LANGUAGE_CODE="es")
+    def test_in_spanish(self):
+        from .models import Profile
+
+        Profile.objects.update_or_create(user=self.user, defaults={"language": "es"})
+        page = self.client.get(self.url, {"user": "elcobalto"})
+        self.assertContains(page, "Tus shows en setlist.fm")
+        self.assertContains(page, "elcobalto fue a 22 shows.")
+        self.assertContains(page, "Agregar los elegidos a mi diario")
+        self.assertContains(self._post(["3b8e1c4c"]), "1 show agregado a tu diario.")

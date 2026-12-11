@@ -1049,6 +1049,8 @@ class Profile(TimestampedModel):
         _("Follow the artists I log"), default=False,
         help_text=_("When you add a show to your diary, you start following the artists you saw."),
     )
+    # Their user name on setlist.fm, to import the shows they marked as attended there.
+    setlistfm_username = models.CharField(_("setlist.fm user name"), max_length=64, blank=True, default="")
 
     def __str__(self) -> str:
         return self.name
@@ -1228,6 +1230,7 @@ class SetlistFmCall(models.Model):
         SEARCH = "search", _("Search")
         SETLIST = "setlist", _("Setlist")
         ARTISTS = "artists", _("Artist search")
+        ATTENDED = "attended", _("Shows a user attended")
 
     created_at = models.DateTimeField(db_index=True)
     endpoint = models.CharField(max_length=10, choices=Endpoint.choices)

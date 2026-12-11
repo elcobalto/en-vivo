@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Your shows on setlist.fm" %} · en vivo{% endblock %}
+
+{% block content %}
+  <h1 class="h4 mb-2">{% translate "Your shows on setlist.fm" %}</h1>
+  <p class="small text-body-secondary mb-3">
+    {% blocktranslate trimmed %}
+      If you mark the concerts you went to on setlist.fm, bring them to your diary: write your setlist.fm user name
+      (it's in your profile's link, setlist.fm/user/<strong>your-name</strong>).
+    {% endblocktranslate %}
+  </p>
+
+  <form method="get" class="d-flex gap-2 mb-3" role="search">
+    <input class="form-control" name="user" value="{% if typed %}{{ typed }}{% else %}{{ username }}{% endif %}" required
+           placeholder="{% translate 'setlist.fm user name' %}" aria-label="{% translate 'setlist.fm user name' %}" autocomplete="off" />
+    <button class="btn btn-primary" type="submit">{% translate "See my shows" %}</button>
+  </form>
+
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  {% if not_found %}<div class="alert alert-warning">{% blocktranslate %}There's no user “{{ username }}” on setlist.fm.{% endblocktranslate %}</div>{% endif %}
+
+  {% if results %}
+    <form method="post" id="attended-form">
+      {% csrf_token %}
+      <input type="hidden" name="user" value="{{ username }}" />
+      <input type="hidden" name="page" value="{{ page }}" />
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <span class="small text-body-secondary">{% blocktranslate count counter=total %}{{ username }} went to {{ counter }} show.{% plural %}{{ username }} went to {{ counter }} shows.{% endblocktranslate %}
+          {% if pages > 1 %}{% blocktranslate %}Page {{ page }} of {{ pages }}.{% endblocktranslate %}{% endif %}</span>
+        {% if importable %}<button class="btn btn-success" type="submit" id="import-btn">{% translate "Add selected to my diary" %}</button>{% endif %}
+      </div>
+      <div class="list-group mb-3">
+        {% for s in results %}
+          <label class="list-group-item d-flex gap-3 align-items-start{% if not s.importable %} opacity-75{% endif %}">
+            {% if s.importable %}
+              <input class="form-check-input mt-1" type="checkbox" name="setlist_id" value="{{ s.id }}" checked aria-label="{% translate 'Add this show' %}" />
+            {% else %}
+              <input class="form-check-input mt-1" type="checkbox" disabled{% if s.in_diary %} checked{% endif %} aria-label="{% translate 'Add this show' %}" />
+            {% endif %}
+            <span class="flex-grow-1">
+              <span class="fw-semibold">{{ s.artist.name }}</span>
+              {% if s.venue.name %}<span class="text-body-secondary"> · {{ s.venue.name }}</span>{% endif %}
+              <span class="d-block small text-body-secondary">
+                {% if s.venue.city.name %}{{ s.venue.city.name }}{% endif %}{% if s.venue.city.country.code %}, {{ s.venue.city.country.code }}{% endif %}
+                {% if s.tour.name %} · {{ s.tour.name }}{% endif %}
+                {% if s.url %} · <a href="{{ s.url }}" target="_blank" rel="noreferrer">setlist.fm</a>{% endif %}
+              </span>
+              {% if s.in_diary %}<span class="d-block small text-success mt-1">{% translate "In your diary ✓" %} <a href="{{ s.event.get_absolute_url }}">{{ s.event.title }}</a></span>
+              {% elif s.upcoming %}<span class="d-block small text-body-secondary mt-1">{% translate "Hasn't happened yet" %}</span>
+              {% elif s.event %}<span class="d-block small mt-1">{% translate "Already on En Vivo:" %} <a href="{{ s.event.get_absolute_url }}">{{ s.event.title }}</a></span>{% endif %}
+            </span>
+            <span class="event-date">{% if s.parsed_date %}{{ s.parsed_date|date:"j M Y" }}{% endif %}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </form>
+    {% if pages > 1 %}<nav class="d-flex justify-content-center gap-2">
+      {% if page > 1 %}<a class="btn btn-sm btn-outline-secondary" href="?user={{ username|urlencode }}&page={{ page|add:'-1' }}">{% translate "← Previous" %}</a>{% endif %}
+      <span class="small text-body-secondary align-self-center">{% blocktranslate %}Page {{ page }} of {{ pages }}{% endblocktranslate %}</span>
+      {% if page < pages %}<a class="btn btn-sm btn-outline-secondary" href="?user={{ username|urlencode }}&page={{ page|add:'1' }}">{% translate "Next →" %}</a>{% endif %}
+    </nav>{% endif %}
+  {% elif username and not error and not not_found %}
+    <div class="alert alert-secondary">{% blocktranslate %}{{ username }} hasn't marked any shows as attended on setlist.fm yet.{% endblocktranslate %}</div>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% translate "Adding… (a few seconds per show)" as adding %}
+<script>
+  (function () {
+    var form = document.getElementById("attended-form");
+    var b = document.getElementById("import-btn");
+    if (form && b) form.addEventListener("submit", function () {
+      setTimeout(function () { b.disabled = true; }, 0);
+      b.textContent = "{{ adding|escapejs }}";
+    });
+  })();
+</script>
+{% endblock %}
