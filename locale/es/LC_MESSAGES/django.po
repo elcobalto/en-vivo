@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: En Vivo\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 03:23+0000\n"
+"POT-Creation-Date: 2026-12-18 14:32+0000\n"
 "PO-Revision-Date: 2026-11-20 18:00-0300\n"
 "Last-Translator: En Vivo\n"
 "Language-Team: Spanish\n"
@@ -19,7 +19,7 @@ msgstr "Creado el"
 
 #: events/albums.py:40 events/templates/events/_album_select.html:5
 #: events/templates/events/act_setlist.html:45
-#: events/templates/events/artist_songs_manage.html:18 events/views.py:594
+#: events/templates/events/artist_songs_manage.html:18 events/views.py:667
 msgid "No album"
 msgstr "Sin álbum"
 
@@ -32,174 +32,174 @@ msgstr "Covers sin álbum"
 msgid "Setlist %(id)s couldn't be imported."
 msgstr "No se pudo importar el setlist %(id)s."
 
-#: events/forms.py:51
+#: events/forms.py:52
 msgid "New venue name"
 msgstr "Nombre del nuevo recinto"
 
-#: events/forms.py:52 events/forms.py:352 events/models.py:984
+#: events/forms.py:53 events/forms.py:352 events/models.py:1022
 #: events/templates/events/artist_import_new.html:74
-#: events/templates/events/event_form.html:122
-#: events/templates/events/event_list.html:42
-#: events/templates/events/setlistfm_shows.html:24
+#: events/templates/events/event_form.html:123
+#: events/templates/events/event_list.html:48
+#: events/templates/events/setlistfm_shows.html:25
 msgid "City"
 msgstr "Ciudad"
 
-#: events/forms.py:55 events/forms.py:334 events/forms.py:353
-#: events/models.py:982 events/templates/events/artist_list.html:12
+#: events/forms.py:56 events/forms.py:334 events/forms.py:353
+#: events/models.py:1020 events/templates/events/artist_list.html:12
 #: events/templates/events/diary.html:22
-#: events/templates/events/event_form.html:126
-#: events/templates/events/setlistfm_shows.html:36
+#: events/templates/events/event_form.html:127
+#: events/templates/events/setlistfm_shows.html:37
 msgid "Country"
 msgstr "País"
 
-#: events/forms.py:77 events/forms.py:406 events/forms.py:438
-#: events/forms.py:475 events/templates/events/artist_songs.html:64
+#: events/forms.py:80 events/forms.py:401 events/forms.py:433
+#: events/forms.py:470 events/templates/events/artist_songs.html:64
 #: events/templates/events/list_form.html:13
 msgid "Title"
 msgstr "Título"
 
-#: events/forms.py:77 events/forms.py:438 events/models.py:820
+#: events/forms.py:80 events/forms.py:433 events/models.py:858
 #: events/templates/events/artist_detail.html:177
 #: events/templates/events/artist_songs.html:65
 #: events/templates/events/bulk_import.html:33
 #: events/templates/events/diary.html:9 events/templates/events/diary.html:75
-#: events/templates/events/event_list.html:22
+#: events/templates/events/event_list.html:28
 #: events/templates/events/profile_stats.html:24
 #: events/templates/events/setlistfm_usage.html:88
 msgid "Type"
 msgstr "Tipo"
 
-#: events/forms.py:77 events/templates/events/bulk_import.html:33
+#: events/forms.py:80 events/templates/events/bulk_import.html:33
 #: events/templates/events/diary.html:75
 msgid "Date"
 msgstr "Fecha"
 
-#: events/forms.py:77 events/templates/events/bulk_import.html:33
+#: events/forms.py:80 events/templates/events/bulk_import.html:33
 #: events/templates/events/bulk_review.html:26
-#: events/templates/events/event_form.html:84
-#: events/templates/events/setlistfm_shows.html:28
-#: events/templates/events/venue_detail.html:16
-#: events/templates/events/venue_detail.html:21
+#: events/templates/events/event_form.html:85
+#: events/templates/events/setlistfm_shows.html:29
+#: events/templates/events/venue_detail.html:18
+#: events/templates/events/venue_detail.html:23
 msgid "Venue"
 msgstr "Recinto"
 
-#: events/forms.py:78 events/forms.py:407 events/forms.py:439
-#: events/forms.py:475 events/models.py:346
+#: events/forms.py:81 events/forms.py:402 events/forms.py:434
+#: events/forms.py:470 events/models.py:345
 #: events/templates/events/list_form.html:18
 msgid "Description"
 msgstr "Descripción"
 
-#: events/forms.py:78 events/forms.py:407 events/forms.py:438
-#: events/models.py:347
+#: events/forms.py:81 events/forms.py:402 events/forms.py:433
+#: events/models.py:346
 msgid "Poster / image URL"
 msgstr "URL del afiche o imagen"
 
-#: events/forms.py:79
+#: events/forms.py:82
 msgid "Only for theater and dance: the original play this staging is of. Its name becomes the event's name."
 msgstr "Solo para teatro y danza: la obra original de este montaje. Su nombre pasa a ser el nombre del evento."
 
-#: events/forms.py:80
+#: events/forms.py:83
 msgid "Which production of the play this date belongs to (the West End, Broadway, a season in Santiago…). Its dates share the staging's photo."
 msgstr "A qué montaje de la obra pertenece esta fecha (el del West End, el de Broadway, una temporada en Santiago…). Sus fechas comparten la foto del montaje."
 
-#: events/forms.py:82
+#: events/forms.py:85
 msgid "Only for festivals: the festival this day belongs to. Tours are set per act in the lineup."
 msgstr "Solo para festivales: el festival al que pertenece este día. Las giras se indican por artista en el line-up."
 
-#: events/forms.py:87 events/models.py:31
+#: events/forms.py:90 events/models.py:31
 msgid "Festival"
 msgstr "Festival"
 
-#: events/forms.py:94 events/templates/events/event_photo.html:37
+#: events/forms.py:97 events/templates/events/event_photo.html:37
 #, python-format
 msgid "Use this photo for %(what)s (%(others)s)"
 msgstr "Usar esta foto para %(what)s (%(others)s)"
 
-#: events/forms.py:102
+#: events/forms.py:105
 #, python-format
 msgid "Off because %(n)s of them has a different photo; tick it to replace it."
 msgid_plural "Off because %(n)s of them have a different photo; tick it to replace them."
 msgstr[0] "Desmarcado porque %(n)s de ellos tiene otra foto; márcalo para reemplazarla."
 msgstr[1] "Desmarcado porque %(n)s de ellos tienen otra foto; márcalo para reemplazarlas."
 
-#: events/forms.py:113
+#: events/forms.py:116
 msgid "Leave blank to use the headliner's name"
 msgstr "Déjalo en blanco para usar el nombre del cabeza de cartel"
 
-#: events/forms.py:117
+#: events/forms.py:120
 #, python-format
 msgid "Automatic: %(title)s"
 msgstr "Automático: %(title)s"
 
-#: events/forms.py:137
+#: events/forms.py:140
 msgid "New staging"
 msgstr "Nuevo montaje"
 
-#: events/forms.py:144
+#: events/forms.py:147
 #, python-format
 msgid "Use this photo for the whole staging (%(n)s date)"
 msgid_plural "Use this photo for the whole staging (%(n)s dates)"
 msgstr[0] "Usar esta foto para todo el montaje (%(n)s fecha)"
 msgstr[1] "Usar esta foto para todo el montaje (%(n)s fechas)"
 
-#: events/forms.py:147
+#: events/forms.py:150
 msgid "Dates without a photo of their own show the staging's. Untick it to keep this photo for this date only."
 msgstr "Las fechas sin foto propia muestran la del montaje. Desmárcalo para dejar esta foto solo en esta fecha."
 
-#: events/forms.py:149
+#: events/forms.py:152
 msgid "Leave blank to show the staging's photo."
 msgstr "Déjalo en blanco para mostrar la foto del montaje."
 
-#: events/forms.py:164
+#: events/forms.py:167
 msgid "Pick an existing venue or add a new one, not both."
 msgstr "Elige un recinto existente o agrega uno nuevo, no ambos."
 
-#: events/forms.py:227 events/views.py:1292
+#: events/forms.py:230 events/views.py:1368
 msgid "New artist"
 msgstr "Nuevo artista"
 
-#: events/forms.py:228
+#: events/forms.py:231
 msgid "…or type a new artist"
 msgstr "…o escribe un artista nuevo"
 
-#: events/forms.py:234 events/forms.py:439
+#: events/forms.py:237 events/forms.py:434
 #: events/templates/events/_artist_imports.html:4
-#: events/templates/events/_lineup_editor.html:15
+#: events/templates/events/_lineup_editor.html:20
 #: events/templates/events/_lineup_row.html:7
 #: events/templates/events/artist_import.html:44
 #: events/templates/events/artist_import_new.html:19
-#: events/templates/events/setlistfm_shows.html:20
+#: events/templates/events/setlistfm_shows.html:21
 msgid "Artist"
 msgstr "Artista"
 
-#: events/forms.py:234 events/templates/events/_lineup_editor.html:15
+#: events/forms.py:237 events/templates/events/_lineup_editor.html:20
 #: events/templates/events/_lineup_row.html:13
 msgid "Role"
 msgstr "Rol"
 
-#: events/forms.py:234
+#: events/forms.py:237
 msgid "Order"
 msgstr "Orden"
 
-#: events/forms.py:234
+#: events/forms.py:237
 msgid "Time"
 msgstr "Hora"
 
-#: events/forms.py:235 events/models.py:701
-#: events/templates/events/_lineup_editor.html:16
+#: events/forms.py:238 events/models.py:739
+#: events/templates/events/_lineup_editor.html:21
 #: events/templates/events/_lineup_row.html:15
 msgid "Tour"
 msgstr "Gira"
 
-#: events/forms.py:250
+#: events/forms.py:253
 msgid "No tour"
 msgstr "Sin gira"
 
-#: events/forms.py:263
+#: events/forms.py:266
 msgid "Pick an artist or type a new one, not both."
 msgstr "Elige un artista o escribe uno nuevo, no ambos."
 
-#: events/forms.py:265
+#: events/forms.py:268
 msgid "Pick an artist or type a new one."
 msgstr "Elige un artista o escribe uno nuevo."
 
@@ -212,7 +212,7 @@ msgstr "%(role)s no es una etiqueta para eventos de tipo %(type)s."
 msgid "Search bands…"
 msgstr "Buscar bandas…"
 
-#: events/forms.py:334 events/forms.py:352 events/models.py:343
+#: events/forms.py:334 events/forms.py:352 events/models.py:342
 msgid "Name"
 msgstr "Nombre"
 
@@ -220,7 +220,7 @@ msgstr "Nombre"
 msgid "Kind"
 msgstr "Tipo"
 
-#: events/forms.py:334 events/forms.py:501
+#: events/forms.py:334 events/forms.py:496
 msgid "Bio"
 msgstr "Biografía"
 
@@ -244,7 +244,7 @@ msgstr "Bandas en las que estuvo este artista. Sus canciones tocadas como covers
 msgid "Address"
 msgstr "Dirección"
 
-#: events/forms.py:352 events/models.py:983
+#: events/forms.py:352 events/models.py:1021
 msgid "Region"
 msgstr "Región"
 
@@ -256,177 +256,193 @@ msgstr "Capacidad"
 msgid "Photo URL"
 msgstr "URL de la foto"
 
-#: events/forms.py:406 events/models.py:27 events/models.py:284
-#: events/models.py:688 events/views.py:1227
+#: events/forms.py:401 events/models.py:27 events/models.py:283
+#: events/models.py:726 events/views.py:1304
 msgid "Music"
 msgstr "Música"
 
-#: events/forms.py:406 events/models.py:284 events/models.py:689
-#: events/views.py:1228
+#: events/forms.py:401 events/models.py:283 events/models.py:727
+#: events/views.py:1305
 msgid "Lyrics"
 msgstr "Letra"
 
-#: events/forms.py:406 events/models.py:285 events/views.py:1227
+#: events/forms.py:401 events/models.py:284 events/views.py:1304
 msgid "Author / book"
 msgstr "Autor / libreto"
 
-#: events/forms.py:409
+#: events/forms.py:404
 msgid "Who composed the music (musicals, operas…)."
 msgstr "Quién compuso la música (musicales, óperas…)."
 
-#: events/forms.py:410
+#: events/forms.py:405
 msgid "Who wrote the song lyrics."
 msgstr "Quién escribió la letra de las canciones."
 
-#: events/forms.py:411
+#: events/forms.py:406
 msgid "Who wrote the play, or the book (the spoken script) of a musical."
 msgstr "Quién escribió la obra, o el libreto (el texto hablado) de un musical."
 
-#: events/forms.py:419
+#: events/forms.py:414
 msgid "Search people, or type a new name…"
 msgstr "Busca personas o escribe un nombre nuevo…"
 
-#: events/forms.py:440
+#: events/forms.py:435
 msgid "Whose tour or run this is. Leave empty for a festival."
 msgstr "De quién es esta gira o temporada. Déjalo vacío si es un festival."
 
-#: events/forms.py:449
+#: events/forms.py:444
 msgid "“{}” already exists: <a href=\"{}\">open it</a> instead of creating a new one."
 msgstr "“{}” ya existe: <a href=\"{}\">ábrelo</a> en vez de crear uno nuevo."
 
-#: events/forms.py:455
+#: events/forms.py:450
 msgid "No rating"
 msgstr "Sin calificación"
 
-#: events/forms.py:460 events/templates/events/diary.html:17
+#: events/forms.py:455 events/templates/events/diary.html:17
 #: events/templates/events/diary.html:75
 msgid "Rating"
 msgstr "Calificación"
 
-#: events/forms.py:466
+#: events/forms.py:461
 msgid "Add a review…"
 msgstr "Escribe una reseña…"
 
-#: events/forms.py:467
+#: events/forms.py:462
 msgid "♥ Liked it"
 msgstr "♥ Me gustó"
 
-#: events/forms.py:467 events/templates/events/admin_tools.html:159
+#: events/forms.py:462 events/templates/events/admin_tools.html:159
 #: events/templates/events/diary.html:75
 #: events/templates/events/event_logs.html:20
 msgid "Review"
 msgstr "Reseña"
 
-#: events/forms.py:467
+#: events/forms.py:462
 msgid "Contains spoilers"
 msgstr "Contiene spoilers"
 
-#: events/forms.py:486
+#: events/forms.py:481
 msgid "Username"
 msgstr "Nombre de usuario"
 
-#: events/forms.py:487
+#: events/forms.py:482
 msgid "3–30 letters, numbers, dots, hyphens or underscores. Your profile lives at /u/<username>/."
 msgstr "De 3 a 30 letras, números, puntos, guiones o guiones bajos. Tu perfil queda en /u/<usuario>/."
 
-#: events/forms.py:488
+#: events/forms.py:483
 msgid "Use only letters, numbers, dots, hyphens or underscores (3–30 characters)."
 msgstr "Usa solo letras, números, puntos, guiones o guiones bajos (de 3 a 30 caracteres)."
 
-#: events/forms.py:491 events/models.py:1002
+#: events/forms.py:486 events/models.py:1040
 msgid "Language"
 msgstr "Idioma"
 
-#: events/forms.py:492 events/models.py:1003
+#: events/forms.py:487 events/models.py:1041
 msgid "The language En Vivo is shown in for you."
 msgstr "El idioma en que ves En Vivo."
 
-#: events/forms.py:500
+#: events/forms.py:495
 msgid "Display name"
 msgstr "Nombre visible"
 
-#: events/forms.py:500
+#: events/forms.py:495
 msgid "Location"
 msgstr "Ubicación"
 
-#: events/forms.py:500
+#: events/forms.py:495
 msgid "Avatar image URL"
 msgstr "URL de la foto de perfil"
 
-#: events/forms.py:503
+#: events/forms.py:498
 msgid "Upcoming events on the home page are shown for this city (or your country)."
 msgstr "La página de inicio muestra los próximos eventos de esta ciudad (o de tu país)."
 
-#: events/forms.py:504
+#: events/forms.py:499
 msgid "Also the default country for setlist.fm searches and new venues."
 msgstr "También es el país por defecto para las búsquedas en setlist.fm y los recintos nuevos."
 
-#: events/forms.py:505
+#: events/forms.py:500
 msgid "Your state or region, as venues write it (e.g. Región Metropolitana)."
 msgstr "Tu región o estado, como lo escriben los recintos (por ejemplo, Región Metropolitana)."
 
-#: events/forms.py:506
+#: events/forms.py:501
 msgid "Shows headlined by artists from your country."
 msgstr "Shows encabezados por artistas de tu país."
 
-#: events/forms.py:507
+#: events/forms.py:502
 msgid "Shows headlined by artists from other countries."
 msgstr "Shows encabezados por artistas de otros países."
 
-#: events/forms.py:535
+#: events/forms.py:530
+msgid "Choose…"
+msgstr "Elige…"
+
+#: events/forms.py:530
+msgid "Other city…"
+msgstr "Otra ciudad…"
+
+#: events/forms.py:531
+msgid "Type your city"
+msgstr "Escribe tu ciudad"
+
+#: events/forms.py:532
+msgid "Choose your region first"
+msgstr "Primero elige tu región"
+
+#: events/forms.py:540
 #, python-format
 msgid "Also follow the %(n)s artist you've already logged"
 msgid_plural "Also follow the %(n)s artists you've already logged"
 msgstr[0] "Seguir también al %(n)s artista que ya registraste"
 msgstr[1] "Seguir también a los %(n)s artistas que ya registraste"
 
-#: events/forms.py:537
+#: events/forms.py:542
 msgid "Every artist you saw at the shows in your diary that you don't follow yet."
 msgstr "Todos los artistas que viste en los shows de tu diario y que aún no sigues."
 
-#: events/forms.py:557
+#: events/forms.py:562
 msgid "That username is taken."
 msgstr "Ese nombre de usuario ya está en uso."
 
-#: events/forms.py:591
+#: events/forms.py:596
 msgid "date not added"
 msgstr "sin fecha"
 
-#: events/forms.py:626
+#: events/forms.py:631
 #, python-format
 msgid "Favourite %(number)s"
 msgstr "Favorito %(number)s"
 
-#: events/forms.py:631
+#: events/forms.py:636
 msgid "Headliners"
 msgstr "Cabezas de cartel"
 
-#: events/forms.py:632
+#: events/forms.py:637
 #, python-format
 msgid "Act %(number)s"
 msgstr "Artista %(number)s"
 
-#: events/forms.py:654
+#: events/forms.py:659
 msgid "Each favourite must be a different event."
 msgstr "Cada favorito tiene que ser un evento distinto."
 
-#: events/forms.py:708
+#: events/forms.py:713
 msgid "Reply…"
 msgstr "Responder…"
 
-#: events/forms.py:716
+#: events/forms.py:721
 msgid "What is it?"
 msgstr "¿Qué es?"
 
-#: events/forms.py:716
+#: events/forms.py:721
 msgid "Tell us"
 msgstr "Cuéntanos"
 
-#: events/forms.py:719
+#: events/forms.py:724
 msgid "What happened, or what would you like? For bugs: what you did and what you expected."
 msgstr "¿Qué pasó o qué te gustaría? Si es un error: qué hiciste y qué esperabas que pasara."
 
-#: events/forms.py:731 events/templates/events/staging_detail.html:19
+#: events/forms.py:736 events/templates/events/staging_detail.html:19
 msgid "Every date without a photo of its own shows this one."
 msgstr "Todas las fechas sin foto propia muestran esta."
 
@@ -522,7 +538,7 @@ msgstr "Danza"
 msgid "Multicultural"
 msgstr "Multicultural"
 
-#: events/models.py:33 events/models.py:690 events/models.py:814
+#: events/models.py:33 events/models.py:728 events/models.py:852
 msgid "Other"
 msgstr "Otro"
 
@@ -596,299 +612,324 @@ msgstr "Integrante de"
 msgid "Bands this artist was a member of."
 msgstr "Bandas de las que fue integrante este artista."
 
-#: events/models.py:326
+#: events/models.py:325
 msgid "Whole photo on a blurred background"
 msgstr "Foto completa sobre un fondo difuminado"
 
-#: events/models.py:327
+#: events/models.py:326
 msgid "Crop to fill"
 msgstr "Recortar para rellenar"
 
-#: events/models.py:328
+#: events/models.py:327
 msgid "Stretch to fill (may look distorted)"
 msgstr "Estirar para rellenar (puede verse deformada)"
 
-#: events/models.py:329
+#: events/models.py:328
 msgid "Auto: stretch photos close to poster shape, blur wider ones"
 msgstr "Automático: estira las fotos con forma de afiche y difumina las más anchas"
 
-#: events/models.py:340 events/models.py:442
+#: events/models.py:339 events/models.py:441
 msgid "Original play"
 msgstr "Obra original"
 
-#: events/models.py:344
+#: events/models.py:343
 msgid "Optional. Leave blank to use the play's name with where and when."
 msgstr "Opcional. Déjalo en blanco para usar el nombre de la obra con el lugar y el año."
 
-#: events/models.py:349 events/models.py:461
+#: events/models.py:348 events/models.py:460
 msgid "Thumbnail"
 msgstr "Miniatura"
 
-#: events/models.py:350 events/models.py:462
+#: events/models.py:349 events/models.py:461
 msgid "How the photo fits the poster-shaped thumbnails on cards and lists."
 msgstr "Cómo se ajusta la foto a las miniaturas con forma de afiche en tarjetas y listas."
 
-#: events/models.py:392 events/models.py:447
+#: events/models.py:391 events/models.py:446
 #: events/templates/events/play_detail.html:34
 #: events/templates/events/staging_detail.html:22
 msgid "Staging"
 msgstr "Montaje"
 
-#: events/models.py:429
+#: events/models.py:428
 msgid "Optional. Leave blank to use the headliner's name."
 msgstr "Opcional. Déjalo en blanco para usar el nombre del cabeza de cartel."
 
-#: events/models.py:518
+#: events/models.py:467
+msgid "Order acts by set time"
+msgstr "Ordenar por horario"
+
+#: events/models.py:468
+msgid "Acts with a set time are listed from the latest set to the earliest. Acts without one keep their place."
+msgstr "Los artistas con horario aparecen del que tocó más tarde al más temprano. Los que no tienen horario mantienen su lugar."
+
+#: events/models.py:471
+msgid "Headliners first"
+msgstr "Cabezas de cartel primero"
+
+#: events/models.py:471
+msgid "Headliners stay at the top, whatever time they played."
+msgstr "Los cabezas de cartel quedan arriba, sin importar a qué hora tocaron."
+
+#: events/models.py:526
 msgid "more"
 msgstr "más"
 
-#: events/models.py:680 events/templates/events/festival_add_artists.html:21
+#: events/models.py:718 events/templates/events/festival_add_artists.html:21
 #: events/templates/events/festival_add_artists.html:83
 msgid "Headliner"
 msgstr "Cabeza de cartel"
 
-#: events/models.py:681
+#: events/models.py:719
 msgid "Support"
 msgstr "Telonero"
 
-#: events/models.py:682
+#: events/models.py:720
 msgid "Guest"
 msgstr "Invitado"
 
-#: events/models.py:683 events/templates/events/event_detail.html:66
+#: events/models.py:721 events/templates/events/event_detail.html:66
 #: events/templates/events/staging_detail.html:37
 msgid "Cast"
 msgstr "Elenco"
 
-#: events/models.py:684
+#: events/models.py:722
 msgid "Host"
 msgstr "Animador"
 
-#: events/models.py:685
+#: events/models.py:723
 msgid "Director"
 msgstr "Director"
 
-#: events/models.py:686
+#: events/models.py:724
 msgid "Author / playwright / book"
 msgstr "Autor / dramaturgo / libreto"
 
-#: events/models.py:687
+#: events/models.py:725
 msgid "Choreographer"
 msgstr "Coreografía"
 
-#: events/models.py:691 events/templates/events/festival_add_artists.html:20
+#: events/models.py:729 events/templates/events/festival_add_artists.html:20
 #: events/templates/events/festival_add_artists.html:82
 msgid "Performer"
 msgstr "Intérprete"
 
-#: events/models.py:697 events/templates/events/_lineup_editor.html:16
+#: events/models.py:735 events/templates/events/_lineup_editor.html:21
 #: events/templates/events/_lineup_row.html:14
 msgid "Set time"
 msgstr "Hora de su show"
 
-#: events/models.py:722
+#: events/models.py:760
 msgid "Written by"
 msgstr "Escrita por"
 
-#: events/models.py:722
+#: events/models.py:760
 msgid "Directed by"
 msgstr "Dirigida por"
 
-#: events/models.py:722
+#: events/models.py:760
 msgid "Choreography by"
 msgstr "Coreografía de"
 
-#: events/models.py:723
+#: events/models.py:761
 msgid "Music by"
 msgstr "Música de"
 
-#: events/models.py:723
+#: events/models.py:761
 msgid "Lyrics by"
 msgstr "Letra de"
 
-#: events/models.py:792
+#: events/models.py:830
 msgid "Cover of"
 msgstr "Cover de"
 
-#: events/models.py:808
+#: events/models.py:846
 msgid "LP"
 msgstr "LP"
 
-#: events/models.py:809
+#: events/models.py:847
 msgid "EP"
 msgstr "EP"
 
-#: events/models.py:810
+#: events/models.py:848
 msgid "Single"
 msgstr "Single"
 
-#: events/models.py:811
+#: events/models.py:849
 msgid "Compilation"
 msgstr "Compilado"
 
-#: events/models.py:812
+#: events/models.py:850
 msgid "Live"
 msgstr "En vivo"
 
-#: events/models.py:813
+#: events/models.py:851
 msgid "Soundtrack"
 msgstr "Banda sonora"
 
-#: events/models.py:862
+#: events/models.py:900
 msgid "Tape"
 msgstr "Grabación"
 
-#: events/models.py:900
+#: events/models.py:938
 msgid "Ranked list"
 msgstr "Lista numerada"
 
-#: events/models.py:900
+#: events/models.py:938
 msgid "Show numbers next to each entry."
 msgstr "Muestra un número junto a cada elemento."
 
-#: events/models.py:963
+#: events/models.py:1001
 msgid "Home city"
 msgstr "Ciudad de residencia"
 
-#: events/models.py:964
+#: events/models.py:1002
 msgid "Home country"
 msgstr "País de residencia"
 
-#: events/models.py:965
+#: events/models.py:1003
 msgid "Home region or state"
 msgstr "Región o estado"
 
-#: events/models.py:968
+#: events/models.py:1006
 msgid "My city"
 msgstr "Mi ciudad"
 
-#: events/models.py:969
+#: events/models.py:1007
 msgid "My region"
 msgstr "Mi región"
 
-#: events/models.py:970
+#: events/models.py:1008
 msgid "My whole country"
 msgstr "Todo mi país"
 
-#: events/models.py:974
+#: events/models.py:1012
 msgid "Upcoming shows by local artists"
 msgstr "Próximos shows de artistas locales"
 
-#: events/models.py:976
+#: events/models.py:1014
 msgid "Upcoming shows by international artists"
 msgstr "Próximos shows de artistas internacionales"
 
-#: events/models.py:981
+#: events/models.py:1019
 msgid "All"
 msgstr "Todo"
 
-#: events/models.py:989
+#: events/models.py:1027
 msgid "Thumbnails"
 msgstr "Miniaturas"
 
-#: events/models.py:990
+#: events/models.py:1028
 msgid "As each event is set"
 msgstr "Según cada evento"
 
-#: events/models.py:991
+#: events/models.py:1029
 msgid "How photos fit the poster-shaped thumbnails when you browse."
 msgstr "Cómo se ajustan las fotos a las miniaturas con forma de afiche mientras navegas."
 
-#: events/models.py:995
+#: events/models.py:1033
 msgid "Mark setlist.fm imports as attended"
 msgstr "Marcar como asistidos los shows importados de setlist.fm"
 
-#: events/models.py:996
+#: events/models.py:1034
 msgid "Starts the \"I attended these shows\" box ticked when you import shows from setlist.fm. You can still untick it on each import."
 msgstr "La casilla “Fui a estos shows” aparece marcada al importar shows de setlist.fm. Igual puedes desmarcarla en cada importación."
 
-#: events/models.py:1007
+#: events/models.py:1045
 msgid "Home page: only artists I follow"
 msgstr "Inicio: solo artistas que sigo"
 
-#: events/models.py:1008
+#: events/models.py:1046
 msgid "Shows and reviews on the home page are only those with artists you follow."
 msgstr "La página de inicio muestra solo shows y reseñas con artistas que sigues."
 
-#: events/models.py:1012
+#: events/models.py:1050
 msgid "Follow the artists I log"
 msgstr "Seguir a los artistas que registro"
 
-#: events/models.py:1013
+#: events/models.py:1051
 msgid "When you add a show to your diary, you start following the artists you saw."
 msgstr "Al agregar un show a tu diario, empiezas a seguir a los artistas que viste."
 
-#: events/models.py:1166
+#: events/models.py:1054 events/templates/events/first_show.html:23
+#: events/templates/events/setlistfm_attended.html:19
+msgid "setlist.fm user name"
+msgstr "usuario de setlist.fm"
+
+#: events/models.py:1206
 msgid "Bug"
 msgstr "Error"
 
-#: events/models.py:1167
+#: events/models.py:1207
 msgid "Idea or feedback"
 msgstr "Idea o comentario"
 
-#: events/models.py:1173
+#: events/models.py:1213
 msgid "Page"
 msgstr "Página"
 
-#: events/models.py:1191 events/templates/base.html:121
+#: events/models.py:1231 events/templates/base.html:121
+#: events/templates/events/_show_finder.html:15
 #: events/templates/events/artist_import.html:45
 #: events/templates/events/artist_import_new.html:20
 #: events/templates/events/artist_list.html:20
 #: events/templates/events/event_photo.html:43
 #: events/templates/events/festival_add_artists.html:46
-#: events/templates/events/first_show.html:16
 #: events/templates/events/play_list.html:12
 #: events/templates/events/search.html:4 events/templates/events/search.html:8
 #: events/templates/events/search.html:9
 #: events/templates/events/setlist_search.html:27
-#: events/templates/events/setlistfm_shows.html:39
+#: events/templates/events/setlistfm_shows.html:40
 msgid "Search"
 msgstr "Buscar"
 
-#: events/models.py:1192
+#: events/models.py:1232
 msgid "Setlist"
 msgstr "Setlist"
 
-#: events/models.py:1193
+#: events/models.py:1233
 msgid "Artist search"
 msgstr "Búsqueda de artistas"
 
-#: events/models.py:1250
+#: events/models.py:1234
+msgid "Shows a user attended"
+msgstr "Shows a los que fue un usuario"
+
+#: events/models.py:1291
 msgid "Running"
 msgstr "En curso"
 
-#: events/models.py:1251
+#: events/models.py:1292
 msgid "Paused"
 msgstr "En pausa"
 
-#: events/models.py:1252
+#: events/models.py:1293
 msgid "Done"
 msgstr "Terminada"
 
-#: events/setlistfm.py:97
+#: events/setlistfm.py:99
 msgid "setlist.fm is getting too many requests from En Vivo. Please try again in a minute."
 msgstr "setlist.fm está recibiendo demasiadas consultas de En Vivo. Inténtalo de nuevo en un minuto."
 
-#: events/setlistfm.py:103
+#: events/setlistfm.py:105
 #, python-format
 msgid "Setlist.fm error %(code)s: %(message)s"
 msgstr "Error %(code)s de setlist.fm: %(message)s"
 
-#: events/setlistfm.py:106
+#: events/setlistfm.py:108
 #, python-format
 msgid "Setlist.fm request failed: %(reason)s"
 msgstr "Falló la consulta a setlist.fm: %(reason)s"
 
-#: events/setlistfm.py:187
+#: events/setlistfm.py:224
 msgid "Setlist not found on setlist.fm."
 msgstr "No se encontró el setlist en setlist.fm."
 
-#: events/setlistfm.py:267
+#: events/setlistfm.py:304
 #, python-format
 msgid "This setlist is already attached to “%(event)s”."
 msgstr "Este setlist ya está asociado a “%(event)s”."
 
-#: events/setlistfm_events.py:173
+#: events/setlistfm_events.py:174
 msgid "Something went wrong importing this setlist. Nothing was saved for it."
 msgstr "Algo salió mal al importar este setlist. No se guardó nada de él."
 
@@ -927,7 +968,7 @@ msgstr "Setlists importados"
 #: events/templates/events/_profile_header.html:40
 #: events/templates/events/list_index.html:4
 #: events/templates/events/list_index.html:8
-#: events/templates/events/search.html:45
+#: events/templates/events/search.html:53
 msgid "Lists"
 msgstr "Listas"
 
@@ -992,7 +1033,7 @@ msgstr "Eventos"
 
 #: events/templates/base.html:112 events/templates/events/artist_list.html:4
 #: events/templates/events/artist_list.html:8
-#: events/templates/events/search.html:24
+#: events/templates/events/search.html:32
 msgid "Artists"
 msgstr "Artistas"
 
@@ -1033,32 +1074,21 @@ msgstr "Comentarios de la beta, estadísticas y uso de la API de setlist.fm"
 msgid "Admin"
 msgstr "Admin"
 
-#: events/templates/base.html:129
-msgid "+ Event"
-msgstr "+ Evento"
+#: events/templates/base.html:128 events/templates/events/log_event.html:4
+#: events/templates/events/log_event.html:9
+#
+msgid "Log an event"
+msgstr "Registrar evento"
 
-#: events/templates/base.html:131 events/templates/events/event_form.html:4
-#: events/templates/events/event_form.html:76
-msgid "New event"
-msgstr "Nuevo evento"
-
-#: events/templates/base.html:132
-msgid "Create events from setlist.fm"
-msgstr "Crear eventos desde setlist.fm"
-
-#: events/templates/base.html:132
-msgid "From setlist.fm"
-msgstr "Desde setlist.fm"
-
-#: events/templates/base.html:140
+#: events/templates/base.html:134
 msgid "Logout"
 msgstr "Salir"
 
-#: events/templates/base.html:144 events/templates/registration/login.html:4
+#: events/templates/base.html:138 events/templates/registration/login.html:4
 msgid "Login"
 msgstr "Iniciar sesión"
 
-#: events/templates/base.html:158
+#: events/templates/base.html:152
 msgid "Support En Vivo on Ko-fi"
 msgstr "Apoya a En Vivo en Ko-fi"
 
@@ -1148,7 +1178,7 @@ msgstr "Separar medleys"
 
 #: events/templates/events/_album_chart.html:51
 #: events/templates/events/artist_songs.html:45
-#: events/templates/events/event_list.html:63
+#: events/templates/events/event_list.html:69
 #: events/templates/events/profile_stats.html:39
 #: events/templates/events/songs_ranking.html:20
 msgid "Apply"
@@ -1172,7 +1202,7 @@ msgstr[1] "%(counter)s veces tocadas de %(songs)s canciones"
 #: events/templates/events/_album_chart.html:57
 #: events/templates/events/artist_detail.html:129
 #: events/templates/events/profile_stats.html:120
-#: events/templates/events/setlistfm_shows.html:76
+#: events/templates/events/setlistfm_shows.html:77
 #: events/templates/events/songs_ranking.html:21
 #, python-format
 msgid "%(counter)s song"
@@ -1315,7 +1345,7 @@ msgstr "Guardar favoritos"
 #: events/templates/events/event_detail.html:368
 #: events/templates/events/event_detail.html:389
 #: events/templates/events/event_detail.html:399
-#: events/templates/events/event_form.html:156
+#: events/templates/events/event_form.html:157
 #: events/templates/events/feedback.html:27
 #: events/templates/events/festival_add_artists.html:89
 #: events/templates/events/list_form.html:27
@@ -1348,31 +1378,35 @@ msgstr "Ordenar el line-up según el afiche"
 msgid "Reads the photo and orders these acts as they appear on it, top to bottom; the first line becomes the headliners. Nothing is saved until you press Save."
 msgstr "Lee la foto y ordena a estos artistas como aparecen en ella, de arriba abajo; la primera línea pasa a ser los cabezas de cartel. No se guarda nada hasta que presiones Guardar."
 
-#: events/templates/events/_lineup_editor.html:23
+#: events/templates/events/_lineup_editor.html:15
+msgid "When you save, acts with a set time go from the latest set to the earliest (a set before 6:00 counts as the night before) and headliners stay on top. Untick either to keep your own order."
+msgstr "Al guardar, los artistas con horario van del que tocó más tarde al más temprano (un show antes de las 6:00 cuenta como de la noche anterior) y los cabezas de cartel quedan arriba. Desmarca cualquiera para mantener tu propio orden."
+
+#: events/templates/events/_lineup_editor.html:28
 msgid "+ Add another act"
 msgstr "+ Agregar otro artista"
 
-#: events/templates/events/_lineup_editor.html:24
+#: events/templates/events/_lineup_editor.html:29
 msgid "Type acts, cast or crew as text"
 msgstr "Escribir artistas, elenco o equipo como texto"
 
-#: events/templates/events/_lineup_editor.html:28
+#: events/templates/events/_lineup_editor.html:33
 msgid "One per line. Start a line with a role and a colon to give everyone on it that role."
 msgstr "Uno por línea. Empieza una línea con un rol y dos puntos para darle ese rol a todos los de esa línea."
 
-#: events/templates/events/_lineup_editor.html:29
+#: events/templates/events/_lineup_editor.html:34
 msgid "Director: Alfredo Castro&#10;Cast: Amparo Noguera, Héctor Noguera&#10;Choreography: Joan Turner&#10;Alabama Shakes"
 msgstr "Dirección: Alfredo Castro&#10;Elenco: Amparo Noguera, Héctor Noguera&#10;Coreografía: Joan Turner&#10;Alabama Shakes"
 
-#: events/templates/events/_lineup_editor.html:30
+#: events/templates/events/_lineup_editor.html:35
 msgid "Roles: Headliner, Support, Guest, Cast, Host, Director, Author (also Book or Script), Music, Lyrics, Choreographer, Other (the type of event decides which apply: Music and Lyrics are for theater and dance; anything else becomes Other). After a role, names are separated by commas. Lines without a role are added as Support, or as Cast in theater and dance, and can be separated by •, · , * or ; (not commas, so “Crosby, Stills &amp; Nash” stays one act). Known artists are picked, new names become new artists when you save, and names already in the lineup are skipped."
 msgstr "Roles: Cabeza de cartel, Telonero, Invitado, Elenco, Animador, Director (o Dirección), Autor (también Libreto o Guion), Música, Letra, Coreografía, Otro (el tipo de evento decide cuáles aplican: Música y Letra son para teatro y danza; cualquier otro queda como Otro). Después de un rol, los nombres se separan con comas. Las líneas sin rol se agregan como Telonero, o como Elenco en teatro y danza, y se pueden separar con •, · , * o ; (no con comas, así “Crosby, Stills &amp; Nash” sigue siendo un solo artista). Los artistas conocidos se seleccionan, los nombres nuevos se crean como artistas al guardar y los que ya están en el line-up se omiten."
 
-#: events/templates/events/_lineup_editor.html:32
+#: events/templates/events/_lineup_editor.html:37
 msgid "Add to the lineup"
 msgstr "Agregar al line-up"
 
-#: events/templates/events/_lineup_editor.html:38
+#: events/templates/events/_lineup_editor.html:43
 msgid "Type to search artists. A name that isn't on En Vivo yet is added as a new artist when you save."
 msgstr "Escribe para buscar artistas. Un nombre que todavía no está en En Vivo se agrega como artista nuevo al guardar."
 
@@ -1402,7 +1436,7 @@ msgstr "Quitar esta fila"
 
 #: events/templates/events/_list_card.html:14
 #: events/templates/events/event_detail.html:285
-#: events/templates/events/home.html:98
+#: events/templates/events/home.html:93
 #: events/templates/events/play_list.html:20
 msgid "by"
 msgstr "de"
@@ -1411,10 +1445,10 @@ msgstr "de"
 #: events/templates/events/_person_row.html:6
 #: events/templates/events/_year_histogram.html:9
 #: events/templates/events/artist_list.html:38
-#: events/templates/events/home.html:98
+#: events/templates/events/home.html:93
 #: events/templates/events/profile_stats.html:154
-#: events/templates/events/search.html:26
-#: events/templates/events/search.html:40
+#: events/templates/events/search.html:34
+#: events/templates/events/search.html:48
 #, python-format
 msgid "%(counter)s event"
 msgid_plural "%(counter)s events"
@@ -1426,7 +1460,8 @@ msgstr[1] "%(counter)s eventos"
 #: events/templates/events/artist_list.html:44
 #: events/templates/events/artist_shows.html:25
 #: events/templates/events/diary.html:95
-#: events/templates/events/event_list.html:73
+#: events/templates/events/event_list.html:78
+#: events/templates/events/search.html:23
 msgid "Pages"
 msgstr "Páginas"
 
@@ -1434,8 +1469,10 @@ msgstr "Páginas"
 #: events/templates/events/artist_list.html:45
 #: events/templates/events/artist_shows.html:26
 #: events/templates/events/diary.html:96
-#: events/templates/events/event_list.html:74
-#: events/templates/events/setlistfm_shows.html:90
+#: events/templates/events/event_list.html:79
+#: events/templates/events/search.html:24
+#: events/templates/events/setlistfm_attended.html:63
+#: events/templates/events/setlistfm_shows.html:91
 msgid "← Previous"
 msgstr "← Anterior"
 
@@ -1443,7 +1480,8 @@ msgstr "← Anterior"
 #: events/templates/events/artist_list.html:46
 #: events/templates/events/artist_shows.html:27
 #: events/templates/events/diary.html:97
-#: events/templates/events/event_list.html:75
+#: events/templates/events/event_list.html:80
+#: events/templates/events/search.html:25
 #, python-format
 msgid "Page %(number)s of %(total)s"
 msgstr "Página %(number)s de %(total)s"
@@ -1452,8 +1490,10 @@ msgstr "Página %(number)s de %(total)s"
 #: events/templates/events/artist_list.html:47
 #: events/templates/events/artist_shows.html:28
 #: events/templates/events/diary.html:98
-#: events/templates/events/event_list.html:76
-#: events/templates/events/setlistfm_shows.html:92
+#: events/templates/events/event_list.html:81
+#: events/templates/events/search.html:26
+#: events/templates/events/setlistfm_attended.html:65
+#: events/templates/events/setlistfm_shows.html:93
 msgid "Next →"
 msgstr "Siguiente →"
 
@@ -1603,6 +1643,80 @@ msgid_plural "%(counter)s replies"
 msgstr[0] "%(counter)s respuesta"
 msgstr[1] "%(counter)s respuestas"
 
+#: events/templates/events/_show_finder.html:5
+#
+msgid "Artist or show"
+msgstr "Artista o show"
+
+#: events/templates/events/_show_finder.html:7
+#: events/templates/events/setlist_search.html:17
+msgid "e.g. Green Day"
+msgstr "p. ej. Green Day"
+
+#: events/templates/events/_show_finder.html:10
+#
+msgid "Place or year (optional)"
+msgstr "Lugar o año (opcional)"
+
+#: events/templates/events/_show_finder.html:12
+msgid "e.g. Movistar Arena, Santiago, 2019"
+msgstr "p. ej. Movistar Arena, Santiago, 2019"
+
+#: events/templates/events/_show_finder.html:21
+msgid "Is it one of these?"
+msgstr "¿Es alguno de estos?"
+
+#: events/templates/events/_show_finder.html:30
+#: events/templates/events/setlistfm_attended.html:53
+msgid "In your diary ✓"
+msgstr "En tu diario ✓"
+
+#: events/templates/events/_show_finder.html:30
+msgid "Rate it →"
+msgstr "Califícalo →"
+
+#: events/templates/events/_show_finder.html:37
+#: events/templates/events/event_detail.html:296
+msgid "I was there"
+msgstr "Yo fui"
+
+#: events/templates/events/_show_finder.html:44
+#, python-format
+msgid "No shows match “%(q)s” yet."
+msgstr "Aún no hay shows que coincidan con “%(q)s”."
+
+#: events/templates/events/_show_finder.html:47
+msgid "Not there? Add it"
+msgstr "¿No está? Agrégalo"
+
+#: events/templates/events/_show_finder.html:47
+msgid "Add it"
+msgstr "Agrégalo"
+
+#: events/templates/events/_show_finder.html:52
+msgid "A concert or festival"
+msgstr "Un concierto o festival"
+
+#: events/templates/events/_show_finder.html:53
+msgid "Import it from setlist.fm: the venue, lineup and songs come along."
+msgstr "Impórtalo desde setlist.fm: vienen el recinto, el lineup y las canciones."
+
+#: events/templates/events/_show_finder.html:54
+msgid "Find it on setlist.fm"
+msgstr "Búscalo en setlist.fm"
+
+#: events/templates/events/_show_finder.html:55
+msgid "or add it by hand"
+msgstr "o agrégalo a mano"
+
+#: events/templates/events/_show_finder.html:62
+msgid "Theater, comedy, dance or other"
+msgstr "Teatro, comedia, danza u otro"
+
+#: events/templates/events/_show_finder.html:63
+msgid "Add the show yourself: what it was, when and where."
+msgstr "Agrega el show tú mismo: qué fue, cuándo y dónde."
+
 #: events/templates/events/_song_row.html:6
 #, python-format
 msgid "Played by %(names)s"
@@ -1616,11 +1730,11 @@ msgid_plural "%(counter)s times"
 msgstr[0] "%(counter)s vez"
 msgstr[1] "%(counter)s veces"
 
-#: events/templates/events/_venue_search.html:16
+#: events/templates/events/_venue_search.html:18
 msgid "Search a venue, e.g. Estadio Nacional"
 msgstr "Busca un recinto, p. ej. Estadio Nacional"
 
-#: events/templates/events/_venue_search.html:17
+#: events/templates/events/_venue_search.html:19
 msgid "Search a venue"
 msgstr "Buscar un recinto"
 
@@ -1738,7 +1852,7 @@ msgstr "Como integrante de"
 #: events/templates/events/event_detail.html:336
 #: events/templates/events/event_detail.html:362
 #: events/templates/events/event_detail.html:378
-#: events/templates/events/event_form.html:145
+#: events/templates/events/event_form.html:146
 #: events/templates/events/profile_edit.html:52
 msgid "Close"
 msgstr "Cerrar"
@@ -2035,6 +2149,7 @@ msgstr "Importaciones"
 #: events/templates/events/admin_tools.html:174
 #: events/templates/events/artist_import_new.html:4
 #: events/templates/events/artist_import_new.html:8
+#: events/templates/events/setlist_search_all.html:4
 msgid "Import setlists"
 msgstr "Importar setlists"
 
@@ -2126,7 +2241,7 @@ msgstr "Eliminar artista"
 #: events/templates/events/event_detail.html:180
 #: events/templates/events/production_detail.html:11
 #: events/templates/events/staging_detail.html:11
-#: events/templates/events/venue_detail.html:11
+#: events/templates/events/venue_detail.html:13
 msgid "Change photo"
 msgstr "Cambiar foto"
 
@@ -2135,7 +2250,7 @@ msgstr "Cambiar foto"
 #: events/templates/events/event_detail.html:180
 #: events/templates/events/production_detail.html:15
 #: events/templates/events/staging_detail.html:15
-#: events/templates/events/venue_detail.html:15
+#: events/templates/events/venue_detail.html:17
 msgid "Find photo"
 msgstr "Buscar foto"
 
@@ -2155,7 +2270,7 @@ msgstr[1] "%(counter)s seguidores"
 msgid "Import from setlist.fm"
 msgstr "Importar desde setlist.fm"
 
-#: events/templates/events/artist_detail.html:43 events/views.py:1292
+#: events/templates/events/artist_detail.html:43 events/views.py:1368
 msgid "Edit artist"
 msgstr "Editar artista"
 
@@ -2345,9 +2460,9 @@ msgstr "Tipo de %(album)s"
 #: events/templates/events/artist_detail.html:178
 #: events/templates/events/artist_songs.html:66
 #: events/templates/events/diary.html:13
-#: events/templates/events/event_list.html:35
+#: events/templates/events/event_list.html:41
 #: events/templates/events/profile_stats.html:34
-#: events/templates/events/setlistfm_shows.html:32
+#: events/templates/events/setlistfm_shows.html:33
 msgid "Year"
 msgstr "Año"
 
@@ -2405,8 +2520,8 @@ msgstr "Ver los %(n)s shows →"
 
 #: events/templates/events/artist_detail.html:210
 #: events/templates/events/artist_shows.html:32
-#: events/templates/events/home.html:80
-#: events/templates/events/venue_detail.html:78
+#: events/templates/events/home.html:74
+#: events/templates/events/venue_detail.html:79
 msgid "No events yet."
 msgstr "Todavía no hay eventos."
 
@@ -2464,7 +2579,7 @@ msgid "Added to existing events"
 msgstr "Agregados a eventos existentes"
 
 #: events/templates/events/artist_import.html:31
-#: events/templates/events/setlistfm_shows.html:66
+#: events/templates/events/setlistfm_shows.html:67
 msgid "Already imported"
 msgstr "Ya importado"
 
@@ -2600,7 +2715,7 @@ msgid "from the"
 msgstr "de"
 
 #: events/templates/events/artist_import_new.html:88
-#: events/templates/events/setlistfm_shows.html:83
+#: events/templates/events/setlistfm_shows.html:84
 msgid "Import"
 msgstr "Importar"
 
@@ -2653,7 +2768,7 @@ msgid "No country"
 msgstr "Sin país"
 
 #: events/templates/events/artist_list.html:17
-#: events/templates/events/event_list.html:49
+#: events/templates/events/event_list.html:55
 msgid "Sort by"
 msgstr "Ordenar por"
 
@@ -2693,6 +2808,7 @@ msgid "all shows"
 msgstr "todos los shows"
 
 #: events/templates/events/artist_shows.html:15
+#: events/templates/events/search.html:17
 #, python-format
 msgid "%(counter)s show, latest first."
 msgid_plural "%(counter)s shows, latest first."
@@ -2922,7 +3038,7 @@ msgid "Filter diary"
 msgstr "Filtrar el diario"
 
 #: events/templates/events/diary.html:10
-#: events/templates/events/event_list.html:24
+#: events/templates/events/event_list.html:30
 msgid "All types"
 msgstr "Todos los tipos"
 
@@ -2941,7 +3057,7 @@ msgid "from %(day)s"
 msgstr "desde el %(day)s"
 
 #: events/templates/events/diary.html:30
-#: events/templates/events/venue_detail.html:38
+#: events/templates/events/venue_detail.html:40
 #, python-format
 msgid "until %(day)s"
 msgstr "hasta el %(day)s"
@@ -2951,7 +3067,7 @@ msgid "Filter"
 msgstr "Filtrar"
 
 #: events/templates/events/diary.html:34
-#: events/templates/events/event_list.html:64
+#: events/templates/events/event_list.html:23
 msgid "Clear"
 msgstr "Limpiar"
 
@@ -2985,7 +3101,7 @@ msgid "Spoilers"
 msgstr "Spoilers"
 
 #: events/templates/events/diary.html:92
-#: events/templates/events/event_list.html:80
+#: events/templates/events/event_list.html:85
 msgid "No events match these filters."
 msgstr "Ningún evento coincide con estos filtros."
 
@@ -3152,7 +3268,7 @@ msgid "YouTube video"
 msgstr "Video de YouTube"
 
 #: events/templates/events/event_detail.html:118
-#: events/templates/events/event_videos.html:44 events/views.py:1451
+#: events/templates/events/event_videos.html:44 events/views.py:1527
 msgid "Whole event"
 msgstr "Evento completo"
 
@@ -3413,11 +3529,6 @@ msgstr[1] "En %(counter)s listas:"
 msgid "Your log"
 msgstr "Tu registro"
 
-#: events/templates/events/event_detail.html:296
-#: events/templates/events/first_show.html:36
-msgid "I was there"
-msgstr "Yo fui"
-
 #: events/templates/events/event_detail.html:304
 msgid "Acts you saw"
 msgstr "Artistas que viste"
@@ -3516,6 +3627,11 @@ msgstr "Confirmar"
 msgid "Edit %(title)s"
 msgstr "Editar %(title)s"
 
+#: events/templates/events/event_form.html:4
+#: events/templates/events/event_form.html:76
+msgid "New event"
+msgstr "Nuevo evento"
+
 #: events/templates/events/event_form.html:68
 msgid "Event photo"
 msgstr "Foto del evento"
@@ -3528,62 +3644,62 @@ msgstr "La foto del montaje (esta fecha no tiene una propia)"
 msgid "Photo shown (borrowed: the event has none of its own)"
 msgstr "Foto mostrada (prestada: el evento no tiene una propia)"
 
-#: events/templates/events/event_form.html:86
+#: events/templates/events/event_form.html:87
 msgid "Search venues already on En Vivo or anywhere on Google Maps."
 msgstr "Busca recintos que ya están en En Vivo o en cualquier parte de Google Maps."
 
-#: events/templates/events/event_form.html:103
+#: events/templates/events/event_form.html:104
 msgid "Optional. Leave blank to use the headliner's name; it follows changes to the lineup."
 msgstr "Opcional. Déjalo en blanco para usar el nombre del cabeza de cartel; se actualiza si cambia el line-up."
 
-#: events/templates/events/event_form.html:104
+#: events/templates/events/event_form.html:105
 msgid "Find a photo automatically"
 msgstr "Buscar una foto automáticamente"
 
-#: events/templates/events/event_form.html:105
+#: events/templates/events/event_form.html:106
 msgid "See the staging"
 msgstr "Ver el montaje"
 
-#: events/templates/events/event_form.html:106
+#: events/templates/events/event_form.html:107
 #: events/templates/events/play_list.html:14
 msgid "+ New play"
 msgstr "+ Nueva obra"
 
-#: events/templates/events/event_form.html:107
+#: events/templates/events/event_form.html:108
 msgid "+ New production"
 msgstr "+ Nueva producción"
 
-#: events/templates/events/event_form.html:114
+#: events/templates/events/event_form.html:115
 msgid "Can't find it? Add the venue by hand"
 msgstr "¿No lo encuentras? Agrega el recinto a mano"
 
-#: events/templates/events/event_form.html:117
+#: events/templates/events/event_form.html:118
 msgid "Venue name"
 msgstr "Nombre del recinto"
 
-#: events/templates/events/event_form.html:144
+#: events/templates/events/event_form.html:145
 msgid "Apply to the other dates?"
 msgstr "¿Aplicar a las otras fechas?"
 
-#: events/templates/events/event_form.html:146
+#: events/templates/events/event_form.html:147
 #, python-format
 msgid "This show has %(counter)s other date. Make the same changes there too (the date itself isn't copied)?"
 msgid_plural "This show has %(counter)s other dates. Make the same changes there too (the dates themselves aren't copied)?"
 msgstr[0] "Este espectáculo tiene %(counter)s fecha más. ¿Hacer los mismos cambios ahí también? (la fecha no se copia)"
 msgstr[1] "Este espectáculo tiene %(counter)s fechas más. ¿Hacer los mismos cambios ahí también? (las fechas no se copian)"
 
-#: events/templates/events/event_form.html:148
+#: events/templates/events/event_form.html:149
 msgid "Only this date"
 msgstr "Solo esta fecha"
 
-#: events/templates/events/event_form.html:149
+#: events/templates/events/event_form.html:150
 #, python-format
 msgid "All %(counter)s date"
 msgid_plural "All %(counter)s dates"
 msgstr[0] "Las %(counter)s fecha"
 msgstr[1] "Las %(counter)s fechas"
 
-#: events/templates/events/event_form.html:155
+#: events/templates/events/event_form.html:156
 msgid "Save event"
 msgstr "Guardar evento"
 
@@ -3600,19 +3716,24 @@ msgstr "Importar una lista"
 msgid "+ Add event"
 msgstr "+ Agregar evento"
 
-#: events/templates/events/event_list.html:29
+#: events/templates/events/event_list.html:21
+#
+msgid "Filters"
+msgstr "Filtros"
+
+#: events/templates/events/event_list.html:35
 msgid "When"
 msgstr "Cuándo"
 
-#: events/templates/events/event_list.html:37
+#: events/templates/events/event_list.html:43
 msgid "Any year"
 msgstr "Cualquier año"
 
-#: events/templates/events/event_list.html:44
+#: events/templates/events/event_list.html:50
 msgid "Any city"
 msgstr "Cualquier ciudad"
 
-#: events/templates/events/event_list.html:58
+#: events/templates/events/event_list.html:64
 #: events/templates/events/home.html:22
 msgid "Artists I follow"
 msgstr "Artistas que sigo"
@@ -3896,76 +4017,50 @@ msgid "setlist.fm has no other artists for that search. Try another option above
 msgstr "setlist.fm no tiene otros artistas para esa búsqueda. Prueba otra opción de las de arriba. Puedes agregarlos desde <a href=\"%(edit_url)s\">Editar evento</a>."
 
 #: events/templates/events/first_show.html:4
-msgid "Your last show"
-msgstr "Tu último show"
+#
+msgid "Your shows"
+msgstr "Tus shows"
 
 #: events/templates/events/first_show.html:10
-msgid "What's the last show you went to?"
-msgstr "¿Cuál fue el último show al que fuiste?"
+#
+msgid "Which shows have you been to?"
+msgstr "¿A qué shows has ido?"
 
 #: events/templates/events/first_show.html:11
-msgid "Search for it by artist, show or venue and add it to your diary."
-msgstr "Búscalo por artista, show o recinto y agrégalo a tu diario."
+msgid "Search by artist and place and add every show you went to your diary, as many as you like."
+msgstr "Busca por artista y lugar y agrega a tu diario todos los shows a los que fuiste, los que quieras."
 
-#: events/templates/events/first_show.html:15
-msgid "e.g. Green Day, Movistar Arena…"
-msgstr "p. ej. Green Day, Movistar Arena…"
+#: events/templates/events/first_show.html:18
+msgid "Do you use setlist.fm?"
+msgstr "¿Usas setlist.fm?"
 
-#: events/templates/events/first_show.html:15
-msgid "Search shows"
-msgstr "Buscar shows"
+#: events/templates/events/first_show.html:19
+msgid "Bring all the concerts you marked as attended there to your diary at once."
+msgstr "Trae de una vez a tu diario todos los conciertos que marcaste ahí como asistidos."
 
-#: events/templates/events/first_show.html:21
-msgid "Is it one of these?"
-msgstr "¿Es alguno de estos?"
+#: events/templates/events/first_show.html:24
+msgid "Import my shows"
+msgstr "Importar mis shows"
 
 #: events/templates/events/first_show.html:30
-msgid "In your diary ✓"
-msgstr "En tu diario ✓"
-
-#: events/templates/events/first_show.html:43
-#, python-format
-msgid "No shows match “%(q)s” yet."
-msgstr "Aún no hay shows que coincidan con “%(q)s”."
-
-#: events/templates/events/first_show.html:46
-msgid "Not there? Add it"
-msgstr "¿No está? Agrégalo"
-
-#: events/templates/events/first_show.html:46
-msgid "Add it"
-msgstr "Agrégalo"
-
-#: events/templates/events/first_show.html:51
-msgid "A concert or festival"
-msgstr "Un concierto o festival"
-
-#: events/templates/events/first_show.html:52
-msgid "Import it from setlist.fm: the venue, lineup and songs come along."
-msgstr "Impórtalo desde setlist.fm: vienen el recinto, el lineup y las canciones."
-
-#: events/templates/events/first_show.html:53
-msgid "Find it on setlist.fm"
-msgstr "Búscalo en setlist.fm"
-
-#: events/templates/events/first_show.html:54
-msgid "or add it by hand"
-msgstr "o agrégalo a mano"
-
-#: events/templates/events/first_show.html:61
-msgid "Theater, comedy, dance or other"
-msgstr "Teatro, comedia, danza u otro"
-
-#: events/templates/events/first_show.html:62
-msgid "Add the show yourself: what it was, when and where."
-msgstr "Agrega el show tú mismo: qué fue, cuándo y dónde."
-
-#: events/templates/events/first_show.html:73
-#: events/templates/events/welcome_step.html:36
+#: events/templates/events/setlistfm_attended.html:73
+#: events/templates/events/welcome_step.html:37
 msgid "← Back"
 msgstr "← Volver"
 
-#: events/templates/events/first_show.html:74
+#: events/templates/events/first_show.html:33
+#, python-format
+msgid "%(counter)s show in your diary"
+msgid_plural "%(counter)s shows in your diary"
+msgstr[0] "%(counter)s show en tu diario"
+msgstr[1] "%(counter)s shows en tu diario"
+
+#: events/templates/events/first_show.html:34
+#
+msgid "Done →"
+msgstr "Listo →"
+
+#: events/templates/events/first_show.html:36
 msgid "Skip for now →"
 msgstr "Omitir por ahora →"
 
@@ -4016,53 +4111,45 @@ msgstr "Próximos"
 msgid "All upcoming →"
 msgstr "Todos los próximos →"
 
-#: events/templates/events/home.html:55
+#: events/templates/events/home.html:54
+msgid "Latest reviews"
+msgstr "Últimas reseñas"
+
+#: events/templates/events/home.html:61
 #, python-format
 msgid "Recently in %(recent_place)s"
 msgstr "Hace poco en %(recent_place)s"
 
-#: events/templates/events/home.html:55
+#: events/templates/events/home.html:61
 msgid "Recently happened"
 msgstr "Recién pasados"
 
-#: events/templates/events/home.html:56
+#: events/templates/events/home.html:62
 msgid "All events →"
 msgstr "Todos los eventos →"
 
-#: events/templates/events/home.html:64
-msgid "Latest reviews"
-msgstr "Últimas reseñas"
-
-#: events/templates/events/home.html:71
-msgid "Just added"
-msgstr "Recién agregados"
-
 #: events/templates/events/home.html:72
-msgid "Last added →"
-msgstr "Últimos agregados →"
-
-#: events/templates/events/home.html:78
 msgid "No shows yet by the artists you follow."
 msgstr "Aún no hay shows de los artistas que sigues."
 
-#: events/templates/events/home.html:80
+#: events/templates/events/home.html:74
 #, python-format
 msgid "<a href=\"%(create_url)s\">Add the first one</a>."
 msgstr "<a href=\"%(create_url)s\">Agrega el primero</a>."
 
-#: events/templates/events/home.html:85
+#: events/templates/events/home.html:80
 msgid "From people you follow"
 msgstr "De las personas que sigues"
 
-#: events/templates/events/home.html:86
+#: events/templates/events/home.html:81
 msgid "All activity →"
 msgstr "Toda la actividad →"
 
-#: events/templates/events/home.html:93
+#: events/templates/events/home.html:88
 msgid "New lists"
 msgstr "Listas nuevas"
 
-#: events/templates/events/home.html:94
+#: events/templates/events/home.html:89
 msgid "All lists →"
 msgstr "Todas las listas →"
 
@@ -4129,6 +4216,16 @@ msgstr "+ Nueva lista"
 msgid "No lists yet. Lists are collections like “Best concerts of 2025” or “Every comedy special I've seen”."
 msgstr "Todavía no hay listas. Las listas son colecciones como “Los mejores conciertos de 2025” o “Todos los especiales de comedia que he visto”."
 
+#: events/templates/events/log_event.html:10
+#
+msgid "Search for the artist and the place. If the show is here, add it to your diary; if not, create it."
+msgstr "Busca el artista y el lugar. Si el show está, agrégalo a tu diario; si no, créalo."
+
+#: events/templates/events/log_event.html:13
+#, python-format
+msgid "Or go straight to <a href=\"%(create_url)s\">creating a new event</a> or <a href=\"%(setlistfm_url)s\">importing one from setlist.fm</a>."
+msgstr "O ve directo a <a href=\"%(create_url)s\">crear un evento nuevo</a> o a <a href=\"%(setlistfm_url)s\">importarlo desde setlist.fm</a>."
+
 #: events/templates/events/people.html:8
 msgid "Follow people to see what they log in your activity feed."
 msgstr "Sigue a otras personas para ver lo que registran en tu actividad."
@@ -4145,7 +4242,7 @@ msgstr "Obra"
 msgid "+ New staging of this play"
 msgstr "+ Nuevo montaje de esta obra"
 
-#: events/templates/events/play_detail.html:23 events/views.py:1299
+#: events/templates/events/play_detail.html:23 events/views.py:1375
 msgid "Edit play"
 msgstr "Editar obra"
 
@@ -4165,7 +4262,7 @@ msgstr "Sin foto"
 
 #: events/templates/events/play_detail.html:35
 #: events/templates/events/production_detail.html:40
-#: events/templates/events/search.html:33
+#: events/templates/events/search.html:41
 #: events/templates/events/staging_detail.html:34
 #: events/templates/events/staging_detail.html:38
 #, python-format
@@ -4248,7 +4345,7 @@ msgstr "Nada que revisar."
 msgid "Tour by"
 msgstr "Gira de"
 
-#: events/templates/events/production_detail.html:24 events/views.py:1296
+#: events/templates/events/production_detail.html:24 events/views.py:1372
 msgid "Edit production"
 msgstr "Editar producción"
 
@@ -4479,15 +4576,15 @@ msgstr "Buscar eventos, artistas, producciones, recintos, listas"
 msgid "Nothing found for “%(q)s”."
 msgstr "No se encontró nada para “%(q)s”."
 
-#: events/templates/events/search.html:20
+#: events/templates/events/search.html:18
 msgid "All matching events →"
 msgstr "Todos los eventos que coinciden →"
 
-#: events/templates/events/search.html:31
+#: events/templates/events/search.html:39
 msgid "Productions"
 msgstr "Producciones"
 
-#: events/templates/events/search.html:38
+#: events/templates/events/search.html:46
 msgid "Venues"
 msgstr "Recintos"
 
@@ -4504,35 +4601,144 @@ msgstr "Importar un setlist para “%(title)s”"
 msgid "Artist on setlist.fm"
 msgstr "Artista en setlist.fm"
 
-#: events/templates/events/setlist_search.html:17
-msgid "e.g. Green Day"
-msgstr "p. ej. Green Day"
-
 #: events/templates/events/setlist_search.html:23
 #, python-format
 msgid "Any date (not just %(date)s)"
 msgstr "Cualquier fecha (no solo el %(date)s)"
 
-#: events/templates/events/setlist_search.html:42
+#: events/templates/events/setlist_search.html:32
+#, python-format
+msgid "Or look up every act on the bill on %(date)s and import them together."
+msgstr "O busca a todos los artistas del cartel el %(date)s e impórtalos juntos."
+
+#: events/templates/events/setlist_search.html:33
+msgid "Search all performers"
+msgstr "Buscar a todos los artistas"
+
+#: events/templates/events/setlist_search.html:49
+#: events/templates/events/setlist_search_all.html:31
 msgid "View on setlist.fm"
 msgstr "Ver en setlist.fm"
 
-#: events/templates/events/setlist_search.html:47
+#: events/templates/events/setlist_search.html:54
 msgid "Use this setlist"
 msgstr "Usar este setlist"
 
-#: events/templates/events/setlist_search.html:52
+#: events/templates/events/setlist_search.html:59
 #, python-format
 msgid "No setlists found on %(date)s. Try “Any date”."
 msgstr "No se encontraron setlists el %(date)s. Prueba con “Cualquier fecha”."
 
-#: events/templates/events/setlist_search.html:52
+#: events/templates/events/setlist_search.html:59
 msgid "No setlists found."
 msgstr "No se encontraron setlists."
 
-#: events/templates/events/setlist_search.html:57
+#: events/templates/events/setlist_search.html:64
 msgid "Only the song list is imported. The event, venue and date stay as they are in En Vivo."
 msgstr "Solo se importa la lista de canciones. El evento, el recinto y la fecha se mantienen como están en En Vivo."
+
+#: events/templates/events/setlist_search_all.html:10
+#, python-format
+msgid "Import setlists for every act of “%(title)s”"
+msgstr "Importar setlists de todos los artistas de “%(title)s”"
+
+#: events/templates/events/setlist_search_all.html:11
+msgid "Search one artist"
+msgstr "Buscar un artista"
+
+#: events/templates/events/setlist_search_all.html:13
+#, python-format
+msgid "Setlists on setlist.fm on %(date)s. Acts with a single match are ticked; untick anything that isn't right."
+msgstr "Setlists en setlist.fm del %(date)s. Los artistas con una sola coincidencia vienen marcados; desmarca lo que no corresponda."
+
+#: events/templates/events/setlist_search_all.html:23
+msgid "Already has a setlist"
+msgstr "Ya tiene setlist"
+
+#: events/templates/events/setlist_search_all.html:36
+msgid "Not searched."
+msgstr "No se buscó."
+
+#: events/templates/events/setlist_search_all.html:36
+msgid "No setlist that day."
+msgstr "No hay setlist ese día."
+
+#: events/templates/events/setlist_search_all.html:37
+msgid "Search this artist"
+msgstr "Buscar este artista"
+
+#: events/templates/events/setlist_search_all.html:45
+msgid "Import selected setlists"
+msgstr "Importar los setlists marcados"
+
+#: events/templates/events/setlist_search_all.html:50
+msgid "Only the song lists are imported. The event, venue and date stay as they are in En Vivo."
+msgstr "Solo se importan las listas de canciones. El evento, el lugar y la fecha quedan como están en En Vivo."
+
+#: events/templates/events/setlistfm_attended.html:4
+#: events/templates/events/setlistfm_attended.html:8
+msgid "Your shows on setlist.fm"
+msgstr "Tus shows en setlist.fm"
+
+#: events/templates/events/setlistfm_attended.html:10
+msgid "If you mark the concerts you went to on setlist.fm, bring them to your diary: write your setlist.fm user name (it's in your profile's link, setlist.fm/user/<strong>your-name</strong>)."
+msgstr "Si marcas en setlist.fm los conciertos a los que fuiste, tráelos a tu diario: escribe tu usuario de setlist.fm (está en el enlace de tu perfil, setlist.fm/user/<strong>tu-usuario</strong>)."
+
+#: events/templates/events/setlistfm_attended.html:20
+msgid "See my shows"
+msgstr "Ver mis shows"
+
+#: events/templates/events/setlistfm_attended.html:24
+#, python-format
+msgid "There's no user “%(username)s” on setlist.fm."
+msgstr "No hay ningún usuario “%(username)s” en setlist.fm."
+
+#: events/templates/events/setlistfm_attended.html:33
+#, python-format
+msgid "%(username)s went to %(counter)s show."
+msgid_plural "%(username)s went to %(counter)s shows."
+msgstr[0] "%(username)s fue a %(counter)s show."
+msgstr[1] "%(username)s fue a %(counter)s shows."
+
+#: events/templates/events/setlistfm_attended.html:34
+#, python-format
+msgid "Page %(page)s of %(pages)s."
+msgstr "Página %(page)s de %(pages)s."
+
+#: events/templates/events/setlistfm_attended.html:35
+msgid "Add selected to my diary"
+msgstr "Agregar los elegidos a mi diario"
+
+#: events/templates/events/setlistfm_attended.html:41
+#: events/templates/events/setlistfm_attended.html:43
+msgid "Add this show"
+msgstr "Agregar este show"
+
+#: events/templates/events/setlistfm_attended.html:54
+msgid "Hasn't happened yet"
+msgstr "Todavía no pasa"
+
+#: events/templates/events/setlistfm_attended.html:55
+msgid "Already on En Vivo:"
+msgstr "Ya está en En Vivo:"
+
+#: events/templates/events/setlistfm_attended.html:64
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "Página %(page)s de %(pages)s"
+
+#: events/templates/events/setlistfm_attended.html:68
+#, python-format
+msgid "%(username)s hasn't marked any shows as attended on setlist.fm yet."
+msgstr "%(username)s todavía no marca shows como asistidos en setlist.fm."
+
+#: events/templates/events/setlistfm_attended.html:74
+msgid "Done, go to En Vivo →"
+msgstr "Listo, ir a En Vivo →"
+
+#: events/templates/events/setlistfm_attended.html:80
+msgid "Adding… (a few seconds per show)"
+msgstr "Agregando… (unos segundos por show)"
 
 #: events/templates/events/setlistfm_shows.html:4
 #: events/templates/events/setlistfm_shows.html:8
@@ -4548,60 +4754,64 @@ msgstr "Quedan %(n)s consultas a setlist.fm hoy"
 msgid "Each setlist becomes a music event with its venue, tour, headliner and songs. Existing venues, tours, artists and events are reused: a setlist for a date and venue that's already on En Vivo is added to that event."
 msgstr "Cada setlist se convierte en un evento de música con su recinto, gira, cabeza de cartel y canciones. Los recintos, giras, artistas y eventos que ya existen se reutilizan: un setlist de una fecha y un recinto que ya están en En Vivo se agrega a ese evento."
 
-#: events/templates/events/setlistfm_shows.html:21
+#: events/templates/events/setlistfm_shows.html:17
+msgid "Do you mark the shows you go to on setlist.fm? Bring them all to your diary →"
+msgstr "¿Marcas en setlist.fm los shows a los que vas? Tráelos todos a tu diario →"
+
+#: events/templates/events/setlistfm_shows.html:22
 msgid "Any artist"
 msgstr "Cualquier artista"
 
-#: events/templates/events/setlistfm_shows.html:51
+#: events/templates/events/setlistfm_shows.html:52
 #, python-format
 msgid "Select all on this page (max %(max_imports)s per import)"
 msgstr "Seleccionar todos en esta página (máx. %(max_imports)s por importación)"
 
-#: events/templates/events/setlistfm_shows.html:56
+#: events/templates/events/setlistfm_shows.html:57
 msgid "I attended these shows (add to my diary)"
 msgstr "Fui a estos shows (agregarlos a mi diario)"
 
-#: events/templates/events/setlistfm_shows.html:58
-#: events/templates/events/setlistfm_shows.html:101
+#: events/templates/events/setlistfm_shows.html:59
+#: events/templates/events/setlistfm_shows.html:102
 msgid "Create selected events"
 msgstr "Crear los eventos seleccionados"
 
-#: events/templates/events/setlistfm_shows.html:68
+#: events/templates/events/setlistfm_shows.html:69
 msgid "Import this setlist"
 msgstr "Importar este setlist"
 
-#: events/templates/events/setlistfm_shows.html:76
+#: events/templates/events/setlistfm_shows.html:77
 msgid "no songs listed"
 msgstr "sin canciones"
 
-#: events/templates/events/setlistfm_shows.html:79
+#: events/templates/events/setlistfm_shows.html:80
 msgid "Already imported:"
 msgstr "Ya importado:"
 
-#: events/templates/events/setlistfm_shows.html:91
+#: events/templates/events/setlistfm_shows.html:92
 #, python-format
 msgid "Page %(page)s"
 msgstr "Página %(page)s"
 
-#: events/templates/events/setlistfm_shows.html:95
+#: events/templates/events/setlistfm_shows.html:96
 msgid "No setlists found. Try fewer filters."
 msgstr "No se encontraron setlists. Prueba con menos filtros."
 
-#: events/templates/events/setlistfm_shows.html:101
+#: events/templates/events/setlistfm_shows.html:102
 #, python-format
 msgid "Create %%(n)s event"
 msgstr "Crear %%(n)s evento"
 
-#: events/templates/events/setlistfm_shows.html:101
+#: events/templates/events/setlistfm_shows.html:102
 #, python-format
 msgid "Create %%(n)s events"
 msgstr "Crear %%(n)s eventos"
 
-#: events/templates/events/setlistfm_shows.html:101
+#: events/templates/events/setlistfm_shows.html:102
 msgid "Importing… (a few seconds per show)"
 msgstr "Importando… (unos segundos por show)"
 
-#: events/templates/events/setlistfm_shows.html:101
+#: events/templates/events/setlistfm_shows.html:102
 msgid "Importing…"
 msgstr "Importando…"
 
@@ -4759,50 +4969,47 @@ msgstr "Cuadrícula"
 msgid "%(username)s's reviews"
 msgstr "Reseñas de %(username)s"
 
-#: events/templates/events/venue_detail.html:23 events/views.py:1294
+#: events/templates/events/venue_detail.html:25 events/views.py:1370
 msgid "Edit venue"
 msgstr "Editar recinto"
 
-#: events/templates/events/venue_detail.html:26
+#: events/templates/events/venue_detail.html:28
 msgid "Map"
 msgstr "Mapa"
 
-#: events/templates/events/venue_detail.html:27
+#: events/templates/events/venue_detail.html:29
 #, python-format
 msgid "Capacity %(capacity)s"
 msgstr "Capacidad %(capacity)s"
 
-#: events/templates/events/venue_detail.html:31
+#: events/templates/events/venue_detail.html:33
 #, python-format
 msgid "Now called <a href=\"%(url)s\">%(name)s</a> (renamed %(day)s)."
 msgstr "Ahora se llama <a href=\"%(url)s\">%(name)s</a> (renombrado el %(day)s)."
 
-#: events/templates/events/venue_detail.html:31
+#: events/templates/events/venue_detail.html:33
 #, python-format
 msgid "Now called <a href=\"%(url)s\">%(name)s</a>."
 msgstr "Ahora se llama <a href=\"%(url)s\">%(name)s</a>."
 
-#: events/templates/events/venue_detail.html:37
+#: events/templates/events/venue_detail.html:39
 msgid "Names over time:"
 msgstr "Nombres en el tiempo:"
 
-#: events/templates/events/venue_detail.html:42
+#: events/templates/events/venue_detail.html:44
 msgid "Change or undo the new name"
 msgstr "Cambiar o deshacer el nuevo nombre"
 
-#: events/templates/events/venue_detail.html:42
+#: events/templates/events/venue_detail.html:44
 msgid "It changed its name"
 msgstr "Cambió de nombre"
 
-#: events/templates/events/venue_detail.html:45
+#: events/templates/events/venue_detail.html:47
 #, python-format
 msgid "%(name)s became"
 msgstr "%(name)s pasó a ser"
 
-#: events/templates/events/venue_detail.html:47
-msgid "Choose the venue…"
-msgstr "Elige el recinto…"
-
+#: events/templates/events/venue_detail.html:48
 msgid "Search the venue it became"
 msgstr "Busca el recinto en que se convirtió"
 
@@ -4882,11 +5089,11 @@ msgstr "Toca “Quiero ir” en cualquier evento para guardarlo aquí."
 msgid "Missed it"
 msgstr "Me lo perdí"
 
-#: events/templates/events/welcome_step.html:38
+#: events/templates/events/welcome_step.html:39
 msgid "Skip"
 msgstr "Omitir"
 
-#: events/templates/events/welcome_step.html:39
+#: events/templates/events/welcome_step.html:40
 msgid "Continue →"
 msgstr "Continuar →"
 
@@ -4914,7 +5121,7 @@ msgstr "Fecha más antigua primero"
 msgid "Most logged"
 msgstr "Más registrados"
 
-#: events/views.py:61 events/views.py:474
+#: events/views.py:61 events/views.py:547
 msgid "Highest rated"
 msgstr "Mejor calificados"
 
@@ -4930,242 +5137,254 @@ msgstr "Cualquier fecha"
 msgid "Past"
 msgstr "Pasados"
 
-#: events/views.py:147
+#: events/views.py:193
 #, python-format
 msgid "“%(title)s” hasn't happened yet."
 msgstr "“%(title)s” aún no ha ocurrido."
 
-#: events/views.py:151
-msgid "Added to your diary. Rate it or write a review here."
-msgstr "Agregado a tu diario. Califícalo o escribe una reseña aquí."
+#: events/views.py:197
+#, python-format
+msgid "“%(title)s” is in your diary."
+msgstr "“%(title)s” está en tu diario."
 
-#: events/views.py:472
+#: events/views.py:545
 msgid "Most events"
 msgstr "Más eventos"
 
-#: events/views.py:473
+#: events/views.py:546
 msgid "Most popular"
 msgstr "Más populares"
 
-#: events/views.py:475
+#: events/views.py:548
 msgid "Last performed"
 msgstr "Última vez en vivo"
 
-#: events/views.py:588 events/views.py:1219
+#: events/views.py:661 events/views.py:1296
 #, python-format
 msgid "Updated the album of %(n)s song."
 msgid_plural "Updated the album of %(n)s songs."
 msgstr[0] "Se actualizó el álbum de %(n)s canción."
 msgstr[1] "Se actualizó el álbum de %(n)s canciones."
 
-#: events/views.py:619
+#: events/views.py:692
 msgid "Album removed."
 msgstr "Álbum eliminado."
 
-#: events/views.py:623
+#: events/views.py:696
 msgid "Type the year with four digits, e.g. 1994."
 msgstr "Escribe el año con cuatro dígitos, por ejemplo 1994."
 
-#: events/views.py:633
+#: events/views.py:706
 #, python-format
 msgid "“%(title)s” is now from %(year)s."
 msgstr "“%(title)s” ahora es de %(year)s."
 
-#: events/views.py:634
+#: events/views.py:707
 #, python-format
 msgid "“%(title)s” has no year now."
 msgstr "“%(title)s” ya no tiene año."
 
-#: events/views.py:638
+#: events/views.py:711
 msgid "Give the album a title."
 msgstr "Ponle un título al álbum."
 
-#: events/views.py:640
+#: events/views.py:713
 #, python-format
 msgid "“%(title)s” is already in %(artist)s's albums."
 msgstr "“%(title)s” ya está en los álbumes de %(artist)s."
 
-#: events/views.py:644
+#: events/views.py:717
 #, python-format
 msgid "Added “%(title)s”."
 msgstr "Se agregó “%(title)s”."
 
-#: events/views.py:799
+#: events/views.py:875
 #, python-format
 msgid "“%(name)s” is no longer linked to a new name."
 msgstr "“%(name)s” ya no está vinculado a un nuevo nombre."
 
-#: events/views.py:803
+#: events/views.py:879
 msgid "Pick the venue it became (one that isn't already one of its names)."
 msgstr "Elige el recinto en que se convirtió (uno que no sea ya uno de sus nombres)."
 
-#: events/views.py:807
+#: events/views.py:883
 #, python-format
 msgid "“%(old)s” is now an earlier name of “%(new)s”."
 msgstr "“%(old)s” es ahora un nombre anterior de “%(new)s”."
 
-#: events/views.py:959
+#: events/views.py:1035
 #, python-format
 msgid "The change was also made to %(n)s other date."
 msgid_plural "The changes were also made to %(n)s other dates."
 msgstr[0] "El cambio también se hizo en %(n)s fecha más."
 msgstr[1] "Los cambios también se hicieron en %(n)s fechas más."
 
-#: events/views.py:968
+#: events/views.py:1044
 #, python-format
 msgid "“%(title)s” already existed on that day, so this was added to it."
 msgstr "“%(title)s” ya existía ese día, así que esto se agregó ahí."
 
-#: events/views.py:971
+#: events/views.py:1047
 msgid "Event saved."
 msgstr "Evento guardado."
 
-#: events/views.py:1026
+#: events/views.py:1103
 #, python-format
 msgid "Added %(n)s artist to the lineup."
 msgid_plural "Added %(n)s artists to the lineup."
 msgstr[0] "Se agregó %(n)s artista al line-up."
 msgstr[1] "Se agregaron %(n)s artistas al line-up."
 
-#: events/views.py:1028
+#: events/views.py:1105
 #, python-format
 msgid "%(n)s was already on it."
 msgid_plural "%(n)s were already on it."
 msgstr[0] "%(n)s ya estaba."
 msgstr[1] "%(n)s ya estaban."
 
-#: events/views.py:1031
+#: events/views.py:1108
 msgid "Nothing added: type at least one artist that isn't on the lineup yet."
 msgstr "No se agregó nada: escribe al menos un artista que todavía no esté en el line-up."
 
-#: events/views.py:1090
+#: events/views.py:1167
 #, python-format
 msgid "Added %(artists)s to the lineup and %(setlists)s."
 msgstr "Se agregaron al line-up %(artists)s y %(setlists)s."
 
-#: events/views.py:1091
+#: events/views.py:1168
 #, python-format
 msgid "%(n)s artist"
 msgid_plural "%(n)s artists"
 msgstr[0] "%(n)s artista"
 msgstr[1] "%(n)s artistas"
 
-#: events/views.py:1092
+#: events/views.py:1169
 #, python-format
 msgid "%(n)s setlist"
 msgid_plural "%(n)s setlists"
 msgstr[0] "%(n)s setlist"
 msgstr[1] "%(n)s setlists"
 
-#: events/views.py:1095
+#: events/views.py:1172
 #, python-format
 msgid "Setlist not added for %(note)s"
 msgstr "No se agregó el setlist de %(note)s"
 
-#: events/views.py:1101
+#: events/views.py:1178
 msgid "Unknown venue"
 msgstr "Recinto desconocido"
 
-#: events/views.py:1278 events/views.py:1348
+#: events/views.py:1354 events/views.py:1424
 #, python-format
 msgid "Deleted “%(name)s”."
 msgstr "Se eliminó “%(name)s”."
 
-#: events/views.py:1293
+#: events/views.py:1369
 #, python-format
 msgid "Artist “%(name)s” created."
 msgstr "Se creó el artista “%(name)s”."
 
-#: events/views.py:1293
+#: events/views.py:1369
 #, python-format
 msgid "Artist “%(name)s” saved."
 msgstr "Se guardó el artista “%(name)s”."
 
-#: events/views.py:1294
+#: events/views.py:1370
 msgid "New venue"
 msgstr "Nuevo recinto"
 
-#: events/views.py:1295
+#: events/views.py:1371
 #, python-format
 msgid "Venue “%(name)s” created."
 msgstr "Se creó el recinto “%(name)s”."
 
-#: events/views.py:1295
+#: events/views.py:1371
 #, python-format
 msgid "Venue “%(name)s” saved."
 msgstr "Se guardó el recinto “%(name)s”."
 
-#: events/views.py:1296
+#: events/views.py:1372
 msgid "New production"
 msgstr "Nueva producción"
 
-#: events/views.py:1297
+#: events/views.py:1373
 #, python-format
 msgid "Production “%(name)s” created."
 msgstr "Se creó la producción “%(name)s”."
 
-#: events/views.py:1298
+#: events/views.py:1374
 #, python-format
 msgid "Production “%(name)s” saved."
 msgstr "Se guardó la producción “%(name)s”."
 
-#: events/views.py:1299
+#: events/views.py:1375
 msgid "New play"
 msgstr "Nueva obra"
 
-#: events/views.py:1300
+#: events/views.py:1376
 #, python-format
 msgid "Play “%(name)s” created."
 msgstr "Se creó la obra “%(name)s”."
 
-#: events/views.py:1300
+#: events/views.py:1376
 #, python-format
 msgid "Play “%(name)s” saved."
 msgstr "Se guardó la obra “%(name)s”."
 
-#: events/views.py:1398
+#: events/views.py:1474
 #, python-format
 msgid "“%(title)s” hasn't happened yet. You can log it from %(date)s."
 msgstr "“%(title)s” todavía no ocurre. Puedes registrarlo desde el %(date)s."
 
-#: events/views.py:1412
+#: events/views.py:1488
 msgid "Saved to your diary."
 msgstr "Guardado en tu diario."
 
-#: events/views.py:1414
+#: events/views.py:1490
 #, python-format
 msgid "Could not save your log: %(errors)s"
 msgstr "No se pudo guardar tu registro: %(errors)s"
 
-#: events/views.py:1487
+#: events/views.py:1563
 msgid "Removed from your diary."
 msgstr "Se quitó de tu diario."
 
-#: events/views.py:1534
+#: events/views.py:1657
 msgid "Missing setlist id."
 msgstr "Falta el id del setlist."
 
-#: events/views.py:1543
+#: events/views.py:1669
 msgid "Something went wrong importing that setlist. Nothing was saved."
 msgstr "Algo salió mal al importar ese setlist. No se guardó nada."
 
-#: events/views.py:1547
+#: events/views.py:1673
 #, python-format
 msgid "Imported %(n)s song for %(artist)s."
 msgid_plural "Imported %(n)s songs for %(artist)s."
 msgstr[0] "Se importó %(n)s canción de %(artist)s."
 msgstr[1] "Se importaron %(n)s canciones de %(artist)s."
 
-#: events/views.py:1562 events/views_stagings.py:107
+#: events/views.py:1689
+msgid "Something went wrong importing one of the setlists. It was skipped."
+msgstr "Algo falló al importar uno de los setlists. Se omitió."
+
+#: events/views.py:1695
+#, python-format
+msgid "Imported %(n)s setlist (%(songs)s songs): %(artists)s."
+msgid_plural "Imported %(n)s setlists (%(songs)s songs): %(artists)s."
+msgstr[0] "Se importó %(n)s setlist (%(songs)s canciones): %(artists)s."
+msgstr[1] "Se importaron %(n)s setlists (%(songs)s canciones): %(artists)s."
+
+#: events/views.py:1711 events/views_stagings.py:107
 msgid "Pick a date."
 msgstr "Elige una fecha."
 
-#: events/views.py:1566 events/views_stagings.py:113
+#: events/views.py:1715 events/views_stagings.py:113
 #, python-format
 msgid "Added %(date)s. Edit it if anything is different that day."
 msgstr "Se agregó el %(date)s. Edítalo si algo cambia ese día."
 
-#: events/views.py:1569 events/views_stagings.py:116
+#: events/views.py:1718 events/views_stagings.py:116
 msgid "The show already has that date."
 msgstr "El espectáculo ya tiene esa fecha."
 
@@ -5230,7 +5449,7 @@ msgstr "Tipo desconocido “%(type)s” (música, teatro, comedia, danza, festiv
 msgid "%(created)s, %(existing)s. Now add venues and lineups."
 msgstr "%(created)s, %(existing)s. Ahora agrega los recintos y line-ups."
 
-#: events/views_bulk.py:132 events/views_venues.py:151
+#: events/views_bulk.py:132 events/views_venues.py:162
 #, python-format
 msgid "%(n)s event created"
 msgid_plural "%(n)s events created"
@@ -5251,40 +5470,40 @@ msgid_plural "%(n)s events created. Now add venues and lineups."
 msgstr[0] "%(n)s evento creado. Ahora agrega los recintos y line-ups."
 msgstr[1] "%(n)s eventos creados. Ahora agrega los recintos y line-ups."
 
-#: events/views_bulk.py:187
+#: events/views_bulk.py:186
 #, python-format
 msgid "Updated %(n)s event."
 msgid_plural "Updated %(n)s events."
 msgstr[0] "Se actualizó %(n)s evento."
 msgstr[1] "Se actualizaron %(n)s eventos."
 
-#: events/views_discovery.py:45
+#: events/views_discovery.py:47
 msgid "Want to go is only for upcoming events."
 msgstr "Quiero ir es solo para eventos próximos."
 
-#: events/views_discovery.py:48
+#: events/views_discovery.py:50
 msgid "Added to your Want to go."
 msgstr "Se agregó a tu lista Quiero ir."
 
-#: events/views_discovery.py:50
+#: events/views_discovery.py:52
 msgid "Removed from your Want to go."
 msgstr "Se quitó de tu lista Quiero ir."
 
-#: events/views_discovery.py:109
+#: events/views_discovery.py:111
 msgid "List saved."
 msgstr "Lista guardada."
 
-#: events/views_discovery.py:119
+#: events/views_discovery.py:121
 #, python-format
 msgid "Deleted list “%(title)s”."
 msgstr "Se eliminó la lista “%(title)s”."
 
-#: events/views_discovery.py:137
+#: events/views_discovery.py:139
 #, python-format
 msgid "Already in “%(title)s”."
 msgstr "Ya está en “%(title)s”."
 
-#: events/views_discovery.py:147
+#: events/views_discovery.py:149
 #, python-format
 msgid "Added to “%(title)s”."
 msgstr "Se agregó a “%(title)s”."
@@ -5382,118 +5601,140 @@ msgstr "Montaje guardado."
 msgid "Pick the staging's poster. Every date without a photo of its own shows it."
 msgstr "Elige el afiche del montaje. Todas las fechas sin foto propia lo muestran."
 
-#: events/views_venues.py:61
+#: events/views_venues.py:72
 msgid "Too many searches, wait a moment."
 msgstr "Demasiadas búsquedas, espera un momento."
 
-#: events/views_venues.py:75
+#: events/views_venues.py:86
 msgid "Missing place."
 msgstr "Falta el lugar."
 
-#: events/views_venues.py:96
+#: events/views_venues.py:107
 #, python-format
 msgid "“%(name)s” now uses Google's data."
 msgstr "“%(name)s” ahora usa los datos de Google."
 
-#: events/views_venues.py:115
+#: events/views_venues.py:126
 #, python-format
 msgid "Open “%(title)s” →"
 msgstr "Abrir “%(title)s” →"
 
-#: events/views_venues.py:117
+#: events/views_venues.py:128
 msgid "See them in the events list, latest added first →"
 msgstr "Verlos en la lista de eventos, los últimos agregados primero →"
 
-#: events/views_venues.py:128
+#: events/views_venues.py:139
 msgid "Select at least one setlist."
 msgstr "Selecciona al menos un setlist."
 
-#: events/views_venues.py:153
+#: events/views_venues.py:164
 #, python-format
 msgid "%(n)s added to existing events"
 msgstr "%(n)s agregados a eventos existentes"
 
-#: events/views_venues.py:155
+#: events/views_venues.py:166
 #, python-format
 msgid "%(n)s already imported"
 msgstr "%(n)s ya importados"
 
-#: events/views_venues.py:157
+#: events/views_venues.py:168
 #, python-format
 msgid "%(n)s added to your diary"
 msgstr "%(n)s agregados a tu diario"
 
-#: events/views_venues.py:172
+#: events/views_venues.py:183
 msgid "Fill in at least one filter: artist, city, venue, year or country."
 msgstr "Completa al menos un filtro: artista, ciudad, recinto, año o país."
 
-#: events/views_venues.py:215
+#: events/views_venues.py:249
+msgid "Select at least one show that already happened."
+msgstr "Elige al menos un show que ya haya pasado."
+
+#: events/views_venues.py:266
+#, python-format
+msgid "%(n)s show added to your diary."
+msgid_plural "%(n)s shows added to your diary."
+msgstr[0] "%(n)s show agregado a tu diario."
+msgstr[1] "%(n)s shows agregados a tu diario."
+
+#: events/views_venues.py:269
+#, python-format
+msgid "%(n)s was already in your diary."
+msgid_plural "%(n)s were already in your diary."
+msgstr[0] "%(n)s ya estaba en tu diario."
+msgstr[1] "%(n)s ya estaban en tu diario."
+
+#: events/views_venues.py:286
+msgid "That doesn't look like a setlist.fm user name."
+msgstr "Eso no parece un usuario de setlist.fm."
+
+#: events/views_venues.py:326
 msgid "That's a link to the search results, not to the photo. Drag the photo itself here, or right-click it → “Copy image address”."
 msgstr "Ese es un enlace a los resultados de búsqueda, no a la foto. Arrastra la foto misma aquí, o haz clic derecho → “Copiar dirección de la imagen”."
 
-#: events/views_venues.py:219
+#: events/views_venues.py:330
 msgid "That photo can't be used (it needs a secure https link)."
 msgstr "Esa foto no se puede usar (necesita un enlace https seguro)."
 
-#: events/views_venues.py:223
+#: events/views_venues.py:334
 msgid "Photo updated."
 msgstr "Foto actualizada."
 
-#: events/views_venues.py:237
+#: events/views_venues.py:348
 msgid "You've searched a lot in the last hour; try again later."
 msgstr "Has buscado mucho en la última hora; inténtalo más tarde."
 
-#: events/views_venues.py:268
+#: events/views_venues.py:379
 msgid "Pick the image that fits best: a poster, the artist, or the show itself."
 msgstr "Elige la imagen que mejor calce: un afiche, el artista o el show mismo."
 
-#: events/views_venues.py:286
+#: events/views_venues.py:397
 msgid "Pick the festival or tour poster. It's also used for its events that have no photo."
 msgstr "Elige el afiche del festival o de la gira. También se usa para sus eventos que no tienen foto."
 
-#: events/views_venues.py:300
+#: events/views_venues.py:411
 msgid "Pick a photo of the artist. It's also used for their events that have no photo."
 msgstr "Elige una foto del artista. También se usa para sus eventos que no tienen foto."
 
-#: events/views_venues.py:314
+#: events/views_venues.py:425
 msgid "Pick a photo of the venue, outside or inside."
 msgstr "Elige una foto del recinto, por fuera o por dentro."
 
-#: events/views_venues.py:330
+#: events/views_venues.py:441
 msgid "That doesn't look like a YouTube link."
 msgstr "Eso no parece un enlace de YouTube."
 
-#: events/views_venues.py:337
+#: events/views_venues.py:448
 msgid "That video is already on this event."
 msgstr "Ese video ya está en este evento."
 
-#: events/views_venues.py:341
+#: events/views_venues.py:452
 msgid "Video added."
 msgstr "Video agregado."
 
-#: events/views_venues.py:354
+#: events/views_venues.py:465
 msgid "Video removed."
 msgstr "Video eliminado."
 
-#: events/views_venues.py:408
+#: events/views_venues.py:519
 msgid "Only https photos from public sites can be read."
 msgstr "Solo se pueden leer fotos https de sitios públicos."
 
-#: events/views_venues.py:433
+#: events/views_venues.py:544
 #, python-format
 msgid "The photo's site answered %(code)s."
 msgstr "El sitio de la foto respondió %(code)s."
 
-#: events/views_venues.py:436
+#: events/views_venues.py:547
 #, python-format
 msgid "Couldn't download the photo (%(error)s)."
 msgstr "No se pudo descargar la foto (%(error)s)."
 
-#: events/views_venues.py:439
+#: events/views_venues.py:550
 msgid "The photo is larger than 8 MB."
 msgstr "La foto pesa más de 8 MB."
 
-#: events/views_venues.py:443
+#: events/views_venues.py:554
 msgid "That link isn't an image."
 msgstr "Ese enlace no es una imagen."
 
@@ -5528,211 +5769,3 @@ msgstr "Un poco sobre ti"
 #: events/views_welcome.py:28
 msgid "A photo and a few words for your profile. Optional."
 msgstr "Una foto y unas palabras para tu perfil. Es opcional."
-
-msgid "Or look up every act on the bill on %(date)s and import them together."
-msgstr "O busca a todos los artistas del cartel el %(date)s e impórtalos juntos."
-
-msgid "Search all performers"
-msgstr "Buscar a todos los artistas"
-
-msgid "Import setlists for every act of “%(title)s”"
-msgstr "Importar setlists de todos los artistas de “%(title)s”"
-
-msgid "Search one artist"
-msgstr "Buscar un artista"
-
-msgid ""
-"Setlists on setlist.fm on %(date)s. Acts with a single match are ticked; "
-"untick anything that isn't right."
-msgstr ""
-"Setlists en setlist.fm del %(date)s. Los artistas con una sola coincidencia "
-"vienen marcados; desmarca lo que no corresponda."
-
-msgid "Already has a setlist"
-msgstr "Ya tiene setlist"
-
-msgid "Not searched."
-msgstr "No se buscó."
-
-msgid "No setlist that day."
-msgstr "No hay setlist ese día."
-
-msgid "Search this artist"
-msgstr "Buscar este artista"
-
-msgid "Import selected setlists"
-msgstr "Importar los setlists marcados"
-
-msgid ""
-"Only the song lists are imported. The event, venue and date stay as they are "
-"in En Vivo."
-msgstr ""
-"Solo se importan las listas de canciones. El evento, el lugar y la fecha "
-"quedan como están en En Vivo."
-
-msgid "Something went wrong importing one of the setlists. It was skipped."
-msgstr "Algo falló al importar uno de los setlists. Se omitió."
-
-msgid "Imported %(n)s setlist (%(songs)s songs): %(artists)s."
-msgid_plural "Imported %(n)s setlists (%(songs)s songs): %(artists)s."
-msgstr[0] "Se importó %(n)s setlist (%(songs)s canciones): %(artists)s."
-msgstr[1] "Se importaron %(n)s setlists (%(songs)s canciones): %(artists)s."
-
-msgid "Order acts by set time"
-msgstr "Ordenar por horario"
-
-msgid ""
-"Acts with a set time are listed from the latest set to the earliest. Acts "
-"without one keep their place."
-msgstr ""
-"Los artistas con horario aparecen del que tocó más tarde al más temprano. "
-"Los que no tienen horario mantienen su lugar."
-
-msgid "Headliners first"
-msgstr "Cabezas de cartel primero"
-
-msgid "Headliners stay at the top, whatever time they played."
-msgstr "Los cabezas de cartel quedan arriba, sin importar a qué hora tocaron."
-
-msgid ""
-"When you save, acts with a set time go from the latest set to the earliest (a "
-"set before 6:00 counts as the night before) and headliners stay on top. "
-"Untick either to keep your own order."
-msgstr ""
-"Al guardar, los artistas con horario van del que tocó más tarde al más "
-"temprano (un "
-"show antes de las 6:00 cuenta como de la noche anterior) y los cabezas de "
-"cartel quedan arriba. Desmarca cualquiera para mantener tu propio orden."
-
-#: events/forms.py
-msgid "Choose…"
-msgstr "Elige…"
-
-#: events/forms.py
-msgid "Other city…"
-msgstr "Otra ciudad…"
-
-#: events/forms.py
-msgid "Type your city"
-msgstr "Escribe tu ciudad"
-
-#: events/forms.py
-msgid "Choose your region first"
-msgstr "Primero elige tu región"
-
-#: events/models.py
-msgid "Shows a user attended"
-msgstr "Shows a los que fue un usuario"
-
-#: events/models.py events/templates/events/setlistfm_attended.html
-msgid "setlist.fm user name"
-msgstr "usuario de setlist.fm"
-
-#: events/views_venues.py
-msgid "Select at least one show that already happened."
-msgstr "Elige al menos un show que ya haya pasado."
-
-#: events/views_venues.py
-#, python-format
-msgid "%(n)s show added to your diary."
-msgid_plural "%(n)s shows added to your diary."
-msgstr[0] "%(n)s show agregado a tu diario."
-msgstr[1] "%(n)s shows agregados a tu diario."
-
-#: events/views_venues.py
-#, python-format
-msgid "%(n)s was already in your diary."
-msgid_plural "%(n)s were already in your diary."
-msgstr[0] "%(n)s ya estaba en tu diario."
-msgstr[1] "%(n)s ya estaban en tu diario."
-
-#: events/views_venues.py
-msgid "That doesn't look like a setlist.fm user name."
-msgstr "Eso no parece un usuario de setlist.fm."
-
-#: events/templates/events/setlistfm_attended.html
-msgid "Your shows on setlist.fm"
-msgstr "Tus shows en setlist.fm"
-
-#: events/templates/events/setlistfm_attended.html
-msgid ""
-"If you mark the concerts you went to on setlist.fm, bring them to your "
-"diary: write your setlist.fm user name (it's in your profile's link, "
-"setlist.fm/user/<strong>your-name</strong>)."
-msgstr ""
-"Si marcas en setlist.fm los conciertos a los que fuiste, tráelos a tu "
-"diario: escribe tu usuario de setlist.fm (está en el enlace de tu perfil, "
-"setlist.fm/user/<strong>tu-usuario</strong>)."
-
-#: events/templates/events/setlistfm_attended.html
-msgid "See my shows"
-msgstr "Ver mis shows"
-
-#: events/templates/events/setlistfm_attended.html
-#, python-format
-msgid "There's no user “%(username)s” on setlist.fm."
-msgstr "No hay ningún usuario “%(username)s” en setlist.fm."
-
-#: events/templates/events/setlistfm_attended.html
-#, python-format
-msgid "%(username)s went to %(counter)s show."
-msgid_plural "%(username)s went to %(counter)s shows."
-msgstr[0] "%(username)s fue a %(counter)s show."
-msgstr[1] "%(username)s fue a %(counter)s shows."
-
-#: events/templates/events/setlistfm_attended.html
-#, python-format
-msgid "Page %(page)s of %(pages)s."
-msgstr "Página %(page)s de %(pages)s."
-
-#: events/templates/events/setlistfm_attended.html
-#, python-format
-msgid "Page %(page)s of %(pages)s"
-msgstr "Página %(page)s de %(pages)s"
-
-#: events/templates/events/setlistfm_attended.html
-msgid "Add selected to my diary"
-msgstr "Agregar los elegidos a mi diario"
-
-#: events/templates/events/setlistfm_attended.html
-msgid "Add this show"
-msgstr "Agregar este show"
-
-#: events/templates/events/setlistfm_attended.html
-msgid "Hasn't happened yet"
-msgstr "Todavía no pasa"
-
-#: events/templates/events/setlistfm_attended.html
-msgid "Already on En Vivo:"
-msgstr "Ya está en En Vivo:"
-
-#: events/templates/events/setlistfm_attended.html
-#, python-format
-msgid "%(username)s hasn't marked any shows as attended on setlist.fm yet."
-msgstr "%(username)s todavía no marca shows como asistidos en setlist.fm."
-
-#: events/templates/events/setlistfm_attended.html
-msgid "Adding… (a few seconds per show)"
-msgstr "Agregando… (unos segundos por show)"
-
-#: events/templates/events/setlistfm_shows.html
-#: events/templates/events/first_show.html
-msgid ""
-"Do you mark the shows you go to on setlist.fm? Bring them all to your diary →"
-msgstr "¿Marcas en setlist.fm los shows a los que vas? Tráelos todos a tu diario →"
-
-#: events/templates/events/first_show.html
-msgid "Do you use setlist.fm?"
-msgstr "¿Usas setlist.fm?"
-
-#: events/templates/events/first_show.html
-msgid "Bring all the concerts you marked as attended there to your diary at once."
-msgstr "Trae de una vez a tu diario todos los conciertos que marcaste ahí como asistidos."
-
-#: events/templates/events/first_show.html
-msgid "Import my shows"
-msgstr "Importar mis shows"
-
-#: events/templates/events/setlistfm_attended.html
-msgid "Done, go to En Vivo →"
-msgstr "Listo, ir a En Vivo →"

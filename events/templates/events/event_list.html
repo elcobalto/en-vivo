@@ -15,7 +15,13 @@
     </div>
   </div>
 
-  <form method="get" class="row g-2 align-items-end mb-4" id="filters">
+  {# Filters start folded away; the button says how many are on. #}
+  <button class="btn btn-sm btn-outline-secondary mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#filters"
+          aria-expanded="false" aria-controls="filters">
+    {% translate "Filters" %}{% if active_filters %} <span class="badge text-bg-secondary">{{ active_filters }}</span>{% endif %}
+  </button>
+  {% if active_filters %}<a class="btn btn-sm btn-link mb-3" href="{% url 'events:event_list' %}{% if f.q %}?q={{ f.q|urlencode }}{% endif %}">{% translate "Clear" %}</a>{% endif %}
+  <form method="get" class="row g-2 align-items-end mb-4 collapse" id="filters">
     {% if f.q %}<input type="hidden" name="q" value="{{ f.q }}" />{% endif %}
     {% if f.country %}<input type="hidden" name="country" value="{{ f.country }}" />{% endif %}
     <div class="col-6 col-md">
@@ -61,7 +67,6 @@
     {% endif %}
     <div class="col-6 col-md-auto d-flex gap-2">
       <noscript><button class="btn btn-sm btn-primary" type="submit">{% translate "Apply" %}</button></noscript>
-      {% if querystring and querystring != "sort=newest" %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'events:event_list' %}">{% translate "Clear" %}</a>{% endif %}
     </div>
   </form>
 

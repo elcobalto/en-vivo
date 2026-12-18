@@ -8,6 +8,7 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("welcome/", views_welcome.welcome, name="welcome"),
     path("welcome/first-show/", views.first_show, name="first_show"),
+    path("log/", views.log_event, name="log_event"),
     path("welcome/<slug:step>/", views_welcome.welcome_step, name="welcome_step"),
     path("home/area/", views.home_area, name="home_area"),
     path("home/followed-only/", views.home_followed_only, name="home_followed_only"),

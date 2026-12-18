@@ -125,13 +125,7 @@
             {% if user.is_authenticated %}
               <div class="d-flex gap-2">
                 {% if user|is_admin %}{% open_feedback_count as open_feedback %}<a class="btn btn-sm btn-outline-info" href="{% url 'events:admin_tools' %}" title="{% translate 'Feedback from beta users and setlist.fm API usage' %}">{% translate "Admin" %}{% if open_feedback %} <span class="badge text-bg-info">{{ open_feedback }}</span>{% endif %}</a>{% endif %}
-                <div class="dropdown">
-                  <button class="btn btn-sm btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">{% translate "+ Event" %}</button>
-                  <ul class="dropdown-menu dropdown-menu-xl-end">
-                    <li><a class="dropdown-item" href="{% url 'events:event_create' %}">{% translate "New event" %}</a></li>
-                    <li><a class="dropdown-item" href="{% url 'events:setlistfm_shows' %}" title="{% translate 'Create events from setlist.fm' %}">{% translate "From setlist.fm" %}</a></li>
-                  </ul>
-                </div>
+                <a class="btn btn-sm btn-success" href="{% url 'events:log_event' %}">{% translate "Log an event" %}</a>
               </div>
               <div class="d-flex gap-2">
                 <a class="btn btn-sm btn-outline-light d-flex align-items-center gap-2" href="{% url 'events:profile' user.get_username %}">{% avatar user 20 %}{{ user.get_username }}</a>

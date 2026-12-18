@@ -125,7 +125,7 @@ def home(request: HttpRequest) -> HttpResponse:
             "recent": recent[:6],
             "recent_place": recent_place,
             "recent_query": _list_query("past", recent_city, followed_only),
-            "just_added": events.order_by("-created_at")[:6],
+            "has_events": events.exists(),
             "reviews": _reviews(logs)[:6],
             "lists": [] if followed_only else EventList.objects.filter(items__isnull=False).select_related("user")
             .annotate(item_count=Count("items")).order_by("-updated_at")[:6],
@@ -180,24 +180,29 @@ def _past_shows_matching(words: str, country: str, home_country: str) -> list:
     return list(events.distinct().order_by(*order)[:15])
 
 
-@login_required
-def first_show(request: HttpRequest) -> HttpResponse:
-    """After signing up: find the last show you went to and add it to your diary, or add it if it isn't here
-    (concerts from setlist.fm)."""
-    if request.method == "POST":
-        event = get_object_or_404(Event, pk=request.POST.get("event"))
-        if not event.has_happened:
-            messages.error(request, gettext("“%(title)s” hasn't happened yet.") % {"title": event.title})
-            return redirect(f"{reverse('events:first_show')}?{urlencode({'q': request.POST.get('q', '')})}")
-        log, _created = Log.objects.get_or_create(user=request.user, event=event)
-        follow_logged_artists(request.user, [log])
-        messages.success(request, gettext("Added to your diary. Rate it or write a review here."))
-        return redirect(event)
-    from .views_welcome import STEPS as welcome_steps
-
+def _show_finder(request: HttpRequest, page: str) -> HttpResponse | dict:
+    """Find shows you went to by artist and place and add them to your diary, as many as you like; or add one
+    that isn't here (concerts from setlist.fm). Used by sign-up's last step and by "Log an event"."""
     from .places import split_country
 
+    if request.method == "POST":
+        event = get_object_or_404(Event, pk=request.POST.get("event"))
+        back = {key: request.POST.get(key, "") for key in ("q", "artist", "place") if request.POST.get(key)}
+        back_url = reverse(page) + (f"?{urlencode(back)}" if back else "")
+        if not event.has_happened:
+            messages.error(request, gettext("“%(title)s” hasn't happened yet.") % {"title": event.title})
+            return redirect(back_url)
+        log, _created = Log.objects.get_or_create(user=request.user, event=event)
+        follow_logged_artists(request.user, [log])
+        messages.success(request, gettext("“%(title)s” is in your diary.") % {"title": event.title})
+        return redirect(back_url)
+
+    artist = (request.GET.get("artist") or "").strip()
+    place = (request.GET.get("place") or "").strip()
     q = (request.GET.get("q") or "").strip()
+    if not (artist or place) and q:  # an older link, or one box: it all goes in the first one
+        artist = q
+    q = " ".join(part for part in (artist, place) if part)
     # "green day chile": Green Day's shows in Chile. Without a country, the person's own country comes first.
     words, country = split_country(q)
     home_country = getattr(getattr(request.user, "profile", None), "home_country", None)
@@ -209,14 +214,39 @@ def first_show(request: HttpRequest) -> HttpResponse:
             results = _past_shows_matching(q, "", home_country)
     logged = set(Log.objects.filter(user=request.user, event__in=results).values_list("event_id", flat=True))
     music = {EventType.MUSIC, EventType.FESTIVAL}
-    return render(request, "events/first_show.html", {
-        "q": q, "results": results, "logged": logged,
-        "setlistfm_query": urlencode({"artist": words, "country": country or home_country}),
+    return {
+        "q": q, "artist": artist, "place": place, "results": results, "logged": logged,
+        "setlistfm_query": urlencode({"artist": split_country(artist)[0] if artist else words,
+                                      "country": country or home_country}),
         "other_types": [(value, label) for value, label in EventType.choices if value not in music],
+        "diary_count": Log.objects.filter(user=request.user).count(),
+    }
+
+
+@login_required
+def first_show(request: HttpRequest) -> HttpResponse:
+    """After signing up: find the shows you went to lately and add them to your diary."""
+    found = _show_finder(request, "events:first_show")
+    if isinstance(found, HttpResponse):
+        return found
+    from .views_welcome import STEPS as welcome_steps
+
+    return render(request, "events/first_show.html", {
+        **found,
         "welcome_total": len(welcome_steps) + 1,  # the last step of signing up
         "welcome_back": reverse("events:welcome_step", args=[welcome_steps[-1][0]]),
         "setlistfm_username": getattr(getattr(request.user, "profile", None), "setlistfm_username", ""),
     })
+
+
+@login_required
+def log_event(request: HttpRequest) -> HttpResponse:
+    """"Log an event": look for the artist and place; if the show is here, add it to your diary right away,
+    otherwise create it."""
+    found = _show_finder(request, "events:log_event")
+    if isinstance(found, HttpResponse):
+        return found
+    return render(request, "events/log_event.html", found)
 
 
 def _area_switch(request: HttpRequest) -> dict:
@@ -387,6 +417,8 @@ def event_list(request: HttpRequest) -> HttpResponse:
             "page": page,
             "f": filters,
             "querystring": urlencode({k: v for k, v in filters.items() if v}),
+            "active_filters": sum(bool(v) for v in (event_type, city, country, year, when, followed))
+            + (sort != default_sort),
             "event_types": EventType.choices,
             "cities": cities,
             "years": years,

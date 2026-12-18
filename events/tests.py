@@ -461,6 +461,13 @@ class SearchAndBrowseTests(BaseTestCase):
         page = self.client.get(reverse("events:event_list") + query)
         return [e.title for e in page.context["page"].object_list]
 
+    def test_filters_start_folded(self):
+        page = self.client.get(reverse("events:event_list"))
+        self.assertContains(page, 'class="row g-2 align-items-end mb-4 collapse" id="filters"')
+        self.assertEqual(page.context["active_filters"], 0)
+        page = self.client.get(reverse("events:event_list"), {"type": "music", "when": "upcoming", "sort": "oldest"})
+        self.assertEqual(page.context["active_filters"], 2)  # oldest is upcoming's own order
+
     def test_filters_and_sorting(self):
         self.assertEqual(self._titles("?type=theater"), ["Hamlet"])
         self.assertEqual(self._titles("?when=upcoming"), ["Hamlet"])
@@ -925,11 +932,10 @@ class EventPagePolishTests(BaseTestCase):
         self.assertContains(page, "Date not added")
         self.assertContains(page, "Add venue &amp; date")
 
-    def test_undated_events_appear_on_home(self):
+    def test_home_hides_just_added(self):
         Event.objects.create(title="Paul McCartney")
         page = self.client.get(reverse("events:home"))
-        self.assertContains(page, "Just added")
-        self.assertContains(page, "Paul McCartney")
+        self.assertNotContains(page, "Just added")
 
 
 
@@ -1147,17 +1153,18 @@ class SetlistShowPageTests(BaseTestCase):
 
     def test_any_logged_in_user_can_import(self):
         self.assertEqual(self.client.get(reverse("events:setlistfm_shows")).status_code, 302)  # anonymous
-        self.assertNotContains(self.client.get(reverse("events:home")), ">From setlist.fm<")
+        self.assertNotContains(self.client.get(reverse("events:home")), ">Log an event<")
         self.client.force_login(self.user)  # regular user, not an admin
         self.assertEqual(self.client.get(reverse("events:setlistfm_shows")).status_code, 200)
-        self.assertContains(self.client.get(reverse("events:home")), ">From setlist.fm<")
+        self.assertContains(self.client.get(reverse("events:home")), ">Log an event<")
+        self.assertContains(self.client.get(reverse("events:log_event")), reverse("events:setlistfm_shows"))
         self.assertContains(self.client.get(reverse("events:event_list")), "Import from setlist.fm")
 
     @mock.patch("events.views_venues.search_setlists", return_value=[_setlist()])
     def test_search_then_import_selected(self, search):
         self.client.force_login(self.admin)
         self.assertContains(self.client.get(reverse("events:event_list")), "Import from setlist.fm")
-        self.assertContains(self.client.get(reverse("events:home")), ">From setlist.fm<")  # navbar, every page
+        self.assertContains(self.client.get(reverse("events:home")), ">Log an event<")  # navbar, every page
         page = self.client.get(reverse("events:setlistfm_shows"), {"artist": "Paul McCartney", "country": "cl"})
         self.assertContains(page, "Freshen Up")
         self.assertContains(page, "3 songs")
@@ -1515,10 +1522,11 @@ class EventPhotoProportionsTests(BaseTestCase):
 
 
 class HomeOrderTests(BaseTestCase):
-    def test_recently_happened_comes_before_just_added(self):
+    def test_latest_reviews_come_before_recently_happened(self):
+        Log.objects.create(user=self.user, event=self.event, rating=9, review="Great")
         self.client.force_login(self.user)
         html = self.client.get(reverse("events:home")).content.decode()
-        self.assertLess(html.index("Recently happened"), html.index("Just added"))
+        self.assertLess(html.index("Latest reviews"), html.index("Recently happened"))
 
 
 class ProfileStatsAndArtistPhotoTests(BaseTestCase):
@@ -3726,10 +3734,10 @@ class HomeLayoutTests(BaseTestCase):
         Log.objects.create(user=self.user, event=self.event, rating=9, review="Great")
         self.client.force_login(self.user)
         html = self.client.get(reverse("events:home")).content.decode()
-        order = [html.index(t) for t in ["Upcoming", "Recently happened", "Latest reviews", "Just added"]]
+        order = [html.index(t) for t in ["Upcoming", "Latest reviews", "Recently happened"]]
         self.assertEqual(order, sorted(order))
         self.assertIn("?when=past\">All events →", html)
-        self.assertIn("?sort=added\">Last added →", html)
+        self.assertNotIn("Last added →", html)
 
     def test_sort_by_recently_added(self):
         older = Event.objects.create(title="Added first", date=date(2030, 1, 1))
@@ -5413,9 +5421,12 @@ class SignInFirstTests(BaseTestCase):
         self.assertEqual([e.title for e in page.context["results"]], ["Green Day in Chile"])  # past shows only
         self.assertContains(page, "Find it on setlist.fm")
         self.assertContains(page, reverse("events:setlistfm_shows") + "?artist=green")
-        response = self.client.post(reverse("events:first_show"), {"event": self.event.pk})
-        self.assertRedirects(response, self.event.get_absolute_url())
+        response = self.client.post(reverse("events:first_show"), {"event": self.event.pk, "artist": "green"})
+        self.assertRedirects(response, reverse("events:first_show") + "?artist=green")  # stays, to add more
         self.assertTrue(Log.objects.filter(user=self.user, event=self.event).exists())
+        page = self.client.get(reverse("events:first_show"), {"artist": "green"})
+        self.assertContains(page, "In your diary ✓")
+        self.assertContains(page, "Done →")
         self.client.post(reverse("events:first_show"), {"event": upcoming.pk})
         self.assertFalse(Log.objects.filter(user=self.user, event=upcoming).exists())
 
@@ -5453,6 +5464,25 @@ class SignInFirstTests(BaseTestCase):
         self.assertContains(page, reverse("events:event_create") + "?type=theater")
         form = self.client.get(reverse("events:event_create"), {"type": "theater"}).context["form"]
         self.assertEqual(form["event_type"].value(), "theater")
+
+    def test_artist_and_place_boxes(self):
+        self.client.force_login(self.user)
+        artist = Artist.objects.create(name="Green Day")
+        EventArtist.objects.create(event=self.event, artist=artist)
+        titles = lambda **q: [e.title for e in self.client.get(  # noqa: E731
+            reverse("events:log_event"), q).context["results"]]
+        self.assertEqual(titles(artist="green day", place="santiago"), ["Green Day in Chile"])
+        self.assertEqual(titles(artist="green day", place="lima"), [])
+
+    def test_log_an_event(self):
+        self.client.force_login(self.user)
+        self.assertContains(self.client.get(reverse("events:home")), reverse("events:log_event"))
+        page = self.client.get(reverse("events:log_event"), {"artist": "zzz"})
+        self.assertContains(page, "No shows match")
+        self.assertContains(page, reverse("events:event_create") + "?type=music")
+        response = self.client.post(reverse("events:log_event"), {"event": self.event.pk})
+        self.assertRedirects(response, reverse("events:log_event"))
+        self.assertTrue(Log.objects.filter(user=self.user, event=self.event).exists())
 
     def test_last_show_needs_login(self):
         self.assertEqual(self.client.get(reverse("events:first_show")).status_code, 302)

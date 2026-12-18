@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Log an event" %} · en vivo{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+      <h1 class="h4 mb-2">{% translate "Log an event" %}</h1>
+      <p class="text-body-secondary">{% translate "Search for the artist and the place. If the show is here, add it to your diary; if not, create it." %}</p>
+      {% include "events/_show_finder.html" %}
+      {% if not q %}
+        <p class="small text-body-secondary">{% url 'events:event_create' as create_url %}{% url 'events:setlistfm_shows' as setlistfm_url %}{% blocktranslate %}Or go straight to <a href="{{ create_url }}">creating a new event</a> or <a href="{{ setlistfm_url }}">importing one from setlist.fm</a>.{% endblocktranslate %}</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
