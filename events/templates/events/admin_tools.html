@@ -150,6 +150,23 @@
     </div>
   </div>
 
+  {# ------------------------------------------------------------ featured artists #}
+  <div class="card mt-3"><div class="card-body">
+    <h2 class="h5">{% translate "Featured artists" %}</h2>
+    <p class="small text-body-secondary">{% translate "The home page shows featured artists by default: the ones picked here (with Feature on the artist's page) and the ones that enough different people want to go to an upcoming show of, or went to." %}</p>
+    <form method="post" action="{% url 'events:featured_settings' %}" class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      {% csrf_token %}
+      <label class="small" for="featured-min-people">{% translate "People needed" %}</label>
+      <input class="form-control form-control-sm" style="width: 6rem" type="number" min="1" id="featured-min-people" name="featured_min_people" value="{{ featured_min_people|unlocalize }}" required />
+      <button class="btn btn-sm btn-outline-warning" type="submit">{% translate "Save" %}</button>
+      <span class="small text-body-secondary">{% blocktranslate count counter=popular_count %}{{ counter }} artist reaches it now{% plural %}{{ counter }} artists reach it now{% endblocktranslate %}</span>
+    </form>
+    <div class="small">
+      <span class="text-body-secondary">{% translate "Picked by admins:" %}</span>
+      {% for a in picked_artists %}<a href="{{ a.get_absolute_url }}">{{ a.name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}<span class="text-body-secondary">{% translate "none yet." %}</span>{% endfor %}
+    </div>
+  </div></div>
+
   {# ------------------------------------------------------------ possible festivals #}
   <div class="card mt-3"><div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2">
     <div>

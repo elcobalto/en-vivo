@@ -13,13 +13,14 @@
   </div>
 
   {% if user.is_authenticated %}
-    {# "Everything / Artists I follow" and where the shows are from sit side by side. #}
+    {# "Featured / Everything / Artists I follow" and where the shows are from sit side by side. #}
     <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-4">
-    <form method="post" action="{% url 'events:home_followed_only' %}" class="d-flex">
+    <form method="post" action="{% url 'events:home_feed' %}" class="d-flex">
       {% csrf_token %}
       <div class="btn-group btn-group-sm" role="group" aria-label="{% translate 'What the home page shows' %}">
-        <button class="btn {% if followed_only %}btn-outline-secondary{% else %}btn-secondary{% endif %}" type="submit" name="followed_only" value="0" {% if not followed_only %}aria-pressed="true"{% endif %}>{% translate "Everything" %}</button>
-        <button class="btn {% if followed_only %}btn-secondary{% else %}btn-outline-secondary{% endif %}" type="submit" name="followed_only" value="1" {% if followed_only %}aria-pressed="true"{% endif %}>{% translate "Artists I follow" %}</button>
+        {% for value, label in feeds %}
+          <button class="btn {% if feed == value %}btn-secondary{% else %}btn-outline-secondary{% endif %}" type="submit" name="feed" value="{{ value }}"{% if feed == value %} aria-pressed="true"{% endif %}>{{ label }}</button>
+        {% endfor %}
       </div>
     </form>
     {% if areas|length > 1 %}
@@ -34,7 +35,7 @@
       </form>
     {% endif %}
     </div>
-    {% if followed_only and not followed_artists %}
+    {% if feed == "followed" and not followed_artists %}
       {% url 'events:artist_list' as artists_url %}
       <p class="text-body-secondary text-center mb-4">{% blocktranslate %}You don't follow any artists yet. Open an artist's page and press Follow, or <a href="{{ artists_url }}">browse artists</a>.{% endblocktranslate %}</p>
     {% endif %}
@@ -68,8 +69,10 @@
 
   {# Nothing above: say why. #}
   {% if not upcoming and not recent and not reviews %}
-    {% if followed_only %}
+    {% if feed == "followed" %}
       {% if followed_artists %}<p class="text-body-secondary text-center mb-5">{% translate "No shows yet by the artists you follow." %}</p>{% endif %}
+    {% elif feed == "featured" %}
+      <p class="text-body-secondary text-center mb-5">{% translate "No featured shows yet." %}</p>
     {% elif not has_events %}
       <p class="text-body-secondary mb-5">{% translate "No events yet." %} {% url 'events:event_create' as create_url %}{% blocktranslate %}<a href="{{ create_url }}">Add the first one</a>.{% endblocktranslate %}</p>
     {% endif %}

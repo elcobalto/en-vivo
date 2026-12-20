@@ -23,7 +23,7 @@ STEPS = [
      ["home_country", "home_region", "home_city"], True),
     ("home", _("What should your home page show?"),
      _("Where to look for upcoming shows, depending on where the artists are from."),
-     ["upcoming_local", "upcoming_international", "home_followed_only"], True),
+     ["upcoming_local", "upcoming_international", "home_feed"], True),
     ("about", _("A bit about you"),
      _("A photo and a few words for your profile. Optional."),
      ["avatar_url", "bio"], True),

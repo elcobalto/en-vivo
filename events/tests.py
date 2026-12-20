@@ -47,6 +47,11 @@ class BaseTestCase(TestCase):
             title="Green Day in Chile", event_type=EventType.MUSIC, venue=self.venue, date=date(1992, 11, 10)
         )
 
+    def show_everything_on_home(self):
+        """The home page shows every show, not only featured artists' (its default)."""
+        Profile.objects.filter(user=self.user).update(home_feed=Profile.HomeFeed.ALL)
+        self.user.refresh_from_db()
+
 
 class StarsFilterTests(TestCase):
     def test_stars(self):
@@ -1522,6 +1527,10 @@ class EventPhotoProportionsTests(BaseTestCase):
 
 
 class HomeOrderTests(BaseTestCase):
+    def setUp(self):
+        super().setUp()
+        self.show_everything_on_home()
+
     def test_latest_reviews_come_before_recently_happened(self):
         Log.objects.create(user=self.user, event=self.event, rating=9, review="Great")
         self.client.force_login(self.user)
@@ -1593,6 +1602,7 @@ class ArtistPhotoTests(BaseTestCase):
 class HomePlaceTests(BaseTestCase):
     def setUp(self):
         super().setUp()
+        self.show_everything_on_home()
         from datetime import timedelta
 
         from django.utils import timezone
@@ -3725,6 +3735,10 @@ class EventVideoTests(BaseTestCase):
 
 
 class HomeLayoutTests(BaseTestCase):
+    def setUp(self):
+        super().setUp()
+        self.show_everything_on_home()
+
     def test_home_order_and_links(self):
         from datetime import timedelta
 
@@ -5049,6 +5063,7 @@ class UpcomingScopeTests(BaseTestCase):
 
     def setUp(self):
         super().setUp()
+        self.show_everything_on_home()
         from datetime import timedelta
 
         from django.utils import timezone
@@ -5308,22 +5323,80 @@ class ArtistFollowTests(BaseTestCase):
     def test_home_shows_only_followed_artists_when_chosen(self):
         upcoming = lambda: {e.title for e in self.client.get(reverse("events:home")).context["upcoming"]}  # noqa: E731
         self._follow(self.green_day)
+        self.assertEqual(upcoming(), set())  # Featured, the default: nobody is featured yet
+        self.client.post(reverse("events:home_feed"), {"feed": "all"})
         self.assertEqual(upcoming(), {"Green Day soon", "Other soon"})
-        self.client.post(reverse("events:home_followed_only"), {"followed_only": "1"})
-        self.assertTrue(get_user_model().objects.get(pk=self.user.pk).profile.home_followed_only)
+        self.client.post(reverse("events:home_feed"), {"feed": "followed"})
+        self.assertEqual(get_user_model().objects.get(pk=self.user.pk).profile.home_feed, "followed")
         page = self.client.get(reverse("events:home"))
         self.assertEqual({e.title for e in page.context["upcoming"]}, {"Green Day soon"})
         self.assertEqual([e.title for e in page.context["recent"]], ["Green Day in Chile"])
         self.assertIn("followed=1", page.context["upcoming_query"])
         self.assertNotContains(page, "Following:")  # no list of the artists followed at the top
-        self.client.post(reverse("events:home_followed_only"), {"followed_only": "0"})
+        self.client.post(reverse("events:home_feed"), {"feed": "all"})
         self.assertEqual(upcoming(), {"Green Day soon", "Other soon"})
 
     def test_followed_only_without_follows_explains(self):
-        self.client.post(reverse("events:home_followed_only"), {"followed_only": "1"})
+        self.client.post(reverse("events:home_feed"), {"feed": "followed"})
         page = self.client.get(reverse("events:home"))
         self.assertEqual(list(page.context["upcoming"]), [])
         self.assertContains(page, "You don't follow any artists yet")
+
+    def _home_upcoming(self):
+        return {e.title for e in self.client.get(reverse("events:home")).context["upcoming"]}
+
+    def test_home_shows_artists_an_admin_featured_by_default(self):
+        self.assertEqual(self.user.profile.home_feed, "featured")
+        self.assertEqual(self._home_upcoming(), set())
+        self.assertContains(self.client.get(reverse("events:home")), "No featured shows yet")
+        # Only admins can feature an artist.
+        self.client.post(reverse("events:artist_featured_toggle", args=[self.other.pk]))
+        self.other.refresh_from_db()
+        self.assertFalse(self.other.featured)
+        call_command("make_admin", "ana", stdout=open("/dev/null", "w"))
+        self.user = get_user_model().objects.get(pk=self.user.pk)
+        self.client.force_login(self.user)
+        self.assertContains(self.client.get(self.other.get_absolute_url()), "Feature")
+        self.client.post(reverse("events:artist_featured_toggle", args=[self.other.pk]))
+        self.other.refresh_from_db()
+        self.assertTrue(self.other.featured)
+        page = self.client.get(reverse("events:home"))
+        self.assertEqual({e.title for e in page.context["upcoming"]}, {"Other soon"})
+        self.assertIn("featured=1", page.context["upcoming_query"])
+        listed = self.client.get(reverse("events:event_list"), {"when": "upcoming", "featured": "1"})
+        self.assertEqual([e.title for e in listed.context["page"].object_list], ["Other soon"])
+
+    def test_artists_enough_people_want_to_see_or_saw_are_featured(self):
+        from .models import SiteSettings, WantToGo
+
+        site = SiteSettings.load()
+        site.featured_min_people = 2
+        site.save()
+        people = [get_user_model().objects.create_user(f"fan{i}", password="x") for i in range(2)]
+        WantToGo.objects.create(user=people[0], event=self.other_soon)
+        self.assertEqual(self._home_upcoming(), set())  # one person is not enough
+        WantToGo.objects.create(user=people[1], event=self.other_soon)
+        self.assertEqual(self._home_upcoming(), {"Other soon"})
+        # Wanting to go to a show that already happened doesn't count; going to it does (once per person).
+        Log.objects.create(user=people[0], event=self.event)
+        WantToGo.objects.create(user=people[1], event=self.event)
+        self.assertNotIn("Green Day soon", self._home_upcoming())
+        Log.objects.create(user=people[1], event=self.event)
+        self.assertEqual(self._home_upcoming(), {"Green Day soon", "Other soon"})
+
+    def test_admin_sets_how_many_people_make_an_artist_featured(self):
+        from .models import SiteSettings
+
+        self.assertEqual(self.client.post(reverse("events:featured_settings"), {"featured_min_people": "3"})
+                         .status_code, 403)
+        call_command("make_admin", "ana", stdout=open("/dev/null", "w"))
+        self.user = get_user_model().objects.get(pk=self.user.pk)
+        self.client.force_login(self.user)
+        self.assertContains(self.client.get(reverse("events:admin_tools")), "Featured artists")
+        self.client.post(reverse("events:featured_settings"), {"featured_min_people": "3"})
+        self.assertEqual(SiteSettings.load().featured_min_people, 3)
+        self.client.post(reverse("events:featured_settings"), {"featured_min_people": "0"})
+        self.assertEqual(SiteSettings.load().featured_min_people, 3)
 
     def test_events_list_followed_filter(self):
         self._follow(self.other)
@@ -5341,6 +5414,7 @@ class ArtistFollowTests(BaseTestCase):
         self.assertEqual(sorted(self.green_day.follows.values_list("user__username", flat=True)), ["ana", "bob"])
 
     def test_recently_happened_follows_home_place(self):
+        self.show_everything_on_home()
         lima = Venue.objects.create(name="Arena Lima", city="Lima", country="PE")
         Event.objects.create(title="Lima past", venue=lima, date=date(2020, 1, 1))
         recent = lambda: {e.title for e in self.client.get(reverse("events:home")).context["recent"]}  # noqa: E731
@@ -5744,6 +5818,7 @@ class SiteStatsTests(BaseTestCase):
 class HomeAreaSwitchTests(BaseTestCase):
     def setUp(self):
         super().setUp()
+        self.show_everything_on_home()
         from datetime import timedelta
 
         from django.utils import timezone

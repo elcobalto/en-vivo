@@ -10,7 +10,8 @@ from django.utils.translation import gettext
 from django.views.decorators.http import require_POST
 
 from . import artist_import as importer, db_usage, festivals, setlistfm_quota, site_stats
-from .models import ArtistImport, Feedback, Song, Venue
+from .featured import popular_artist_ids
+from .models import Artist, ArtistImport, Feedback, SiteSettings, Song, Venue
 from .setlistfm import SetlistFmError, search_artists
 from .roles import home_place
 from .views_feedback import _require_admin
@@ -21,7 +22,11 @@ def admin_tools(request: HttpRequest) -> HttpResponse:
     """Who uses the site, open feedback, setlist.fm usage and artist imports, linking to the full pages."""
     _require_admin(request)
     open_items = Feedback.objects.filter(resolved=False).select_related("user")
+    site = SiteSettings.load()
     return render(request, "events/admin_tools.html", {
+        "featured_min_people": site.featured_min_people,
+        "picked_artists": Artist.objects.filter(featured=True).order_by("name"),
+        "popular_count": len(popular_artist_ids(site.featured_min_people)),
         "open_count": open_items.count(),
         "latest": open_items[:3],
         "resolved_count": Feedback.objects.filter(resolved=True).count(),
@@ -32,6 +37,22 @@ def admin_tools(request: HttpRequest) -> HttpResponse:
         "possible_festivals": festivals.candidates().count(),
         "songs_without_album": Song.objects.filter(album_checked_at=None).count(),
     })
+
+
+@login_required
+@require_POST
+def featured_settings(request: HttpRequest) -> HttpResponse:
+    """How many people make an artist featured on the home page."""
+    _require_admin(request)
+    raw = (request.POST.get("featured_min_people") or "").strip()
+    if raw.isdigit() and 1 <= int(raw) <= 32767:
+        site = SiteSettings.load()
+        site.featured_min_people = int(raw)
+        site.save(update_fields=["featured_min_people"])
+        messages.success(request, gettext("Saved."))
+    else:
+        messages.error(request, gettext("Write a whole number of people, 1 or more."))
+    return redirect("events:admin_tools")
 
 
 @login_required

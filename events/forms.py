@@ -490,7 +490,7 @@ class ProfileForm(BootstrapMixin, forms.ModelForm):
         model = Profile
         fields = ["display_name", "location", "home_city", "home_region", "home_country", "upcoming_local",
                   "upcoming_international", "language", "avatar_url", "bio", "thumbnail_display", "import_as_attended",
-                  "home_followed_only", "follow_logged_artists"]
+                  "home_feed", "follow_logged_artists"]
         widgets = {"bio": forms.Textarea(attrs={"rows": 4})}
         labels = {"display_name": _("Display name"), "location": _("Location"), "avatar_url": _("Avatar image URL"),
                   "bio": _("Bio")}
@@ -503,7 +503,7 @@ class ProfileForm(BootstrapMixin, forms.ModelForm):
         }
 
     field_order = ["username", "display_name", "location", "home_country", "home_region", "home_city",
-                   "upcoming_local", "upcoming_international", "home_followed_only", "follow_logged_artists",
+                   "upcoming_local", "upcoming_international", "home_feed", "follow_logged_artists",
                    "follow_logged_now", "language", "avatar_url", "bio"]
 
     def __init__(self, *args, **kwargs):
@@ -512,7 +512,7 @@ class ProfileForm(BootstrapMixin, forms.ModelForm):
         self.fields["username"].widget.attrs.update(
             {"autocomplete": "username", "autocapitalize": "none", "spellcheck": "false"}
         )
-        for name in ("upcoming_local", "upcoming_international"):  # a form posted without them keeps the profile's
+        for name in ("upcoming_local", "upcoming_international", "home_feed"):  # posted without them: kept as they are
             self.fields[name].required = False
         # Regions as venues write them (setlist.fm, Google), so the home page can match them.
         self.fields["home_region"].widget.attrs["list"] = "region-options"
@@ -549,6 +549,9 @@ class ProfileForm(BootstrapMixin, forms.ModelForm):
 
     def clean_upcoming_international(self) -> str:
         return self.cleaned_data.get("upcoming_international") or self.instance.upcoming_international
+
+    def clean_home_feed(self) -> str:
+        return self.cleaned_data.get("home_feed") or self.instance.home_feed
 
     def clean_language(self) -> str:
         return self.cleaned_data.get("language") or self.instance.language or settings.LANGUAGE_CODE

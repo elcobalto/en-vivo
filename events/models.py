@@ -193,6 +193,8 @@ class Artist(TimestampedModel):
     kind = models.CharField(max_length=20, choices=Kind.choices, default=Kind.PERSON)
     bio = models.TextField(blank=True, default="")
     image_url = models.URLField(max_length=1000, blank=True, default="")
+    # Picked by an admin for the home page's "Featured" view (artists can also get there by how many people go).
+    featured = models.BooleanField(_("Featured"), default=False)
 
     # Where the artist is from: splits "local" and "foreign" in profile stats.
     country = CountryField(blank=True, default="")
@@ -1040,10 +1042,15 @@ class Profile(TimestampedModel):
         _("Language"), max_length=5, choices=settings.LANGUAGES, blank=True, default="",
         help_text=_("The language En Vivo is shown in for you."),
     )
-    # The home page shows only shows (and reviews of shows) with artists this person follows.
-    home_followed_only = models.BooleanField(
-        _("Home page: only artists I follow"), default=False,
-        help_text=_("Shows and reviews on the home page are only those with artists you follow."),
+    class HomeFeed(models.TextChoices):
+        FEATURED = "featured", _("Featured")
+        ALL = "all", _("Everything")
+        FOLLOWED = "followed", _("Artists I follow")
+
+    # Which shows (and reviews of them) the home page shows: featured artists' (see featured.py), all, or followed.
+    home_feed = models.CharField(
+        _("Home page shows"), max_length=10, choices=HomeFeed.choices, default=HomeFeed.FEATURED,
+        help_text=_("Featured: artists the admins picked or that many people want to go to or went to."),
     )
     # Adding a show to the diary follows the artists this person saw there.
     follow_logged_artists = models.BooleanField(
@@ -1265,6 +1272,22 @@ class UserDay(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user} on {self.day}: {self.views}"
+
+
+class SiteSettings(models.Model):
+    """A single row of settings the admins change from the Admin page."""
+
+    # An artist is featured once this many people want to go to an upcoming show of theirs or went to one.
+    featured_min_people = models.PositiveSmallIntegerField(
+        _("People for an artist to be featured"), default=5, validators=[MinValueValidator(1)],
+    )
+
+    def __str__(self) -> str:
+        return "Site settings"
+
+    @classmethod
+    def load(cls) -> "SiteSettings":
+        return cls.objects.get_or_create(pk=1)[0]
 
 
 class DatabaseSize(models.Model):

@@ -67,6 +67,7 @@ from .accents import any_contains, contains, same_name
 from .roles import can_delete_event, can_edit_event, home_place, is_admin
 from .albums import (album_colors, album_groups, album_rows, band_chart, choose_album, mark_album_choices,
                      played_by_album, remember_album, split_medleys, split_plays, top_albums)
+from .featured import featured_events
 from .merge import merge_into_same_festival_day, share_photo, shared_photo_message
 from .views_merge import (
     festival_admin_actions,
@@ -107,12 +108,17 @@ def home(request: HttpRequest) -> HttpResponse:
     today = timezone.localdate()
     events = Event.objects.with_stats().select_related("venue")
     logs = Log.objects.exclude(review="")
-    followed = _followed_artists(request)
-    followed_only = followed is not None
-    if followed_only:  # only shows with an artist this person follows (and reviews of them)
-        with_followed = Event.objects.filter(artists__in=followed).values("pk")
-        events = events.filter(pk__in=with_followed)
-        logs = logs.filter(event__in=with_followed)
+    feed = _home_feed(request)
+    followed = list(Artist.objects.filter(follows__user=request.user).order_by("name")) \
+        if feed == Profile.HomeFeed.FOLLOWED else []
+    shown = None  # only shows with a featured artist, or one this person follows (and reviews of them)
+    if feed == Profile.HomeFeed.FEATURED:
+        shown = featured_events()
+    elif feed == Profile.HomeFeed.FOLLOWED:
+        shown = Event.objects.filter(artists__in=followed).values("pk")
+    if shown is not None:
+        events = events.filter(pk__in=shown)
+        logs = logs.filter(event__in=shown)
     upcoming, upcoming_place, upcoming_city = _near(request, events.filter(date__gte=today).order_by("date"))
     recent, recent_place, recent_city = _near(request, events.filter(date__lt=today).order_by("-date"))
     return render(
@@ -121,18 +127,19 @@ def home(request: HttpRequest) -> HttpResponse:
         {
             "upcoming": upcoming[:6],
             "upcoming_place": upcoming_place,
-            "upcoming_query": _list_query("upcoming", upcoming_city, followed_only),
+            "upcoming_query": _list_query("upcoming", upcoming_city, feed),
             "recent": recent[:6],
             "recent_place": recent_place,
-            "recent_query": _list_query("past", recent_city, followed_only),
+            "recent_query": _list_query("past", recent_city, feed),
             "has_events": events.exists(),
             "reviews": _reviews(logs)[:6],
-            "lists": [] if followed_only else EventList.objects.filter(items__isnull=False).select_related("user")
+            "lists": [] if feed == Profile.HomeFeed.FOLLOWED else EventList.objects.filter(items__isnull=False).select_related("user")
             .annotate(item_count=Count("items")).order_by("-updated_at")[:6],
             "event_types": EventType.choices,
             "friends_activity": _friends_activity(request),
-            "followed_only": followed_only,
-            "followed_artists": followed if followed_only else [],
+            "feed": feed,
+            "feeds": Profile.HomeFeed.choices,
+            "followed_artists": followed,
             **_area_switch(request),
         },
     )
@@ -260,12 +267,10 @@ def _area_switch(request: HttpRequest) -> dict:
             "home_area": profile.home_area}
 
 
-def _followed_artists(request: HttpRequest) -> list | None:
-    """The artists the signed-in person follows, when their home page shows only those (None otherwise)."""
-    profile = getattr(request.user, "profile", None) if request.user.is_authenticated else None
-    if not profile or not profile.home_followed_only:
-        return None
-    return list(Artist.objects.filter(follows__user=request.user).order_by("name"))
+def _home_feed(request: HttpRequest) -> str:
+    """What the signed-in person's home page shows: featured artists (the default), everything, or followed."""
+    profile = getattr(request.user, "profile", None)
+    return profile.home_feed if profile else Profile.HomeFeed.FEATURED
 
 
 @login_required
@@ -283,14 +288,27 @@ def home_area(request: HttpRequest) -> HttpResponse:
 
 @login_required
 @require_POST
-def home_followed_only(request: HttpRequest) -> HttpResponse:
-    """The home page's switch between everything and only the artists the person follows."""
+def home_feed(request: HttpRequest) -> HttpResponse:
+    """The home page's switch between featured artists, everything and only the artists the person follows."""
     from .views_social import get_profile
 
     profile = get_profile(request.user)
-    profile.home_followed_only = request.POST.get("followed_only") == "1"
-    profile.save(update_fields=["home_followed_only"])
+    feed = request.POST.get("feed") or ""
+    profile.home_feed = feed if feed in Profile.HomeFeed.values else Profile.HomeFeed.FEATURED
+    profile.save(update_fields=["home_feed"])
     return redirect("events:home")
+
+
+@login_required
+@require_POST
+def artist_featured_toggle(request: HttpRequest, pk: int) -> HttpResponse:
+    """An admin picks an artist for the home page's Featured view, or takes them off it."""
+    if not is_admin(request.user):
+        raise PermissionDenied
+    artist = get_object_or_404(Artist, pk=pk)
+    artist.featured = not artist.featured
+    artist.save(update_fields=["featured"])
+    return redirect(_safe_next(request, artist.get_absolute_url()))
 
 
 @login_required
@@ -350,9 +368,10 @@ def _near(request: HttpRequest, shows) -> tuple:
     return shows, place, city if local_place == intl_place == city else ""
 
 
-def _list_query(when: str, city: str, followed: bool) -> str:
+def _list_query(when: str, city: str, feed: str) -> str:
     """The events list's query string for a home page section's "All …" link."""
-    return urlencode({"when": when, **({"city": city} if city else {}), **({"followed": "1"} if followed else {})})
+    only = {Profile.HomeFeed.FOLLOWED: {"followed": "1"}, Profile.HomeFeed.FEATURED: {"featured": "1"}}.get(feed, {})
+    return urlencode({"when": when, **({"city": city} if city else {}), **only})
 
 
 def _friends_activity(request: HttpRequest) -> list:
@@ -372,6 +391,7 @@ def event_list(request: HttpRequest) -> HttpResponse:
     year = request.GET.get("year") or ""
     when = request.GET.get("when") or ""
     followed = "1" if request.GET.get("followed") == "1" and request.user.is_authenticated else ""
+    featured = "1" if request.GET.get("featured") == "1" else ""
     # Upcoming shows read best soonest-first; everything else newest-first.
     default_sort = "oldest" if when == "upcoming" else "newest"
     sort = request.GET.get("sort") or default_sort
@@ -394,6 +414,8 @@ def event_list(request: HttpRequest) -> HttpResponse:
         events = events.filter(date__lt=today)
     if followed:
         events = events.filter(pk__in=Event.objects.filter(artists__follows__user=request.user).values("pk"))
+    if featured:
+        events = events.filter(pk__in=featured_events())
     if q:
         events = events.filter(pk__in=events_matching(q))
     events = events.with_stats().order_by(*SORTS[sort][1])
@@ -408,7 +430,7 @@ def event_list(request: HttpRequest) -> HttpResponse:
     )
 
     filters = {"q": q, "type": event_type, "city": city, "country": country, "year": year, "when": when, "sort": sort,
-               "followed": followed}
+               "followed": followed, "featured": featured}
     page = Paginator(events, 24).get_page(request.GET.get("page"))
     return render(
         request,
@@ -417,7 +439,7 @@ def event_list(request: HttpRequest) -> HttpResponse:
             "page": page,
             "f": filters,
             "querystring": urlencode({k: v for k, v in filters.items() if v}),
-            "active_filters": sum(bool(v) for v in (event_type, city, country, year, when, followed))
+            "active_filters": sum(bool(v) for v in (event_type, city, country, year, when, followed, featured))
             + (sort != default_sort),
             "event_types": EventType.choices,
             "cities": cities,
@@ -805,6 +827,7 @@ def artist_detail(request: HttpRequest, pk: int) -> HttpResponse:
             "artist": artist,
             **_my_shows_toggle(request, artist),
             "follower_count": artist.follows.count(),
+            "can_feature": is_admin(request.user),
             "is_following_artist": request.user.is_authenticated
             and artist.follows.filter(user=request.user).exists(),
             "tours": artist.tours.order_by("title"),
