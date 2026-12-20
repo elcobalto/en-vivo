@@ -4429,6 +4429,36 @@ class ArtistImportTests(BaseTestCase):
         page = self.client.get(reverse("events:artist_import", args=[job.pk]))
         self.assertContains(page, "Every show in Chile since")
 
+    def test_daily_import_for_the_scheduled_action(self):
+        from datetime import timedelta
+
+        from django.test import override_settings
+        from django.utils import timezone
+
+        from .models import ArtistImport
+
+        today = timezone.localdate()
+        for i, setlist in enumerate(self.setlists):  # one show a day, newest first, like setlist.fm
+            setlist["eventDate"] = (today - timedelta(days=i)).strftime("%d-%m-%Y")
+        url = reverse("events:cron_daily_import")
+        self.assertEqual(self.client.post(url, HTTP_AUTHORIZATION="Bearer anything").status_code, 403)  # no token set
+        with override_settings(CRON_TOKEN="s3cret", DAILY_IMPORT_COUNTRY="CL", DAILY_IMPORT_DAYS=7):
+            self.assertEqual(self.client.post(url, HTTP_AUTHORIZATION="Bearer wrong").status_code, 403)
+            self.assertEqual(self.client.get(url, HTTP_AUTHORIZATION="Bearer s3cret").status_code, 405)
+            status = "running"
+            while status == "running":
+                answer = self.client.post(url, HTTP_AUTHORIZATION="Bearer s3cret")
+                self.assertEqual(answer.status_code, 200)
+                status = answer.json()["status"]
+            self.assertEqual(status, "done")
+            job = ArtistImport.objects.get()
+            self.assertEqual((job.country.code, job.since_date, job.started_by), ("CL", today - timedelta(days=7), None))
+            self.assertEqual(job.created + job.joined + job.already, 8)
+            read = len(self.pages_read)
+            # A second run the same day finds today's import done and asks setlist.fm nothing.
+            self.assertEqual(self.client.post(url, HTTP_AUTHORIZATION="Bearer s3cret").json()["status"], "done")
+            self.assertEqual((ArtistImport.objects.count(), len(self.pages_read)), (1, read))
+
     def test_region_and_city_import(self):
         from . import artist_import
         from .models import ArtistImport

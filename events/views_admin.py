@@ -7,6 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from . import artist_import as importer, db_usage, festivals, setlistfm_quota, site_stats
@@ -289,3 +290,21 @@ def album_lookups_next(request: HttpRequest) -> JsonResponse:
     songs = Song.objects.filter(album_checked_at=None, pk__gt=int(after) if after.isdigit() else 0).order_by("pk")
     return JsonResponse({"ids": list(songs.values_list("pk", flat=True)[:ALBUM_BATCH]),
                          "pending": Song.objects.filter(album_checked_at=None).count()})
+
+
+@csrf_exempt
+@require_POST
+def cron_daily_import(request: HttpRequest) -> JsonResponse:
+    """About 15 seconds of today's import of new setlists (for the scheduled GitHub Action, with its token)."""
+    import hmac
+
+    from django.conf import settings
+
+    from . import daily_import
+
+    token = settings.CRON_TOKEN
+    sent = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
+    if not token or not hmac.compare_digest(sent.encode(), token.encode()):
+        return JsonResponse({"error": "forbidden"}, status=403)
+    job = daily_import.run()
+    return JsonResponse({"import": job.pk, **importer.as_json(job)})

@@ -29,6 +29,8 @@ services:
         sync: false
       - key: GOOGLE_PLACES_API_KEY
         sync: false
+      - key: CRON_TOKEN  # the daily import's GitHub Action sends it (.github/workflows/daily-import.yml)
+        sync: false
 
 databases:
   - name: en-vivo-db
