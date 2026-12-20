@@ -111,7 +111,7 @@ def home(request: HttpRequest) -> HttpResponse:
     feed = _home_feed(request)
     followed = list(Artist.objects.filter(follows__user=request.user).order_by("name")) \
         if feed == Profile.HomeFeed.FOLLOWED else []
-    shown = None  # only shows with a featured artist, or one this person follows (and reviews of them)
+    shown = None  # only featured shows, or ones with an artist this person follows (and reviews of them)
     if feed == Profile.HomeFeed.FEATURED:
         shown = featured_events()
     elif feed == Profile.HomeFeed.FOLLOWED:
@@ -268,7 +268,7 @@ def _area_switch(request: HttpRequest) -> dict:
 
 
 def _home_feed(request: HttpRequest) -> str:
-    """What the signed-in person's home page shows: featured artists (the default), everything, or followed."""
+    """What the signed-in person's home page shows: featured shows (the default), everything, or followed."""
     profile = getattr(request.user, "profile", None)
     return profile.home_feed if profile else Profile.HomeFeed.FEATURED
 
@@ -289,7 +289,7 @@ def home_area(request: HttpRequest) -> HttpResponse:
 @login_required
 @require_POST
 def home_feed(request: HttpRequest) -> HttpResponse:
-    """The home page's switch between featured artists, everything and only the artists the person follows."""
+    """The home page's switch between featured shows, everything and only the artists the person follows."""
     from .views_social import get_profile
 
     profile = get_profile(request.user)
@@ -301,14 +301,14 @@ def home_feed(request: HttpRequest) -> HttpResponse:
 
 @login_required
 @require_POST
-def artist_featured_toggle(request: HttpRequest, pk: int) -> HttpResponse:
-    """An admin picks an artist for the home page's Featured view, or takes them off it."""
+def event_featured_toggle(request: HttpRequest, pk: int) -> HttpResponse:
+    """An admin picks a show for the home page's Featured view, or takes it off."""
     if not is_admin(request.user):
         raise PermissionDenied
-    artist = get_object_or_404(Artist, pk=pk)
-    artist.featured = not artist.featured
-    artist.save(update_fields=["featured"])
-    return redirect(_safe_next(request, artist.get_absolute_url()))
+    event = get_object_or_404(Event, pk=pk)
+    event.featured = not event.featured
+    event.save(update_fields=["featured"])
+    return redirect(_safe_next(request, event.get_absolute_url()))
 
 
 @login_required
@@ -827,7 +827,6 @@ def artist_detail(request: HttpRequest, pk: int) -> HttpResponse:
             "artist": artist,
             **_my_shows_toggle(request, artist),
             "follower_count": artist.follows.count(),
-            "can_feature": is_admin(request.user),
             "is_following_artist": request.user.is_authenticated
             and artist.follows.filter(user=request.user).exists(),
             "tours": artist.tours.order_by("title"),

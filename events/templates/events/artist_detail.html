@@ -37,13 +37,6 @@
       {% else %}
         <a class="btn btn-sm btn-success" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">{% translate "Follow" %}</a>
       {% endif %}
-      {% if can_feature %}
-        <form method="post" action="{% url 'events:artist_featured_toggle' artist.pk %}" class="m-0">
-          {% csrf_token %}
-          <input type="hidden" name="next" value="{{ request.get_full_path }}" />
-          <button class="btn btn-sm {% if artist.featured %}btn-warning{% else %}btn-outline-warning{% endif %}" type="submit" title="{% translate 'Shows on the home page’s Featured view' %}">{% if artist.featured %}{% translate "Featured ★" %}{% else %}{% translate "Feature" %}{% endif %}</button>
-        </form>
-      {% endif %}
       {% if follower_count %}<span class="small text-body-secondary">{% blocktranslate count counter=follower_count %}{{ counter }} follower{% plural %}{{ counter }} followers{% endblocktranslate %}</span>{% endif %}
     </div>
     {% if user.is_authenticated %}<a class="btn btn-sm btn-outline-success mb-2" href="{% url 'events:setlistfm_shows' %}?artist={{ artist.name|urlencode }}">{% translate "Import from setlist.fm" %}</a>{% endif %}

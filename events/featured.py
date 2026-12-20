@@ -1,7 +1,7 @@
-"""Featured artists: the home page's default view.
+"""Featured shows: the home page's default view.
 
-An artist is featured when an admin picked them (``Artist.featured``), or when enough different people
-(``SiteSettings.featured_min_people``) want to go to one of their upcoming shows or went to one of their shows.
+A show is featured when an admin picked it (``Event.featured``), or when enough different people
+(``SiteSettings.featured_min_people``) logged it or want to go to it (while it's upcoming).
 """
 from __future__ import annotations
 
@@ -13,19 +13,18 @@ from django.utils import timezone
 from .models import Event, Log, SiteSettings, WantToGo
 
 
-def popular_artist_ids(min_people: int | None = None) -> set[int]:
-    """Artists that at least ``min_people`` different people want to see (upcoming) or saw."""
+def popular_event_ids(min_people: int | None = None) -> set[int]:
+    """Shows that at least ``min_people`` different people logged, or want to go to (upcoming)."""
     if min_people is None:
         min_people = SiteSettings.load().featured_min_people
     today = timezone.localdate()
-    wanted = (WantToGo.objects.filter(event__date__gte=today, event__artists__isnull=False)
-              .order_by().values_list("event__artists", "user"))
-    went = Log.objects.filter(event__artists__isnull=False).order_by().values_list("event__artists", "user")
-    # UNION drops repeats, so someone counts once per artist however many of their shows they went to.
-    people = Counter(artist for artist, _user in wanted.union(went))
-    return {artist for artist, n in people.items() if n >= min_people}
+    wanted = WantToGo.objects.filter(event__date__gte=today).order_by().values_list("event", "user")
+    went = Log.objects.order_by().values_list("event", "user")
+    # UNION drops repeats: someone who logged a show and also wants to go to it counts once.
+    people = Counter(event for event, _user in wanted.union(went))
+    return {event for event, n in people.items() if n >= min_people}
 
 
 def featured_events():
-    """The pks of shows with a featured artist (a subquery, for ``pk__in``)."""
-    return Event.objects.filter(Q(artists__featured=True) | Q(artists__in=popular_artist_ids())).values("pk")
+    """The pks of featured shows (a subquery, for ``pk__in``)."""
+    return Event.objects.filter(Q(featured=True) | Q(pk__in=popular_event_ids())).values("pk")

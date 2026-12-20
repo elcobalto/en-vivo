@@ -131,6 +131,7 @@ def merge_events(keep: Event, remove: Event, *, mode: str) -> Event:
             setattr(keep, field, getattr(remove, field))
     if not keep.production_id and remove.production_id:
         keep.production_id = remove.production_id
+    keep.featured = keep.featured or remove.featured  # an admin's pick survives the merge
 
     keep.separate_from.add(*remove.separate_from.exclude(pk=keep.pk))
     remove.delete()

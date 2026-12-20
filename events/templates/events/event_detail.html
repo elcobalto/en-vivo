@@ -188,6 +188,12 @@
           </form>
         {% endif %}
         {% if can_make_festival %}<button class="btn btn-sm btn-outline-warning" type="button" data-bs-toggle="modal" data-bs-target="#festivalModal">{% translate "Turn into festival" %}</button>{% endif %}
+        {% if user|is_admin %}
+          <form method="post" action="{% url 'events:event_featured_toggle' event.pk %}" class="d-grid">
+            {% csrf_token %}
+            <button class="btn btn-sm {% if event.featured %}btn-warning{% else %}btn-outline-warning{% endif %}" type="submit" title="{% translate 'Shows on the home page’s Featured view' %}">{% if event.featured %}{% translate "Featured ★" %}{% else %}{% translate "Feature" %}{% endif %}</button>
+          </form>
+        {% endif %}
         {% if user|is_admin %}<button class="btn btn-sm btn-outline-warning" type="button" data-bs-toggle="modal" data-bs-target="#mergeModal">{% translate "Merge a duplicate" %}</button>{% endif %}
         {% if can_delete %}<a class="btn btn-sm btn-outline-danger" href="{% url 'events:event_delete' event.pk %}">{% translate "Delete event" %}</a>{% endif %}
       </div></div>

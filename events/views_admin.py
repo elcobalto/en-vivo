@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from django.contrib import messages
+from django.db.models import F
 from django_countries import countries
 from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse, JsonResponse
@@ -11,8 +12,8 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from . import artist_import as importer, db_usage, festivals, setlistfm_quota, site_stats
-from .featured import popular_artist_ids
-from .models import Artist, ArtistImport, Feedback, SiteSettings, Song, Venue
+from .featured import popular_event_ids
+from .models import ArtistImport, Event, Feedback, SiteSettings, Song, Venue
 from .setlistfm import SetlistFmError, search_artists
 from .roles import home_place
 from .views_feedback import _require_admin
@@ -26,8 +27,8 @@ def admin_tools(request: HttpRequest) -> HttpResponse:
     site = SiteSettings.load()
     return render(request, "events/admin_tools.html", {
         "featured_min_people": site.featured_min_people,
-        "picked_artists": Artist.objects.filter(featured=True).order_by("name"),
-        "popular_count": len(popular_artist_ids(site.featured_min_people)),
+        "picked_shows": Event.objects.filter(featured=True).order_by(F("date").desc(nulls_last=True)),
+        "popular_shows": len(popular_event_ids(site.featured_min_people)),
         "open_count": open_items.count(),
         "latest": open_items[:3],
         "resolved_count": Feedback.objects.filter(resolved=True).count(),
@@ -43,7 +44,7 @@ def admin_tools(request: HttpRequest) -> HttpResponse:
 @login_required
 @require_POST
 def featured_settings(request: HttpRequest) -> HttpResponse:
-    """How many people make an artist featured on the home page."""
+    """How many people make a show featured on the home page."""
     _require_admin(request)
     raw = (request.POST.get("featured_min_people") or "").strip()
     if raw.isdigit() and 1 <= int(raw) <= 32767:

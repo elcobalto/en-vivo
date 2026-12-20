@@ -59,7 +59,6 @@ urlpatterns = [
     path("artists/<int:pk>/songs/", views.artist_songs, name="artist_songs"),
     path("artists/<int:pk>/shows/", views.artist_shows, name="artist_shows"),
     path("artists/<int:pk>/follow/", views.artist_follow_toggle, name="artist_follow_toggle"),
-    path("artists/<int:pk>/featured/", views.artist_featured_toggle, name="artist_featured_toggle"),
     path("artists/<int:pk>/edit/", views.artist_edit, name="artist_edit"),
     path("artists/<int:pk>/delete/", views.artist_delete, name="artist_delete"),
     path("artists/<int:pk>/merge/", views_merge.artist_merge_duplicate, name="artist_merge"),
@@ -80,6 +79,7 @@ urlpatterns = [
     # Phase 2 — discovery
     path("search/", views_discovery.search, name="search"),
     path("events/<int:pk>/want/", views_discovery.want_to_go_toggle, name="want_to_go_toggle"),
+    path("events/<int:pk>/featured/", views.event_featured_toggle, name="event_featured_toggle"),
     path("events/<int:pk>/add-to-list/", views_discovery.list_add_event, name="list_add_event"),
     path("u/<str:username>/want-to-go/", views_discovery.user_want_to_go, name="user_want_to_go"),
     path("u/<str:username>/lists/", views_discovery.user_lists, name="user_lists"),

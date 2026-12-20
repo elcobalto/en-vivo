@@ -5375,28 +5375,29 @@ class ArtistFollowTests(BaseTestCase):
     def _home_upcoming(self):
         return {e.title for e in self.client.get(reverse("events:home")).context["upcoming"]}
 
-    def test_home_shows_artists_an_admin_featured_by_default(self):
+    def test_home_shows_shows_an_admin_featured_by_default(self):
         self.assertEqual(self.user.profile.home_feed, "featured")
         self.assertEqual(self._home_upcoming(), set())
         self.assertContains(self.client.get(reverse("events:home")), "No featured shows yet")
-        # Only admins can feature an artist.
-        self.client.post(reverse("events:artist_featured_toggle", args=[self.other.pk]))
-        self.other.refresh_from_db()
-        self.assertFalse(self.other.featured)
+        # Only admins can feature a show.
+        toggle = reverse("events:event_featured_toggle", args=[self.other_soon.pk])
+        self.client.post(toggle)
+        self.other_soon.refresh_from_db()
+        self.assertFalse(self.other_soon.featured)
         call_command("make_admin", "ana", stdout=open("/dev/null", "w"))
         self.user = get_user_model().objects.get(pk=self.user.pk)
         self.client.force_login(self.user)
-        self.assertContains(self.client.get(self.other.get_absolute_url()), "Feature")
-        self.client.post(reverse("events:artist_featured_toggle", args=[self.other.pk]))
-        self.other.refresh_from_db()
-        self.assertTrue(self.other.featured)
+        self.assertContains(self.client.get(self.other_soon.get_absolute_url()), "Feature")
+        self.client.post(toggle)
+        self.other_soon.refresh_from_db()
+        self.assertTrue(self.other_soon.featured)
         page = self.client.get(reverse("events:home"))
         self.assertEqual({e.title for e in page.context["upcoming"]}, {"Other soon"})
         self.assertIn("featured=1", page.context["upcoming_query"])
         listed = self.client.get(reverse("events:event_list"), {"when": "upcoming", "featured": "1"})
         self.assertEqual([e.title for e in listed.context["page"].object_list], ["Other soon"])
 
-    def test_artists_enough_people_want_to_see_or_saw_are_featured(self):
+    def test_shows_enough_people_logged_or_want_to_go_to_are_featured(self):
         from .models import SiteSettings, WantToGo
 
         site = SiteSettings.load()
@@ -5407,14 +5408,33 @@ class ArtistFollowTests(BaseTestCase):
         self.assertEqual(self._home_upcoming(), set())  # one person is not enough
         WantToGo.objects.create(user=people[1], event=self.other_soon)
         self.assertEqual(self._home_upcoming(), {"Other soon"})
-        # Wanting to go to a show that already happened doesn't count; going to it does (once per person).
+        # Only that show: the artist's other shows aren't featured by it.
+        recent = lambda: {e.title for e in self.client.get(reverse("events:home")).context["recent"]}  # noqa: E731
+        self.assertEqual(recent(), set())
+        # Wanting to go to a show that already happened doesn't count; logging it does (once per person).
         Log.objects.create(user=people[0], event=self.event)
         WantToGo.objects.create(user=people[1], event=self.event)
-        self.assertNotIn("Green Day soon", self._home_upcoming())
+        self.assertEqual(recent(), set())
         Log.objects.create(user=people[1], event=self.event)
-        self.assertEqual(self._home_upcoming(), {"Green Day soon", "Other soon"})
+        self.assertEqual(recent(), {"Green Day in Chile"})
+        self.assertNotIn("Green Day soon", self._home_upcoming())  # same artist, nobody marked it
 
-    def test_admin_sets_how_many_people_make_an_artist_featured(self):
+    def test_a_show_with_no_artists_counts_too(self):
+        from .models import SiteSettings
+
+        site = SiteSettings.load()
+        site.featured_min_people = 1
+        site.save()
+        play = Event.objects.create(title="A play", event_type=EventType.THEATER, venue=self.venue,
+                                    date=date(2020, 5, 1))
+        recent = lambda: {e.title for e in self.client.get(reverse("events:home")).context["recent"]}  # noqa: E731
+        self.assertNotIn("A play", recent())
+        for i in range(10):
+            Log.objects.create(user=get_user_model().objects.create_user(f"viewer{i}", password="x"), event=play)
+        self.assertIn("A play", recent())
+        self.assertNotIn("Green Day in Chile", recent())  # nobody logged that one
+
+    def test_admin_sets_how_many_people_make_a_show_featured(self):
         from .models import SiteSettings
 
         self.assertEqual(self.client.post(reverse("events:featured_settings"), {"featured_min_people": "3"})
@@ -5422,7 +5442,7 @@ class ArtistFollowTests(BaseTestCase):
         call_command("make_admin", "ana", stdout=open("/dev/null", "w"))
         self.user = get_user_model().objects.get(pk=self.user.pk)
         self.client.force_login(self.user)
-        self.assertContains(self.client.get(reverse("events:admin_tools")), "Featured artists")
+        self.assertContains(self.client.get(reverse("events:admin_tools")), "Featured shows")
         self.client.post(reverse("events:featured_settings"), {"featured_min_people": "3"})
         self.assertEqual(SiteSettings.load().featured_min_people, 3)
         self.client.post(reverse("events:featured_settings"), {"featured_min_people": "0"})
