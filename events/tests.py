@@ -5162,6 +5162,50 @@ class AlbumLookupsPageTests(BaseTestCase):
         self.assertEqual(after["ids"], [songs[2].pk])  # past the ones already tried
         self.assertContains(self.client.get(reverse("events:admin_tools")), reverse("events:album_lookups"))
 
+    def test_scheduled_action_looks_albums_up(self):
+        from unittest.mock import patch
+
+        from django.test import override_settings
+
+        from . import album_lookup
+        from .models import Song
+
+        band = Artist.objects.create(name="Band")
+        songs = [Song.objects.create(artist=band, title=f"Song {i}") for i in range(4)]
+        asked, broken = [], {"Song 2"}
+
+        def song_album(title, artist_name, artist_mbid=""):
+            asked.append(title)
+            if title in broken:
+                raise OSError("busy")
+            return {"title": "First", "year": 1999, "mbid": "x"} if title != "Song 0" else None
+
+        def post(query="", token="s3cret"):
+            return self.client.post(reverse("events:cron_albums") + query, HTTP_AUTHORIZATION=f"Bearer {token}")
+
+        self.assertEqual(post().status_code, 403)  # no token set
+        with override_settings(CRON_TOKEN="s3cret"), patch("events.musicbrainz.song_album", song_album), \
+                patch("events.album_lookup.time.sleep"):
+            self.assertEqual(post(token="wrong").status_code, 403)
+            self.assertEqual(asked, [])
+            answer = post(f"?before={songs[3].pk}").json()  # goes on below the last one asked
+            self.assertEqual(asked, ["Song 2", "Song 1", "Song 0"])
+            self.assertEqual({k: answer[k] for k in ("status", "checked", "found", "failed", "pending")},
+                             {"status": "done", "checked": 2, "found": 1, "failed": 1, "pending": 2})
+            songs[1].refresh_from_db()
+            self.assertEqual((songs[1].album_title, songs[1].album_year), ("First", 1999))
+            asked.clear()
+            broken.clear()
+            self.assertEqual(post().json()["pending"], 0)  # the next run: only what's left, newest first
+            self.assertEqual(asked, ["Song 3", "Song 2"])
+            # Out of time: "running", with where to go on from. MusicBrainz down: stops after a few.
+            Song.objects.update(album_checked_at=None)
+            self.assertEqual(album_lookup.run(seconds=0)["status"], "running")
+            asked.clear()
+            broken.update(s.title for s in songs)
+            self.assertEqual(album_lookup.run()["status"], "unavailable")
+            self.assertEqual(len(asked), album_lookup.MAX_FAILURES)
+
 
 
 class BilledLineupTests(BaseTestCase):

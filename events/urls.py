@@ -110,6 +110,7 @@ urlpatterns = [
     path("admin-tools/", views_admin.admin_tools, name="admin_tools"),
     path("admin-tools/featured/", views_admin.featured_settings, name="featured_settings"),
     path("cron/daily-import/", views_admin.cron_daily_import, name="cron_daily_import"),
+    path("cron/albums/", views_admin.cron_albums, name="cron_albums"),
     path("admin-tools/festivals/", views_admin.possible_festivals, name="possible_festivals"),
     path("admin-tools/albums/", views_admin.album_lookups, name="album_lookups"),
     path("admin-tools/albums/next/", views_admin.album_lookups_next, name="album_lookups_next"),

@@ -293,19 +293,36 @@ def album_lookups_next(request: HttpRequest) -> JsonResponse:
                          "pending": Song.objects.filter(album_checked_at=None).count()})
 
 
-@csrf_exempt
-@require_POST
-def cron_daily_import(request: HttpRequest) -> JsonResponse:
-    """About 15 seconds of today's import of new setlists (for the scheduled GitHub Action, with its token)."""
+def _has_cron_token(request: HttpRequest) -> bool:
+    """Whether the request carries CRON_TOKEN, as the scheduled GitHub Action's do. Without one set, none does."""
     import hmac
 
     from django.conf import settings
 
-    from . import daily_import
-
     token = settings.CRON_TOKEN
     sent = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
-    if not token or not hmac.compare_digest(sent.encode(), token.encode()):
+    return bool(token) and hmac.compare_digest(sent.encode(), token.encode())
+
+
+@csrf_exempt
+@require_POST
+def cron_daily_import(request: HttpRequest) -> JsonResponse:
+    """About 15 seconds of today's import of new setlists (for the scheduled GitHub Action, with its token)."""
+    from . import daily_import
+
+    if not _has_cron_token(request):
         return JsonResponse({"error": "forbidden"}, status=403)
     job = daily_import.run()
     return JsonResponse({"import": job.pk, **importer.as_json(job)})
+
+
+@csrf_exempt
+@require_POST
+def cron_albums(request: HttpRequest) -> JsonResponse:
+    """About 15 seconds of looking up songs' albums, below the song id ``before`` (for the same Action)."""
+    from . import album_lookup
+
+    if not _has_cron_token(request):
+        return JsonResponse({"error": "forbidden"}, status=403)
+    before = request.GET.get("before") or ""
+    return JsonResponse(album_lookup.run(int(before) if before.isdigit() else None))

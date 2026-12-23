@@ -66,7 +66,7 @@ from . import runs
 from .accents import any_contains, contains, same_name
 from .roles import can_delete_event, can_edit_event, home_place, is_admin
 from .albums import (album_colors, album_groups, album_rows, band_chart, choose_album, mark_album_choices,
-                     played_by_album, remember_album, split_medleys, split_plays, top_albums)
+                     played_by_album, split_medleys, split_plays, top_albums)
 from .featured import featured_events
 from .merge import merge_into_same_festival_day, share_photo, shared_photo_message
 from .views_merge import (
@@ -1269,33 +1269,11 @@ def act_setlist(request: HttpRequest, pk: int, artist_pk: int) -> HttpResponse:
 @require_POST
 def song_album_lookup(request: HttpRequest, pk: int) -> JsonResponse:
     """Find (once) the album a song came from. The setlist page calls this one song at a time."""
-    import time
-
-    from django.core.cache import cache
-
-    from .musicbrainz import song_album
+    from .album_lookup import look_up
 
     song = get_object_or_404(Song.objects.select_related("artist"), pk=pk)
-    if song.album_checked_at is None:
-        # MusicBrainz allows about one request per second from us, across all visitors.
-        wait = (cache.get("mb-last-call") or 0) + 1.1 - time.time()
-        if wait > 0:
-            time.sleep(min(wait, 2))
-        cache.set("mb-last-call", time.time(), 10)
-        try:
-            # A cover is found on the original artist's albums (a Beatles song on a Beatles album).
-            if song.cover_of_name:
-                found = song_album(song.title, song.cover_of_name, "")
-            else:
-                found = song_album(song.title, song.artist.name, song.artist.mbid or "")
-        except Exception as e:  # busy or unreachable: leave it unchecked so it's tried again later
-            logging.getLogger(__name__).warning("Album lookup for song %s failed: %r", song.pk, e)
-            return JsonResponse({"ok": False}, status=503)
-        if found:
-            song.album_title, song.album_year, song.album_mbid = found["title"][:240], found["year"], found["mbid"]
-        song.album_checked_at = timezone.now()
-        song.save(update_fields=["album_title", "album_year", "album_mbid", "album_checked_at"])
-        remember_album(song)
+    if song.album_checked_at is None and not look_up(song):  # busy or unreachable: tried again later
+        return JsonResponse({"ok": False}, status=503)
     return JsonResponse({"ok": True, "album": song.album_title, "year": song.album_year})
 
 

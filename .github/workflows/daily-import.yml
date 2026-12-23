@@ -1,5 +1,6 @@
-# Every morning, imports the setlists setlist.fm got for Chile in the last week (events/daily_import.py).
-# Needs two repository secrets: APP_URL (e.g. https://en-vivo.onrender.com) and CRON_TOKEN (the same value as
+# Every morning, imports the setlists setlist.fm got for Chile in the last week (events/daily_import.py), then looks
+# up on MusicBrainz the album of the songs that don't have one yet (events/album_lookup.py).
+# Needs two repository secrets: APP_URL (the site's address, as Render shows it) and CRON_TOKEN (the same value as
 # the CRON_TOKEN environment variable on Render).
 name: Daily setlist.fm import
 
@@ -29,7 +30,7 @@ jobs:
           # Each call works for about 15 s, then says where the import stands.
           for i in $(seq 1 80); do
             code=$(curl -sS -o response.json -w '%{http_code}' --max-time 90 --retry 3 --retry-delay 20 \
-              -X POST -H "Authorization: Bearer $CRON_TOKEN" "$APP_URL/cron/daily-import/") || code=000
+              -X POST -H "Authorization: Bearer $CRON_TOKEN" "${APP_URL%/}/cron/daily-import/") || code=000
             if [ "$code" != "200" ]; then
               echo "::error::The site answered $code"; cat response.json 2>/dev/null || true; exit 1
             fi
@@ -42,3 +43,36 @@ jobs:
             esac
           done
           echo "::warning::Still running after 80 steps; tomorrow's run continues with a new week."
+
+  albums:
+    needs: import
+    if: ${{ !cancelled() }}  # songs may be waiting even if today's import failed
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Look up albums in steps until done
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_TOKEN: ${{ secrets.CRON_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$APP_URL" ] || [ -z "$CRON_TOKEN" ]; then
+            echo "::error::Set the APP_URL and CRON_TOKEN repository secrets."; exit 1
+          fi
+          # Each call looks songs up for about 15 s (one a second), newest first, going on below the last one.
+          before=""
+          for i in $(seq 1 80); do
+            code=$(curl -sS -o response.json -w '%{http_code}' --max-time 90 --retry 3 --retry-delay 20 \
+              -X POST -H "Authorization: Bearer $CRON_TOKEN" "${APP_URL%/}/cron/albums/?before=$before") || code=000
+            if [ "$code" != "200" ]; then
+              echo "::error::The site answered $code"; cat response.json 2>/dev/null || true; exit 1
+            fi
+            echo "Step $i: $(jq -c '{status, checked, found, failed, pending}' response.json)"
+            before=$(jq -r '.before // ""' response.json)
+            case "$(jq -r .status response.json)" in
+              running) sleep 2 ;;
+              done) echo "Done."; exit 0 ;;
+              *) echo "::warning::MusicBrainz isn't answering; tomorrow's run tries again."; exit 0 ;;
+            esac
+          done
+          echo "::warning::$(jq -r .pending response.json) songs left; tomorrow's run goes on."

@@ -271,8 +271,8 @@ SETLISTFM_DAILY_BUDGET = int(os.environ.get("SETLISTFM_DAILY_BUDGET", "1400"))  
 SETLISTFM_BULK_RESERVE = int(os.environ.get("SETLISTFM_BULK_RESERVE", "300"))
 SETLISTFM_USER_DAILY_LIMIT = int(os.environ.get("SETLISTFM_USER_DAILY_LIMIT", "60"))  # per non-admin, 24 h
 
-# The daily import of new setlists (events/daily_import.py), started by a scheduled GitHub Action that sends
-# CRON_TOKEN. Without a token the endpoint refuses everything.
+# The daily import of new setlists (events/daily_import.py) and the album lookups after it (events/album_lookup.py),
+# started by a scheduled GitHub Action that sends CRON_TOKEN. Without a token the endpoints refuse everything.
 CRON_TOKEN = os.environ.get("CRON_TOKEN", "")
 DAILY_IMPORT_COUNTRY = os.environ.get("DAILY_IMPORT_COUNTRY", "CL")
 DAILY_IMPORT_DAYS = int(os.environ.get("DAILY_IMPORT_DAYS", "7"))  # setlists often appear days after the show
